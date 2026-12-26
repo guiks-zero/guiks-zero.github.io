@@ -13,7 +13,7 @@ Online psychrometric calculator and chart in SI units, for HVAC work.
 - **Heat recovery.** The effectiveness is yours to set, with presets for the EU minimum for non-residential units (73%, or 68% for run-around coils) and for bypass. The page reports condensation and frost risk on the extract side.
 - **Air flow.** Enter m³/h at one point. The page converts it to the mass of dry air and rescales every process, and it warns you when the flows at a point do not balance. It also warns you when a cooling coil appears to add water to the air.
 - **Export and share.** Save the chart as PNG and the tables as CSV, or copy a link that opens your points and processes. The data sits after the `#` in the link, which browsers do not send to the server.
-- **Five languages.** English, Portuguese, Spanish, French and German.
+- **Six languages.** English, Portuguese (Portugal and Brazil), Spanish, French and German.
 - **One file.** `index.html` holds everything. There are no libraries and no trackers, and what you type stays in your browser.
 
 The ten properties are dry bulb, wet bulb, dew point, relative humidity, humidity ratio, enthalpy, specific volume, density, partial vapour pressure and saturated vapour pressure.
