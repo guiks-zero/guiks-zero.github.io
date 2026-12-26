@@ -1,1 +1,48 @@
-# guiks-zero.github.io
+# Psychrometric calculator
+
+Online psychrometric calculator and chart in SI units, for HVAC work.
+
+**Open it: https://guiks-zero.github.io**
+
+## What it does
+
+- **Any two inputs.** Fill in any two of ten properties plus the altitude, and the page works out the rest. There are no drop-downs and no fixed input pair: 39 of the 45 possible pairs are accepted. The other six are refused because the two properties say the same thing, or are too sensitive to rounding.
+- **Live chart.** The chart is redrawn for the altitude you enter. Click it to add a point, or drag a point to change it.
+- **Processes.** Join points to get total, sensible and latent heat in kW, the sensible heat ratio and the water added or condensed.
+- **Export.** Save the chart as PNG and the tables as CSV.
+- **Five languages.** English, Portuguese, Spanish, French and German.
+- **One file.** `index.html` holds everything. There are no libraries and no trackers, and what you type stays in your browser.
+
+The ten properties are dry bulb, wet bulb, dew point, relative humidity, humidity ratio, enthalpy, specific volume, density, partial vapour pressure and saturated vapour pressure.
+
+## How it was checked
+
+- The core calculation was compared with [PsychroLib](https://github.com/psychrometrics/psychrolib) 2.5.0 in 28,500 cases. The largest temperature difference was 0.027 °C, in the dew point, and it comes from PsychroLib's default stopping tolerance.
+- Density and the two vapour pressures were added later as inputs. They were checked by recalculating 3,000 known states from every new pair.
+- PsychroLib uses the same equations, so this confirms the programming, not the physical accuracy.
+
+## Limitations
+
+- Moist air is treated as an ideal gas.
+- Pressure comes from altitude through the standard atmosphere, not from a local measurement.
+- A process is only a start and an end state. The page does not model a coil or select equipment.
+- Near 0 °C the wet bulb can have two solutions, one over water and one over ice. The page shows one and warns you.
+
+This is a free tool, provided as is and without warranty. Check the results before using them in a design.
+
+## Credits
+
+- **Concept, requirements and user testing:** guiks-zero.
+- **Code:** written with Claude, Anthropic's AI assistant.
+- **Method:** not original. The equations and coefficients are those published by ASHRAE and by Hyland and Wexler.
+- **Starting point:** [Jacob Knight's psychrometric calculator](https://www.kwangu.com/work/psychrometric.htm).
+
+Not affiliated with ASHRAE or the authors cited, who have not reviewed this page.
+
+## References
+
+- ASHRAE (2021). *ASHRAE Handbook: Fundamentals*, SI ed., ch. 1. Atlanta: ASHRAE.
+- Hyland, R. W., Wexler, A. (1983). Formulations for the thermodynamic properties of the saturated phases of H₂O from 173.15 K to 473.15 K. *ASHRAE Transactions*, 89(2A), 500–519.
+- Knight, J. (2020). *Psychrometric Calculator*. https://www.kwangu.com/work/psychrometric.htm
+- Meyer, D., Thevenard, D. (2019). PsychroLib: a library of psychrometric functions to calculate thermodynamic properties of air. *Journal of Open Source Software*, 4(33), 1137. https://doi.org/10.21105/joss.01137
+- Romps, D. M. (2026). Wet-bulb temperature from pressure, relative humidity, and air temperature. *Journal of Applied Meteorology and Climatology*, 65(2), 285–298. https://doi.org/10.1175/JAMC-D-25-0130.1
