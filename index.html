@@ -416,6 +416,7 @@ const TEXTO = {
 "{0}: fora do intervalo {1} a {2}.": ["{0}: outside the range {1} to {2}.", "{0}: fuera del intervalo de {1} a {2}.", "{0} : hors de l’intervalle de {1} à {2}.", "{0}: außerhalb des Bereichs {1} bis {2}."],
 "Estado impossível: daria HR = {0} % (acima da saturação).": ["Impossible state: RH would be {0}% (above saturation).", "Estado imposible: daría HR = {0} % (por encima de la saturación).", "État impossible : HR serait de {0} % (au-dessus de la saturation).", "Unmöglicher Zustand: r. F. wäre {0} % (über der Sättigung)."],
 "O ponto {0} não está calculado.": ["Point {0} is not calculated.", "El punto {0} no está calculado.", "Le point {0} n’est pas calculé.", "Punkt {0} ist nicht berechnet."],
+"Com o bolbo seco, usa o volume ou a massa volúmica com quatro casas decimais: com três, a humidade relativa pode falhar vários pontos.": ["With dry bulb, give volume or density to four decimal places: with three, relative humidity can be off by several points.", "Con el bulbo seco, usa el volumen o la densidad con cuatro decimales: con tres, la humedad relativa puede fallar varios puntos.", "Avec le bulbe sec, donnez le volume ou la masse volumique avec quatre décimales : avec trois, l’humidité relative peut être fausse de plusieurs points.", "Mit der Trockenkugel Volumen oder Dichte auf vier Nachkommastellen angeben: Bei drei kann die relative Feuchte um mehrere Punkte abweichen."],
 "Bolbo seco": ["Dry bulb", "Bulbo seco", "Bulbe sec", "Trockenkugel"],
 "Ponto de orvalho": ["Dew point", "Punto de rocío", "Point de rosée", "Taupunkt"],
 "Humidade relativa": ["Relative humidity", "Humedad relativa", "Humidité relative", "Relative Feuchte"],
@@ -626,6 +627,11 @@ function montar() {
     '<tr><td class="e" colspan="12">' + tr('Ainda não há percursos. Precisas de dois pontos.') + '</td></tr>';
 }
 function por(el, x) { if (el !== document.activeElement) el.value = x; }
+/* Bolbo seco com volume ou massa volúmica a menos de quatro casas decimais: a humidade sai pouco exata. */
+function volumeCurto(p) {
+  const c = p.o.find(k => k === 'V' || k === 'RHO');
+  return !!c && p.o.some(k => k === 'TBS' || k === 'PWS') && (p.v[c].trim().split(/[.,]/)[1] || '').length < 4;
+}
 function atualizar() {
   calcularTudo();
   por($('alt'), S.z); $('patm').textContent = isNaN(P0) ? '–' : fmt(P0, 0) + ' Pa'; $('nota').textContent = tr(S.nota || '');
@@ -641,7 +647,7 @@ function atualizar() {
   desenhar();
   const a = $('aviso'), fora = r.e && vista && !dentroDaCarta(vista.g, r.e);
   a.className = r.m || fora ? 'erro' : 'sub';
-  a.textContent = r.m || (fora ? tr('Calculado, mas fora da carta. Usa «Ajustar aos pontos».') : r.e && zonaDupla(r.e) ? tr('Perto de 0 °C o bolbo húmido tem duas soluções, uma sobre água e outra sobre gelo. Confirma com outra variável.') : '');
+  a.textContent = r.m || [fora ? tr('Calculado, mas fora da carta. Usa «Ajustar aos pontos».') : '', r.e && volumeCurto(p) ? tr('Com o bolbo seco, usa o volume ou a massa volúmica com quatro casas decimais: com três, a humidade relativa pode falhar vários pontos.') : '', r.e && zonaDupla(r.e) ? tr('Perto de 0 °C o bolbo húmido tem duas soluções, uma sobre água e outra sobre gelo. Confirma com outra variável.') : ''].filter(Boolean).join(' ');
   guardar();
 }
 
