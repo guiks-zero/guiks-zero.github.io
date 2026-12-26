@@ -34,8 +34,9 @@ header output{font-weight:600}#lingua{gap:4px}#lingua button{padding:0 6px;backg
 #aviso .forte{display:block;margin:4px 0 10px;padding:8px 10px;border-radius:4px;background:#ff9800;color:#111;font-size:15px;font-weight:600}#campos i{font-style:normal;font-weight:600;color:var(--sub);white-space:nowrap}#campos input{text-align:right;font-variant-numeric:tabular-nums}#campos small{font-size:14px;color:var(--sub)}
 #aviso{min-height:42px;margin:8px 0 0;font-size:15px;line-height:1.35}
 #carta{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}#carta{cursor:crosshair}#carta.desloca,#carta.desloca .pt{cursor:grabbing}#ligar.on{background:var(--azul);color:#fff;border-color:var(--azul)}#modo{margin:8px 0;padding:8px 10px;border-radius:4px;background:var(--faixa);font-weight:500;line-height:1.35}#carta .pt{cursor:grab;touch-action:none}
-#cursor{min-height:24px;font-variant-numeric:tabular-nums}
+#cursor.recado{margin:4px 0;padding:8px 10px;border-radius:4px;background:#ff9800;color:#111;font-weight:600;font-size:15px;line-height:1.35}#cursor{min-height:24px;font-variant-numeric:tabular-nums}
 #vista,#vista2{gap:4px 14px}#vista,#vista2{margin-top:8px}#vista label,#vista2 label{display:flex;align-items:center;gap:6px;min-height:44px}#vista2 input{width:62px;padding:4px 8px}#vista [type=checkbox]{width:20px;min-height:20px;accent-color:var(--azul)}
+#ligado{margin:8px 0;padding:10px;border-radius:4px;background:var(--faixa);line-height:1.35;font-size:15px}#ligado[hidden]{display:none}#ligado label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}#ligado label span{display:flex;align-items:center;gap:6px;flex:none}#ligado input{width:84px;text-align:right}#ligado small{min-width:34px;color:var(--sub)}#desliga{margin-top:10px}
 #botoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#botoes button{padding:4px 6px;line-height:1.2}
 #campos:not(.livre) input:not(.dado),#tp tr:not(.livre) td input:not(.dado){background:none;border-color:transparent;border-bottom-color:var(--linha);border-radius:0}#campos:not(.livre) input:not(.dado):is(:hover,:focus),#tp tr:not(.livre) td input:not(.dado):is(:hover,:focus){background:var(--campo);border-color:var(--sub);border-radius:4px}
 @media(min-width:861px){#pontos button{min-width:36px;padding:4px 2px}}
@@ -47,6 +48,7 @@ header output{font-weight:600}#lingua{gap:4px}#lingua button{padding:0 6px;backg
 <main><section class="band" id="topo"><div>
 <div class="fila" id="pontos" role="group" aria-label="Points"></div>
 <input id="nome" aria-label="Point name" placeholder="Point name" autocomplete="off">
+<div id="ligado" hidden></div>
 <p class="sub">Fill in any two fields. Yours stay in yellow. <a class="liga" href="#sig">What does each field mean?</a></p>
 <div id="campos" style="margin-top:8px"></div>
 <p id="aviso" role="status"></p>
@@ -84,7 +86,7 @@ td input,td select{min-height:40px;padding:2px 8px}td input{text-align:right}
 </style>
 <section class="band tab" id="calc"><details open><summary><h2>Calculate the end point</h2></summary>
 <div id="op"><label class="cel"><span>Process</span><span><select id="opt"></select></span></label><span id="opc"></span></div>
-<p id="opr" role="status"></p><button id="opb">Create on the chart</button></details></section>
+<p id="opr" role="status"></p><div class="fila"><button id="opb">Create on the chart</button><span class="sub">The point stays linked to its start points and updates when you change them.</span></div></details></section>
 <section class="band tab" id="sper"><details open class="dob"><summary><h2>Processes: heat exchanged by the air</h2></summary><div class="fila acoes"><button id="maisq">Add process</button><button class="copia" data-t="q">Copy table</button><button id="csv" hidden>Save CSV</button></div>
 <div id="cdl"><label for="cdv">Air flow</label><input id="cdv" inputmode="decimal" autocomplete="off"><select id="cdu" aria-label="Flow rate unit"><option value="in">m³/h</option><option value="kgs">kg/s dry air</option></select><label for="cdp">at point</label><select id="cdp"></select><output id="cdr"></output><button id="cdb">Apply to all processes</button></div>
 <div class="scroll"><table id="tq"><thead><tr><th class="e">From</th><th class="e">To</th><th class="e">Flow rate</th><th class="e">Colour</th><th>Total Q<br>kW</th><th>Sensible<br>kW</th><th>Latent<br>kW</th><th>Qs/Q</th><th>Δh<br>kJ/kg</th><th>Water<br>kg/h</th><th class="e">Process</th><th></th></tr></thead><tbody></tbody></table></div>
@@ -532,6 +534,12 @@ const TEXTO = {
 "Caudal total da mistura": ["Total mixed flow", "Caudal total de la mezcla", "Débit total du mélange", "Gesamtstrom der Mischung"],
 "A percentagem tem de estar entre 0 e 100.": ["The percentage must be between 0 and 100.", "El porcentaje debe estar entre 0 y 100.", "Le pourcentage doit être compris entre 0 et 100.", "Der Prozentwert muss zwischen 0 und 100 liegen."],
 "{0} % do ponto {1} ({2} kg/s) e {3} % do ponto {4} ({5} kg/s)": ["{0}% of point {1} ({2} kg/s) and {3}% of point {4} ({5} kg/s)", "{0} % del punto {1} ({2} kg/s) y {3} % del punto {4} ({5} kg/s)", "{0} % du point {1} ({2} kg/s) et {3} % du point {4} ({5} kg/s)", "{0} % von Punkt {1} ({2} kg/s) und {3} % von Punkt {4} ({5} kg/s)"],
+"O ponto fica ligado aos de partida e recalcula-se quando os mudas.": ["The point stays linked to its start points and updates when you change them.", "El punto queda enlazado a los de salida y se recalcula cuando los cambias.", "Le point reste lié à ses points de départ et se recalcule quand vous les modifiez.", "Der Punkt bleibt mit den Startpunkten verknüpft und wird bei Änderungen neu berechnet."],
+"Desligar": ["Unlink", "Desenlazar", "Délier", "Verknüpfung lösen"],
+"Calculado a partir dos pontos {0} e {1}. {2}.": ["Calculated from points {0} and {1}. {2}.", "Calculado a partir de los puntos {0} y {1}. {2}.", "Calculé à partir des points {0} et {1}. {2}.", "Berechnet aus den Punkten {0} und {1}. {2}."],
+"Calculado a partir do ponto {0}. {1}.": ["Calculated from point {0}. {1}.", "Calculado a partir del punto {0}. {1}.", "Calculé à partir du point {0}. {1}.", "Berechnet aus Punkt {0}. {1}."],
+"O ponto {0} é calculado a partir de outros. Muda esses, ou carrega em Desligar.": ["Point {0} is calculated from others. Change those, or press Unlink.", "El punto {0} se calcula a partir de otros. Cambia esos o pulsa Desenlazar.", "Le point {0} est calculé à partir d’autres. Modifiez-les ou appuyez sur Délier.", "Punkt {0} wird aus anderen berechnet. Diese ändern oder „Verknüpfung lösen“ drücken."],
+"Estes pontos dependem uns dos outros em círculo.": ["These points depend on each other in a loop.", "Estos puntos dependen unos de otros en círculo.", "Ces points dépendent les uns des autres en boucle.", "Diese Punkte hängen im Kreis voneinander ab."],
 "Bolbo seco": ["Dry bulb", "Bulbo seco", "Bulbe sec", "Trockenkugel"],
 "Ponto de orvalho": ["Dew point", "Punto de rocío", "Point de rosée", "Taupunkt"],
 "Humidade relativa": ["Relative humidity", "Humedad relativa", "Humidité relative", "Relative Feuchte"],
@@ -653,7 +661,7 @@ function traduzNome(n) {
 }
 function converter(S) {
   const v = x => String(x).replace(/[.,]/, sep());
-  S.z = v(S.z); S.pts.forEach(p => { p.nome = traduzNome(p.nome); for (const k in p.v) p.v[k] = v(p.v[k]); }); S.per.forEach(q => { q.m = v(q.m); }); for (const k of ['tmin','tmax','wmin','wmax']) S.g[k] = v(S.g[k]);
+  S.z = v(S.z); S.pts.forEach(p => { p.nome = traduzNome(p.nome); for (const k in p.v) p.v[k] = v(p.v[k]); if (p.f) for (const k in p.f.v) p.f.v[k] = v(p.f.v[k]); }); S.per.forEach(q => { q.m = v(q.m); }); for (const k of ['tmin','tmax','wmin','wmax']) S.g[k] = v(S.g[k]);
   return S;
 }
 const fixos = [];
@@ -675,17 +683,19 @@ const CAMPOS = [['TBS','Bolbo seco','°C',2,'Tbs'],['TBH','Bolbo húmido','°C',
   ['PV','Pressão parcial do vapor','Pa',0,'pv'],['PWS','Pressão de saturação','Pa',0,'pvs']];
 const CORES = ['Azul','Vermelho','Verde','Laranja','Roxo','Preto','Cinzento','Castanho'], MAX = 40;
 const UNID = [['out','m³/h à chegada'],['in','m³/h à partida'],['kgs','kg/s ar seco']];
+const lg0 = (p, t, a, b, v, k, g) => { p.f = { t, a, b, v: v || {}, k: k || 0, g: g || 0 }; return p; };
 const pt = (nome, v) => ({ nome, v: v || {}, o: Object.keys(v || {}) }), pc = (a, b, m, ic, u) => ({ a, b, m, ic, u: u || 'kgs' });
-const VP = () => [pt('Exterior',{TBS:'31',TBH:'22'}),pt('Depois do recuperador',{TBS:'27,1',W:'13,03'}),pt('Sala e retorno',{TBS:'25',HR:'50'}),pt('Mistura 50/50',{W:'11,5',H:'55,52'}),pt('Saída da bateria fria',{TBS:'14',HR:'95'}),pt('Rejeição',{TBS:'28,9',W:'9,96'})];
+const RC = { s: '65', l: '0' };
+const VP = () => [pt('Exterior',{TBS:'31',TBH:'22'}),lg0(pt('Depois do recuperador',{TBS:'27,1',W:'13,03'}),'rec',1,3,{...RC},0,6),pt('Sala e retorno',{TBS:'25',HR:'50'}),lg0(pt('Mistura 50/50',{TBS:'26,05',W:'11,5'}),'mis',2,3),pt('Saída da bateria fria',{TBS:'14',HR:'95'}),lg0(pt('Rejeição',{TBS:'28,9',W:'9,96'}),'rec',1,3,{...RC},1,2)];
 const VQ = () => [pc(1,2,'0,834',2),pc(2,4,'0,834',6),pc(3,4,'0,834',6),pc(4,5,'1,668',0),pc(5,3,'1,668',3),pc(3,6,'0,834',2)];
-const IP = () => [pt('Exterior',{TBS:'0,3',HR:'80'}),pt('Depois do recuperador',{TBS:'13,8',W:'3,11'}),pt('Sala e retorno',{TBS:'21',HR:'33'}),pt('Mistura 50/50',{W:'4,12',H:'27,94'}),pt('Saída da bateria quente',{TBS:'28',W:'4,12'}),pt('Rejeição',{TBS:'7,5',W:'5,12'})];
+const IP = () => [pt('Exterior',{TBS:'0,3',HR:'80'}),lg0(pt('Depois do recuperador',{TBS:'13,8',W:'3,11'}),'rec',1,3,{...RC},0,6),pt('Sala e retorno',{TBS:'21',HR:'33'}),lg0(pt('Mistura 50/50',{TBS:'17,4',W:'4,12'}),'mis',2,3),lg0(pt('Saída da bateria quente',{TBS:'28',W:'4,12'}),'sen',4,0,{t:'28'}),lg0(pt('Rejeição',{TBS:'7,5',W:'5,12'}),'rec',1,3,{...RC},1,2)];
 const IQ = () => [pc(1,2,'0,802',2),pc(2,4,'0,802',6),pc(3,4,'0,802',6),pc(4,5,'1,604',1),pc(5,3,'1,604',3),pc(3,6,'0,802',2)];
 const vis = (a, b, c, d) => ({ tmin: a, tmax: b, wmin: c, wmax: d, TBH: false, H: true, V: false });
 const ciclo = 'Valores de exemplo: insuflação de 5000 m³/h, metade do ar recirculado, recuperador com 65 % de eficiência sensível.';
 const EX = {
   v: () => ({ z: '70', pts: VP(), per: VQ(), g: vis('10','35','6','16'), nota: ciclo }),
   i: () => ({ z: '70', pts: IP(), per: IQ(), g: vis('-5','35','0','12'), nota: ciclo }),
-  vi: () => ({ z: '70', pts: VP().map(p => (p.nome = 'Verão: ' + p.nome.toLowerCase(), p)).concat(IP().map(p => (p.nome = 'Inverno: ' + p.nome.toLowerCase(), p))),
+  vi: () => ({ z: '70', pts: VP().map(p => (p.nome = 'Verão: ' + p.nome.toLowerCase(), p)).concat(IP().map(p => (p.nome = 'Inverno: ' + p.nome.toLowerCase(), p.f && ['a', 'b', 'g'].forEach(k => { if (p.f[k]) p.f[k] += 6; }), p))),
     per: VQ().concat(IQ().map(q => (q.a += 6, q.b += 6, q))), g: vis('-5','35','0','16'), nota: ciclo }),
   u: () => ({ z: '0', pts: [pt('Sala',{TBS:'26',HR:'50'})], per: [], g: Object.assign(vis('0','50','0','30'), { TBH: true }), nota: 'Valores de exemplo.' }),
   n: () => ({ z: '0', pts: [pt('')], per: [], g: vis('0','50','0','30'), nota: '' })
@@ -702,20 +712,24 @@ function muda(k, f, estrutura) {
   fut = []; chave = k; f(); if (estrutura) montar(); atualizar();
 }
 function campo(i, c, x) {
-  const p = S.pts[i];
+  const p = S.pts[i]; delete p.f; /* escrever num ponto ligado desliga-o; ficam os valores que tinha */
   if (x.trim() === '') p.o = p.o.filter(k => k !== c); else { p.o = juntarDado(p.o, c); p.v[c] = x; }
   for (const k in p.v) if (!p.o.includes(k)) delete p.v[k];
 }
 function calcularTudo() {
   const z = lerNumero(S.z), ok = z >= -500 && z <= 11000;
   P0 = ok ? pressaoAtm(z) : NaN;
-  pts = S.pts.map((p, i) => {
-    const r = { n: i + 1, e: null, m: '' };
+  pts = S.pts.map((p, i) => ({ n: i + 1, e: null, m: '' }));
+  /* Cada ponto é calculado uma vez; os ligados chamam primeiro aqueles de que dependem. */
+  const feito = [], av = i => {
+    if (feito[i] === 2) return; if (feito[i] === 1) throw new Error('Estes pontos dependem uns dos outros em círculo.');
+    feito[i] = 1; const p = S.pts[i], r = pts[i];
     if (!ok) r.m = tr('Escreve uma altitude entre -500 e 11 000 m.');
-    else if (p.o.length < 2) r.m = p.o.length ? tr('Falta mais um campo.') : '';
-    else try { r.e = calcular(z, p.o[0], lerNumero(p.v[p.o[0]]), p.o[1], lerNumero(p.v[p.o[1]])); } catch (x) { r.m = tr(x.message); }
-    return r;
-  });
+    else if (!p.f && p.o.length < 2) r.m = p.o.length ? tr('Falta mais um campo.') : '';
+    else try { r.e = p.f ? estadoLigado(p, i + 1, z, av) : calcular(z, p.o[0], lerNumero(p.v[p.o[0]]), p.o[1], lerNumero(p.v[p.o[1]])); } catch (x) { r.m = tr(x.message); }
+    feito[i] = 2;
+  };
+  S.pts.forEach((p, i) => av(i));
   per = S.per.map(q => {
     const a = pts[q.a - 1], b = pts[q.b - 1], r = { a, b, ic: q.ic, reta: q.r, c: null, mt: '' };
     if (!a || !b) r.mt = tr('Escolhe os dois pontos.'); else if (a === b) r.mt = tr('A partida e a chegada são o mesmo ponto.');
@@ -752,7 +766,7 @@ function montar() {
     '</select></td><td class="e"><input data-q="' + i + '" data-k="m" value="' + esc(q.m) + '" style="width:84px" class="dado" inputmode="decimal" autocomplete="off" aria-label="' + tr('Caudal') + '"> <select data-q="' + i + '" data-k="u" aria-label="' + tr('Unidade do caudal') + '">' +
     UNID.map(u => '<option value="' + u[0] + '"' + (u[0] === q.u ? ' selected' : '') + '>' + tr(u[1]) + '</option>').join('') + '</select><small class="ms"></small></td><td class="e"><button class="amostra" data-cor="' + i + '" aria-haspopup="true" aria-label="' + tr('Cor') + ': ' + tr(CORES[q.ic]) + '" title="' + tr(CORES[q.ic]) + '" style="--k:' + cor(q.ic) + '"></button></td><td class="q"></td><td></td><td></td><td></td><td></td><td></td><td class="e pr"></td><td><button class="x" data-fq="' + i + '" aria-label="' + tr('Apagar percurso') + '">✕</button></td></tr>').join('') ||
     '<tr><td class="e" colspan="12">' + tr('Ainda não há percursos. Precisas de dois pontos.') + '</td></tr>';
-  montarOp(); $('cdp').innerHTML = S.pts.map((p, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '</option>').join(''); aMontar--;
+  $('ligado').dataset.k = ''; montarOp(); $('cdp').innerHTML = S.pts.map((p, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '</option>').join(''); aMontar--;
 }
 function por(el, x) { if (el !== document.activeElement) el.value = x; }
 /* Bolbo seco com volume ou massa volúmica a menos de quatro casas decimais: a humidade sai pouco exata. */
@@ -764,13 +778,13 @@ function atualizar() {
   calcularTudo();
   por($('alt'), S.z); $('patm').textContent = isNaN(P0) ? '–' : fmt(P0, 0) + ' Pa'; $('nota').textContent = tr(S.nota || ''); fala();
   const p = S.pts[sel], r = pts[sel]; por($('nome'), p.nome);
-  CAMPOS.forEach(c => { const el = $('f' + c[0]); por(el, p.o.includes(c[0]) ? p.v[c[0]] : val(r, c[0], c[3])); el.classList.toggle('dado', p.o.includes(c[0])); }); $('campos').classList.toggle('livre', p.o.length < 2);
+  const od = p.f ? [] : p.o; CAMPOS.forEach(c => { const el = $('f' + c[0]); por(el, od.includes(c[0]) ? p.v[c[0]] : val(r, c[0], c[3])); el.classList.toggle('dado', od.includes(c[0])); }); pintaLigado(); $('campos').classList.toggle('livre', p.o.length < 2);
   [...$('tp').tBodies[0].rows].forEach((l, i) => l.classList.toggle('livre', S.pts[i].o.length < 2));
-  document.querySelectorAll('#tp input').forEach(el => { const i = +el.dataset.p, c = CAMPOS.find(k => k[0] === el.dataset.c), q = S.pts[i], d = q.o.includes(c[0]); por(el, d ? q.v[c[0]] : val(pts[i], c[0], c[3])); el.classList.toggle('dado', d); });
+  document.querySelectorAll('#tp input').forEach(el => { const i = +el.dataset.p, c = CAMPOS.find(k => k[0] === el.dataset.c), q = S.pts[i], d = !q.f && q.o.includes(c[0]); por(el, d ? q.v[c[0]] : val(pts[i], c[0], c[3])); el.classList.toggle('dado', d); });
   document.querySelectorAll('#tp .nm').forEach((el, i) => { el.textContent = S.pts[i].nome; });
   if (S.per.length) [...$('tq').tBodies[0].rows].forEach((tr, i) => { vq(per[i]).forEach((x, j) => { tr.cells[4 + j].textContent = x; });
     if (!tr.cells[0].dataset.l) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(j => { tr.cells[j].dataset.l = $('tq').tHead.rows[0].cells[j].innerHTML.replace('<br>', ', '); }); tr.cells[4].style.color = cor(S.per[i].ic);
-    const q = per[i]; tr.querySelector('.ms').textContent = !(q.mar > 0) ? '' : S.per[i].u === 'kgs' ? tn('= {0} m³/h à chegada', fmt(q.mar * 3600 * q.b.e.V, 0)) : tn('= {0} kg/s de ar seco', fmt(q.mar, 3)); });
+    const q = per[i]; const im = tr.cells[2].querySelector('input'); por(im, S.per[i].m); im.classList.toggle('dado', !daSala(S.per[i])); tr.querySelector('.ms').textContent = !(q.mar > 0) ? '' : S.per[i].u === 'kgs' ? tn('= {0} m³/h à chegada', fmt(q.mar * 3600 * q.b.e.V, 0)) : tn('= {0} kg/s de ar seco', fmt(q.mar, 3)); });
   $('balanco').innerHTML = balancos().map(x => '<span>' + esc(x) + '</span>').join(''); $('cond').checked = !!S.cond; pintaOp(); pintaCaudal();
   for (const k of ['tmin','tmax','wmin','wmax']) por($(k), S.g[k]);
   for (const k of ['TBH','H','V']) $('v' + k).checked = S.g[k];
@@ -785,7 +799,7 @@ function atualizar() {
 
 /* A carta. C dá as cores: variáveis da página no ecrã, valores fixos no PNG. */
 function carta(L, A, g, C) {
-  const me = 26, md = 54, mt = 24, mb = 44, X = t => me + (t - g.tmin) / (g.tmax - g.tmin) * (L - me - md), Y = w => A - mb - (w - g.wmin) / (g.wmax - g.wmin) * (A - mt - mb);
+  const me = 30, md = 54, mt = 24, mb = 44, X = t => me + (t - g.tmin) / (g.tmax - g.tmin) * (L - me - md), Y = w => A - mb - (w - g.wmin) / (g.wmax - g.wmin) * (A - mt - mb);
   const s = [], n = x => x.toFixed(1), peq = L < 520;
   const txt = (x, y, c, o = {}) => s.push('<text x="' + n(x) + '" y="' + n(y) + '" font-size="' + (o.s || 13) + '" fill="' + (o.c || C('sub')) + '" text-anchor="' + (o.a || 'middle') + '"' + (o.b ? ' font-weight="700"' : '') +
     (o.halo ? ' stroke="' + C('bg') + '" stroke-width="4" paint-order="stroke"' : '') + (o.r ? ' transform="rotate(' + n(o.r) + ' ' + n(x) + ' ' + n(y) + ')"' : '') + '>' + c + '</text>');
@@ -807,7 +821,7 @@ function carta(L, A, g, C) {
     s.push('<path d="M' + p.map(q => n(q[0]) + ' ' + n(q[1])).join('L') + '" fill="none" stroke="' + c + '" stroke-width="' + (sat ? 2.6 : 1) + '"' + (l.cod === 'TBH' ? ' stroke-dasharray="6 3"' : l.cod === 'V' ? ' stroke-dasharray="2 3"' : '') + '/>');
     /* Etiquetas nas pontas: a entalpia do lado da saturação, as outras perto do fim da linha, longe dos pontos. */
     if (l.cod === 'H') {
-      const [x, y] = p[0], q = x < me + 4 ? [x + 4, y - 4, 'start'] : y < mt + 4 ? [x, mt - 7, 'middle'] : [x - 7, y - 2, 'end'];
+      const [x, y] = p[0], q = x < me + 4 ? [x - 3, y - 2, 'end'] : y < mt + 4 ? [x, mt - 7, 'middle'] : [x - 7, y - 2, 'end'];
       if (p.length < 12 || q[1] > A - mb - 8 || usadosH.some(u => Math.abs(u[0] - q[0]) < 30 && Math.abs(u[1] - q[1]) < 13)) return; usadosH.push(q);
       leg.push([q[0], q[1], 'h ' + l.x, { s: 12, c, halo: 1, a: q[2] }]); return;
     }
@@ -866,16 +880,21 @@ document.addEventListener('input', e => {
   if (t.id === 'alt') muda('alt', () => { S.z = t.value; });
   else if (t.id === 'nome') muda('nome' + sel, () => { S.pts[sel].nome = t.value; });
   else if (d.c) { const i = d.p === undefined ? sel : +d.p; if (i !== sel) { sel = i; marca(); } muda('c' + i + d.c, () => campo(i, d.c, t.value)); }
+  else if (d.fv) muda('fv' + sel + d.fv, () => { const f = S.pts[sel].f; f.v[d.fv] = t.value; const g = f.g && S.pts[f.g - 1].f; if (g) g.v[d.fv] = t.value; });
   else if (d.o) { O.v[d.o] = t.value; const par = OPS[O.t].c.find(c => c[4] === d.o || (c[0] === d.o && c[4])); if (par) delete O.v[par[0] === d.o ? par[4] : par[0]]; pintaOp(); }
   else if (t.id === 'cdv') { cd.v = t.value; pintaCaudal(); }
-  else if (d.k === 'm') muda('m' + d.q, () => { S.per[d.q].m = t.value; });
+  else if (d.k === 'm') muda('m' + d.q, () => { const q = S.per[d.q]; if (daSala(q)) delete S.pts[q.a - 1].f; q.m = t.value; });
   else if (['tmin','tmax','wmin','wmax'].includes(t.id)) muda(t.id, () => { S.g[t.id] = t.value; });
 });
 const marca = () => { document.querySelectorAll('#pontos [data-sel]').forEach((b, i) => b.setAttribute('aria-pressed', i === sel)); [...$('tp').tBodies[0].rows].forEach((r, i) => r.setAttribute('aria-current', i === sel)); };
 document.addEventListener('change', e => {
   if (aMontar) return;
   const t = e.target, d = t.dataset;
-  if (d.k && d.k !== 'm') muda(null, () => { S.per[d.q][d.k] = d.k === 'u' ? t.value : +t.value; });
+  if (d.k && d.k !== 'm') muda(null, () => {
+    const q = S.per[d.q], era = q[d.k]; if (d.k === 'u' && daSala(q)) delete S.pts[q.a - 1].f; q[d.k] = d.k === 'u' ? t.value : +t.value;
+    /* mudar a partida de um percurso que chega a um ponto ligado muda também de onde ele vem */
+    const f = d.k === 'a' && +t.value && q.b && S.pts[q.b - 1].f; if (f) { const g = f.g && S.pts[f.g - 1].f, k = f.a === era ? 'a' : f.b === era ? 'b' : ''; if (k) { f[k] = +t.value; if (g) g[k] = +t.value; } }
+  });
   else if (/^v(TBH|H|V)$/.test(t.id)) muda(null, () => { S.g[t.id.slice(1)] = t.checked; });
   else if (t.id === 'cond') muda(null, () => { S.cond = t.checked; });
   else if (t.id === 'opt') { O = { t: t.value, v: {} }; montarOp(); pintaOp(); }
@@ -907,11 +926,13 @@ document.addEventListener('click', e => {
   else if (d.sel) { sel = +d.sel; marca(); atualizar(); }
   else if (b.id === 'mais1' || b.id === 'maisp') juntaP();
   else if (b.id === 'ligar') modo(!lig);
-  else if (d.fp || b.id === 'menos1') muda(null, () => { if (lig) lig.de = 0; const i = d.fp ? +d.fp : sel; S.pts.splice(i, 1); if (!S.pts.length) S.pts.push(pt('')); const f = k => k === i + 1 ? 0 : k > i + 1 ? k - 1 : k; S.per = S.per.filter(q => q.a !== i + 1 && q.b !== i + 1); S.per.forEach(q => { q.a = f(q.a); q.b = f(q.b); }); if (sel > i) sel--; }, true);
+  else if (d.fp || b.id === 'menos1') muda(null, () => { if (lig) lig.de = 0; const i = d.fp ? +d.fp : sel; S.pts.splice(i, 1); if (!S.pts.length) S.pts.push(pt('')); const f = k => k === i + 1 ? 0 : k > i + 1 ? k - 1 : k; S.per = S.per.filter(q => q.a !== i + 1 && q.b !== i + 1); S.per.forEach(q => { q.a = f(q.a); q.b = f(q.b); });
+    S.pts.forEach(p => { const l = p.f; if (!l) return; if (l.a === i + 1 || l.b === i + 1) { delete p.f; return; } l.a = f(l.a); l.b = f(l.b); l.g = f(l.g); }); if (sel > i) sel--; }, true);
   else if (d.fq) muda(null, () => S.per.splice(+d.fq, 1), true);
   else if (b.id === 'maisq') { if (S.per.length < MAX) muda(null, () => { const u = S.per[S.per.length - 1], n = S.pts.length; S.per.push(u ? pc(u.b, u.b < n ? u.b + 1 : 0, u.m, u.ic, u.u) : pc(1, n > 1 ? 2 : 0, '1000', 0, 'out')); }, true); }
-  else if (b.id === 'limpa') muda(null, () => { S.pts[sel].o = []; S.pts[sel].v = {}; });
+  else if (b.id === 'limpa') muda(null, () => { S.pts[sel].o = []; S.pts[sel].v = {}; delete S.pts[sel].f; });
   else if (b.id === 'limpatudo') muda(null, () => { S.pts = [pt('')]; S.per = []; S.nota = ''; sel = 0; if (lig) lig.de = 0; }, true);
+  else if (b.id === 'desliga') muda(null, () => { delete S.pts[sel].f; });
   else if (b.id === 'opb') criaOp();
   else if (b.id === 'cdb') aplicaCaudal();
   else if (b.id === 'partilha') copiar(b, ligacao());
@@ -981,11 +1002,13 @@ function zoom(f, t, w) {
 /* ---------- Calcular o ponto de chegada ----------
    c: campos [chave, nome, tipo, unidade, alternativa]; tipo p = ponto, m = caudal, n = número.
    f devolve os pontos novos { n, t, w } (w em kg/kg) e os percursos [de, para, caudal, unidade, cor, reta]; -1 e -2 são os pontos novos. */
-const N = k => { const x = lerNumero(opV(k)); if (isNaN(x)) throw new Error('Preenche os campos em falta.'); return x; };
-const EP = k => { const p = pts[opV(k) - 1]; if (!p || !p.e) throw new Error('Escolhe um ponto já calculado.'); return { t: p.e.TBS, w: p.e.W / 1000, h: entalpia(p.e.TBS, p.e.W / 1000), e: p.e, n: p.n }; };
+/* As contas pedem os dados a C: ao formulário, ou à receita guardada num ponto ligado. */
+let C = null; const N = k => C.n(k), EP = k => C.p(k), Mar = (k, p) => C.m(k, p), cx = k => C.f(k), TEM = k => C.t(k);
+const numero = x => { const y = lerNumero(x); if (isNaN(y)) throw new Error('Preenche os campos em falta.'); return y; };
+const ponto = n => { const p = pts[n - 1]; if (!p) throw new Error('Escolhe um ponto já calculado.'); if (!p.e) throw new Error('O ponto ' + n + ' não está calculado.'); return { t: p.e.TBS, w: p.e.W / 1000, h: entalpia(p.e.TBS, p.e.W / 1000), e: p.e, n }; };
+const doForm = { n: k => numero(opV(k)), p: k => { const p = pts[opV(k) - 1]; if (!p || !p.e) throw new Error('Escolhe um ponto já calculado.'); return ponto(+opV(k)); },
+  m(k, p) { const c = opV(k), x = lerNumero(c.m); if (!(x > 0)) throw new Error('Falta o caudal.'); return c.u === 'kgs' ? x : x / 3600 / p.e.V; }, f: k => { const c = opV(k); return [c.m, c.u]; }, t: k => O.v[k] !== undefined && O.v[k] !== '' };
 const Tdeh = (h, w) => (h - 2501 * w) / (1.006 + 1.86 * w);
-function Mar(k, p) { const c = opV(k), x = lerNumero(c.m); if (!(x > 0)) throw new Error('Falta o caudal.'); return c.u === 'kgs' ? x : x / 3600 / p.e.V; }
-const cx = k => { const c = opV(k); return [c.m, c.u]; };
 /* Estado de chegada para um calor sensível e um latente dados, com as mesmas contas da tabela dos percursos. */
 function comCalor(p, qs, ql, m) { let t = p.t, w = p.w; for (let i = 0; i < 60; i++) { const T = p.t + qs / m / (1.006 + 1.86 * (p.w + w) / 2); w = p.w + ql / m / (2501 + 1.86 * (p.t + t) / 2); t = T; } return [t, w]; }
 const pct1 = (k, min, max) => { const x = N(k); if (!(x >= min && x <= max)) throw new Error('As percentagens vão de 0 a 100.'); return x / 100; };
@@ -1004,7 +1027,7 @@ const OPS = {
     const s = estadoMip(), m = Mar('mt', { e: { V: volume(s.t, s.w, P0) } }), x = curto(s.x * m, 4), y = curto((1 - s.x) * m, 4);
     return { pts: [{ n: 'Mistura', t: s.t, w: s.w }], per: [[s.a.n, -1, x, 'kgs', 6], [s.b.n, -1, y, 'kgs', 6]], partes: [s.a.n, s.x, m * s.x, s.b.n, 1 - s.x, m * (1 - s.x)] }; } },
   sen: { n: 'Aquecimento ou arrefecimento sensível', c: [['a', 'Partida', 'p'], ['ma', 'Caudal', 'm'], ['t', 'Temperatura de chegada', 'n', '°C'], ['q', 'Potência (negativa a arrefecer)', 'n', 'kW', 't']], f() {
-    const a = EP('a'), m = Mar('ma', a), t = O.v.q !== undefined && O.v.q !== '' ? Tdeh(a.h + N('q') / m, a.w) : N('t');
+    const a = EP('a'), m = Mar('ma', a), t = TEM('q') ? Tdeh(a.h + N('q') / m, a.w) : N('t');
     if (t < a.t && a.w > wSat(t, P0)) throw new Error(FRIO);
     return { pts: [{ n: t < a.t ? 'Saída da bateria fria' : 'Saída da bateria quente', t, w: a.w }], per: [[a.n, -1, ...cx('ma'), t < a.t ? 0 : 1]] }; } },
   bat: { n: 'Bateria fria: potência e Qs/Q', c: [['a', 'Partida', 'p'], ['ma', 'Caudal', 'm'], ['q', 'Potência de arrefecimento', 'n', 'kW'], ['r', 'Qs/Q', 'n', '']], f() {
@@ -1025,7 +1048,7 @@ const OPS = {
     const t = a.t - s * (a.t - tb); return { pts: [{ n: 'Depois do humidificador', t, w: wDaVar('TBH', tb, t, P0) }], per: [[a.n, -1, ...cx('ma'), 4]] }; } },
   vap: { n: 'Humidificação a vapor', c: [['a', 'Partida', 'p'], ['ma', 'Caudal', 'm'], ['g', 'Vapor', 'n', 'kg/h'], ['r', 'Humidade relativa de chegada', 'n', '%', 'g']], f() {
     const a = EP('a'), m = Mar('ma', a), T = d => Tdeh(a.h + d * HVAP, a.w + d), hr = d => { const w = a.w + d; return P0 * w / (EPS + w) / pSat(T(d)); }; let d;
-    if (O.v.r !== undefined && O.v.r !== '') { const r = pct1('r', 0, 100); if (r < hr(0)) throw new Error('A humidade relativa de chegada tem de ser maior do que a de partida.'); let z = .001; while (hr(z) < r && z < 1) z *= 2; d = bissecao(x => hr(x) - r, 0, z); }
+    if (TEM('r')) { const r = pct1('r', 0, 100); if (r < hr(0)) throw new Error('A humidade relativa de chegada tem de ser maior do que a de partida.'); let z = .001; while (hr(z) < r && z < 1) z *= 2; d = bissecao(x => hr(x) - r, 0, z); }
     else { d = N('g') / 3600 / m; if (d < 0) throw new Error('O vapor não pode ser negativo.'); }
     return { pts: [{ n: 'Depois do humidificador', t: T(d), w: a.w + d }], per: [[a.n, -1, ...cx('ma'), 4]] }; } },
   sal: { n: 'Caudal de insuflação pelas cargas da sala', c: [['b', 'Sala', 'p'], ['s', 'Carga sensível (ganhos positivos)', 'n', 'kW'], ['l', 'Carga latente', 'n', 'kW'], ['t', 'Temperatura de insuflação', 'n', '°C']], f() {
@@ -1053,9 +1076,39 @@ function montarOp() {
     '<input data-o="' + c[0] + '" inputmode="decimal" autocomplete="off"><small>' + c[3] + '</small>') + '</span></label>').join(''); aMontar--;
 }
 /* Faz as contas e devolve também os estados e as linhas a mostrar. */
+/* Confere cada estado e calcula o resto das propriedades. */
+function confere(p, z) {
+  if (!(p.w >= 0)) throw new Error('A humidade seria negativa. Muda os dados.'); if (p.w > wSat(p.t, P0) * 1.000001) throw new Error('O resultado passa a saturação. Muda os dados.');
+  return calcular(z, 'TBS', p.t, 'W', Math.min(p.w, wSat(p.t, P0)) * 1000);
+}
+/* ---------- Pontos ligados ----------
+   p.f = { t: processo, a, b: pontos de partida, v: dados escritos, k: qual dos resultados é este ponto, g: o outro ponto do recuperador, u: últimos caudais }.
+   Os caudais vêm dos percursos que chegam ao ponto, para haver um só sítio onde se mudam. */
+function estadoLigado(p, n, z, av) {
+  const f = p.f, op = OPS[f.t]; [f.a, f.b].forEach(k => { if (k) av(k - 1); }); const u = f.u || (f.u = {}), vc = [0, 0];
+  const rec = f.t === 'rec', ctx = { n: k => numero(f.v[k]), p: k => ponto(f[k]), f: () => ['', 'kgs'], t: k => f.v[k] !== undefined && f.v[k] !== '',
+    m(k, x) { const i = rec && k === 'mb' ? 1 : 0, c = rec && i !== f.k ? f.g : n, q = c && S.per.find(y => y.a === x.n && y.b === c), y = q ? lerNumero(q.m) : NaN;
+      const m = y > 0 ? q.u === 'kgs' ? y : y / 3600 / (q.u === 'out' && vc[i] ? vc[i] : x.e.V) : q ? NaN : u[k]; if (!(m > 0)) throw new Error('Falta o caudal.'); return u[k] = m; } };
+  let r, e; for (let i = 0; i < 25; i++) { C = ctx; r = op.f(); const v = r.pts.map(y => volume(y.t, y.w, P0)), fim = Math.abs(v[0] - vc[0]) < 1e-10 && Math.abs((v[1] || 0) - vc[1]) < 1e-10; vc[0] = v[0]; vc[1] = v[1] || 0; if (fim) break; } /* m³/h à chegada: o volume depende do resultado */
+  e = confere(r.pts[f.k], z); fixa(p, r.pts[f.k], e);
+  if (f.t === 'sal') { const q = S.per.find(y => y.a === n && y.b === f.b); if (q) { q.m = curto(r.m, 4); q.u = 'kgs'; } }
+  return e;
+}
+/* Guarda no ponto os dois valores que o definem, para quando for desligado. */
+function fixa(q, p, e) { if (e.HR > 99.95) { q.o = ['TBS', 'HR']; q.v = { TBS: curto(p.t, 2), HR: '100' }; } else { q.o = ['TBS', 'W']; q.v = { TBS: curto(p.t, 2), W: curto(p.w * 1000, 3) }; } }
+/* Percurso cujo caudal sai das cargas da sala. */
+const daSala = q => { const f = q.a && S.pts[q.a - 1] && S.pts[q.a - 1].f; return !!f && f.t === 'sal' && f.b === q.b; };
+/* Quadro do ponto ligado: de onde vem e os dados que se podem mudar. */
+function pintaLigado() {
+  const p = S.pts[sel], f = p.f, d = $('ligado'); d.hidden = !f; if (!f) { d.dataset.k = ''; return; }
+  const cs = OPS[f.t].c.filter(c => c[2] === 'n' && f.v[c[0]] !== undefined), k = [sel, f.t, f.a, f.b, cs.map(c => c[0])].join();
+  if (d.dataset.k !== k) { d.dataset.k = k; const q = [f.a, f.b].filter(Boolean), x = tr(OPS[f.t].n);
+    d.innerHTML = '<div>' + esc(q.length > 1 ? tn('Calculado a partir dos pontos {0} e {1}. {2}.', q[0], q[1], x) : tn('Calculado a partir do ponto {0}. {1}.', q[0], x)) + '</div>' + cs.map(c => '<label>' + tr(c[1]) + '<span><input data-fv="' + c[0] + '" class="dado" inputmode="decimal" autocomplete="off"><small>' + c[3] + '</small></span></label>').join('') + '<button id="desliga">' + tr('Desligar') + '</button>'; }
+  d.querySelectorAll('[data-fv]').forEach(e => por(e, f.v[e.dataset.fv]));
+}
 function opCalc() {
-  const r = OPS[O.t].f(), z = lerNumero(S.z);
-  r.pts.forEach(p => { if (!(p.w >= 0)) throw new Error('A humidade seria negativa. Muda os dados.'); if (p.w > wSat(p.t, P0) * 1.000001) throw new Error('O resultado passa a saturação. Muda os dados.'); p.e = calcular(z, 'TBS', p.t, 'W', Math.min(p.w, wSat(p.t, P0)) * 1000); });
+  C = doForm; const r = OPS[O.t].f(), z = lerNumero(S.z);
+  r.pts.forEach(p => { p.e = confere(p, z); });
   r.txt = r.pts.map(p => tr(p.n) + ': ' + fmt(p.e.TBS, 2) + ' °C, ' + tr('HR') + ' ' + fmt(p.e.HR, 1) + pct() + ', ' + tr('w') + ' ' + fmt(p.e.W, 2) + ' g/kg, h ' + fmt(p.e.H, 2) + ' kJ/kg');
   const E = n => n < 0 ? r.pts[-n - 1].e : pts[n - 1].e, q = r.per[0], x = lerNumero(q[2]), m = q[3] === 'kgs' ? x : x / 3600 / E(q[0]).V;
   if (r.partes) { const q = r.partes; r.txt.push(tn('{0} % do ponto {1} ({2} kg/s) e {3} % do ponto {4} ({5} kg/s)', curto(q[1] * 100, 2), q[0], fmt(q[2], 3), curto(q[4] * 100, 2), q[3], fmt(q[5], 3))); }
@@ -1068,7 +1121,7 @@ function pintaOp() {
   document.querySelectorAll('#opc [data-om]').forEach(e => { const c = opV(e.dataset.om); por(e, c.m); e.classList.add('dado'); e.nextElementSibling.value = c.u; });
   const r = $('opr'); let ok = false;
   try { if (isNaN(P0)) throw new Error('Escreve uma altitude entre -500 e 11 000 m.'); r.innerHTML = opCalc().txt.map(x => '<span>' + esc(x) + '</span>').join(''); r.className = ''; ok = true; }
-  catch (x) { r.textContent = tr(x.message); r.className = /^(Preenche|Falta|Escolhe um)/.test(x.message) ? 'sub' : 'erro'; }
+  catch (x) { r.textContent = tr(x.message); r.className = /^(Preenche|Falta|Escolhe um|O ponto)/.test(x.message) ? 'sub' : 'erro'; }
   $('opb').disabled = !ok;
 }
 document.addEventListener('input', e => { const k = e.target.dataset.om; if (k) { O.v[k] = { m: e.target.value, u: opV(k).u }; pintaOp(); } });
@@ -1077,10 +1130,12 @@ document.addEventListener('change', e => { const k = e.target.dataset.ou; if (!k
   O.v[k] = { m: x > 0 && v > 0 ? u === 'kgs' ? curto(x / v, 4) : curto(x * v, 0) : c.m, u }; pintaOp(); });
 function criaOp() {
   let r; try { r = opCalc(); } catch (x) { return; }
+  const tem = k => OPS[O.t].c.some(c => c[0] === k), de = { a: +opV('a'), b: +opV('b') }, dados = {}; if (O.t !== 'mip') OPS[O.t].c.forEach(c => { const x = c[2] === 'n' ? String(opV(c[0])).trim() : ''; if (x) dados[c[0]] = x; });
   const livre = !S.pts[sel].o.length; if (S.pts.length + r.pts.length - livre > MAX || S.per.length + r.per.length > MAX) return;
   muda(null, () => {
     const id = r.pts.map((p, i) => { let n = sel + 1; if (i || !livre) { S.pts.push(pt('')); n = S.pts.length; } const q = S.pts[n - 1]; q.nome = tr(p.n);
-      if (p.e.HR > 99.95) { q.o = ['TBS', 'HR']; q.v = { TBS: curto(p.t, 2), HR: '100' }; } else { q.o = ['TBS', 'W']; q.v = { TBS: curto(p.t, 2), W: curto(p.w * 1000, 3) }; } return n; });
+      fixa(q, p, p.e); q.f = { t: O.t === 'mip' ? 'mis' : O.t, a: tem('a') ? de.a : 0, b: tem('b') ? de.b : 0, v: Object.assign({}, dados), k: i, g: 0 }; return n; });
+    if (id[1]) { S.pts[id[0] - 1].f.g = id[1]; S.pts[id[1] - 1].f.g = id[0]; }
     r.per.forEach(q => { const k = pc(q[0] < 0 ? id[-q[0] - 1] : q[0], q[1] < 0 ? id[-q[1] - 1] : q[1], q[2], q[4], q[3]); if (q[5]) k.r = 1; S.per.push(k); }); sel = id[0]- 1; O.v = {};
   }, true);
 }
@@ -1097,7 +1152,7 @@ function pintaCaudal() {
   por($('cdv'), cd.v); $('cdv').classList.toggle('dado', cd.v.trim() !== ''); $('cdu').value = cd.u; [...$('cdp').options].forEach(o => { o.disabled = !c.toca.includes(+o.value); }); $('cdp').value = c.n;
   $('cdr').textContent = c.m > 0 ? cd.u === 'kgs' ? tn('= {0} m³/h', fmt(c.m * 3600 * pts[c.n - 1].e.V, 0)) : tn('= {0} kg/s de ar seco', fmt(c.m, 3)) : ''; $('cdb').disabled = !(c.m > 0);
 }
-function aplicaCaudal() { const c = caudalPonto(); if (!(c.m > 0)) return; const f = c.tem > 0 ? c.m / c.tem : 0; muda(null, () => { S.per.forEach((q, i) => { q.m = curto(f && per[i].mar > 0 ? per[i].mar * f : c.m, 4); q.u = 'kgs'; }); }, true); }
+function aplicaCaudal() { const c = caudalPonto(); if (!(c.m > 0)) return; const f = c.tem > 0 ? c.m / c.tem : 0; muda(null, () => { S.per.forEach((q, i) => { if (daSala(q)) delete S.pts[q.a - 1].f; q.m = curto(f && per[i].mar > 0 ? per[i].mar * f : c.m, 4); q.u = 'kgs'; }); }, true); }
 /* ---------- Cores ---------- */
 function abrePaleta(b) {
   const p = $('paleta'), q = b.dataset.cor, r = b.getBoundingClientRect(); p.dataset.q = q;
@@ -1108,7 +1163,7 @@ function fechaPaleta(volta) { const p = $('paleta'); p.hidden = true; if (volta)
 /* ---------- Ligação para partilhar ----------
    Vai tudo depois do #, que o navegador não envia ao servidor. Ao abrir, cada valor é conferido. */
 function ligacao() {
-  const d = [1, S.z, S.cond ? 1 : 0, LIM.map(k => S.g[k]), ['TBH', 'H', 'V'].map(k => S.g[k] ? 1 : 0), S.pts.map(p => [p.nome].concat(...p.o.map(k => [k, p.v[k]]))), S.per.map(q => [q.a, q.b, q.m, q.ic, q.u, q.r ? 1 : 0])];
+  const d = [1, S.z, S.cond ? 1 : 0, LIM.map(k => S.g[k]), ['TBH', 'H', 'V'].map(k => S.g[k] ? 1 : 0), S.pts.map(p => { const l = [p.nome].concat(...p.o.map(k => [k, p.v[k]])), f = p.f; if (f) l.push([f.t, f.a, f.b, f.k, f.g, f.v, f.u || {}]); return l; }), S.per.map(q => [q.a, q.b, q.m, q.ic, q.u, q.r ? 1 : 0])];
   const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   return (/github\.io$/.test(location.hostname) ? location.origin + location.pathname : 'https://guiks-zero.github.io/') + '#s=' + b;
 }
@@ -1118,12 +1173,19 @@ function lerLigacao(h) {
     const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.slice(3).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))), tx = (x, n) => String(x === null || x === undefined ? '' : x).slice(0, n || 16), cod = CAMPOS.map(c => c[0]);
     if (d[0] !== 1 || !d[5].length || d[5].length > MAX || d[6].length > MAX) return null;
     const P = d[5].map(q => { const p = pt(tx(q[0], 80)); for (let i = 1; i < q.length && i < 5; i += 2) if (cod.includes(q[i]) && !p.o.includes(q[i])) { p.o.push(q[i]); p.v[q[i]] = tx(q[i + 1]); } return p; }), np = x => Number.isInteger(x) && x >= 0 && x <= P.length ? x : 0;
+    P.forEach((p, i) => { /* receita de um ponto ligado */
+      const q = d[5][i][5]; if (!Array.isArray(q) || !Object.keys(OPS).includes(q[0]) || q[0] === 'mip' || p.o.length < 2) return;
+      const f = { t: q[0], a: np(q[1]), b: np(q[2]), k: q[3] === 1 ? 1 : 0, g: np(q[4]), v: {}, u: {} }, c = OPS[f.t].c, quer = k => c.some(x => x[0] === k);
+      if ((quer('a') && !f.a) || (quer('b') && !f.b) || (f.k && f.t !== 'rec')) return; c.forEach(x => { if (x[2] === 'n' && q[5] && q[5][x[0]] !== undefined) f.v[x[0]] = tx(q[5][x[0]]); });
+      ['ma', 'mb'].forEach(k => { const x = q[6] && q[6][k]; if (typeof x === 'number' && x > 0 && x < 1e6) f.u[k] = x; }); p.f = f; });
     const Q = d[6].map(q => { const k = pc(np(q[0]), np(q[1]), tx(q[2]), Number.isInteger(q[3]) && q[3] >= 0 && q[3] < CORES.length ? q[3] : 0, UNID.some(u => u[0] === q[4]) ? q[4] : 'kgs'); if (q[5] === 1) k.r = 1; return k; });
     const g = {}; LIM.forEach((k, i) => { g[k] = tx(d[3][i]); }); ['TBH', 'H', 'V'].forEach((k, i) => { g[k] = d[4][i] === 1; });
     return { z: tx(d[1]), cond: d[2] === 1, pts: P, per: Q, g, nota: '' };
   } catch (e) { return null; }
 }
 function limpaHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+let recado = '', recadoT = 0;
+function daRecado(x) { recado = x; const c = $('cursor'); c.textContent = x; c.className = 'recado'; clearTimeout(recadoT); recadoT = setTimeout(() => { recado = ''; c.className = 'sub'; c.textContent = tr(dica); }, 5000); }
 /* Arrastar um ponto: fica definido por Tbs e w. */
 const sv = $('carta'); let ar = null, vazio = null;
 /* No telemóvel, arrastar um ponto não pode fazer rolar a página. */
@@ -1140,11 +1202,12 @@ sv.addEventListener('pointermove', e => {
   }
   const el = $('elastico'); if (el) { const r = sv.getBoundingClientRect(); el.setAttribute('d', e.pointerType === 'mouse' && !ar ? 'M' + el.dataset.x + ' ' + el.dataset.y + 'L' + (e.clientX - r.left) + ' ' + (e.clientY - r.top) : ''); }
   if (ar && (ar.on || Math.hypot(e.clientX - ar.x, e.clientY - ar.y) > 4)) {
-    ar.on = true; t = Math.round(Math.max(g.tmin, Math.min(g.tmax, t)) * 10) / 10; w = Math.max(g.wmin, Math.min(g.wmax, w, Math.floor(wSat(t, P0) * 1e5) / 100)); if (w < 0) return;
+    ar.on = true; if (S.pts[sel].f) { daRecado(tn('O ponto {0} é calculado a partir de outros. Muda esses, ou carrega em Desligar.', sel + 1)); return; }
+    t = Math.round(Math.max(g.tmin, Math.min(g.tmax, t)) * 10) / 10; w = Math.max(g.wmin, Math.min(g.wmax, w, Math.floor(wSat(t, P0) * 1e5) / 100)); if (w < 0) return;
     muda(ar.k, () => { S.pts[sel].o = ['TBS', 'W']; S.pts[sel].v = { TBS: fmt(t, 1), W: fmt(Math.floor(w * 100) / 100, 2) }; });
   }
   let x = ''; if (t >= g.tmin && t <= g.tmax && w >= g.wmin && w <= g.wmax) try { const q = calcular(lerNumero(S.z), 'TBS', t, 'W', w); x = 'Cursor: ' + fmt(t, 1) + ' °C, ' + tr('HR') + ' ' + fmt(q.HR, 0) + pct() + ', ' + tr('w') + ' ' + fmt(w, 1) + ' g/kg, h ' + fmt(q.H, 1) + ' kJ/kg'; } catch (z) {}
-  $('cursor').textContent = x || tr(dica);
+  $('cursor').textContent = recado || x || tr(dica);
 });
 const dica = matchMedia('(pointer:fine)').matches ? 'Clica para juntar um ponto. Arrasta um ponto para o mudar. Roda do rato: zoom. Arrasta o fundo: deslocar.' : 'Clica na carta para juntar um ponto. Arrasta um ponto para o mudar.';
 /* Clique (ou toque) numa zona vazia: junta um ponto ali, ou preenche o escolhido se ainda estiver vazio. */
@@ -1162,7 +1225,7 @@ sv.addEventListener('pointerup', e => {
 });
 sv.addEventListener('pointercancel', () => { vazio = null; sv.classList.remove('desloca'); });
 for (const k of ['pointerup', 'pointercancel']) sv.addEventListener(k, () => { ar = null; chave = null; });
-sv.addEventListener('pointerleave', () => { $('cursor').textContent = tr(dica); });
+sv.addEventListener('pointerleave', () => { if (!recado) $('cursor').textContent = tr(dica); });
 /* Roda do rato. Quem já vinha a rolar a página continua a rolar; com a carta toda à vista, a roda volta a ser da página. */
 let foraEm = -1e9, zoomEm = -1e9, roda = null;
 document.addEventListener('wheel', e => { if (!sv.contains(e.target)) foraEm = performance.now(); }, { passive: true });
