@@ -33,7 +33,7 @@ header output{font-weight:600}#lingua{gap:4px}#lingua button{padding:0 6px;backg
 #campos label{display:grid;grid-template-columns:minmax(0,1fr) 96px 46px;gap:8px;align-items:center;padding:2px 0;line-height:1.2}
 #aviso .forte{display:block;margin:4px 0 10px;padding:8px 10px;border-radius:4px;background:#ff9800;color:#111;font-size:15px;font-weight:600}#campos i{font-style:normal;font-weight:600;color:var(--sub);white-space:nowrap}#campos input{text-align:right;font-variant-numeric:tabular-nums}#campos small{font-size:14px;color:var(--sub)}
 #aviso{min-height:42px;margin:8px 0 0;font-size:15px;line-height:1.35}
-#carta{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}#carta{cursor:crosshair}#carta .pt{cursor:grab;touch-action:none}
+#carta{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}#carta{cursor:crosshair}#carta.desloca,#carta.desloca .pt{cursor:grabbing}#ligar.on{background:var(--azul);color:#fff;border-color:var(--azul)}#modo{margin:8px 0;padding:8px 10px;border-radius:4px;background:var(--faixa);font-weight:500;line-height:1.35}#carta .pt{cursor:grab;touch-action:none}
 #cursor{min-height:24px;font-variant-numeric:tabular-nums}
 #vista{margin-top:8px;gap:8px 14px}#vista label{display:flex;align-items:center;gap:6px;min-height:44px}#vista input:not([type=checkbox]){width:62px;padding:4px 8px}#vista [type=checkbox]{width:20px;min-height:20px;accent-color:var(--azul)}
 @media(max-width:860px){#topo{grid-template-columns:minmax(0,1fr)}#campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0 24px}}
@@ -49,7 +49,8 @@ header output{font-weight:600}#lingua{gap:4px}#lingua button{padding:0 6px;backg
 <p id="aviso" role="status"></p>
 <div class="fila" style="margin-top:10px"><button id="limpa">Clear point</button><button id="undo" aria-keyshortcuts="Control+Z">Undo</button><button id="redo" aria-keyshortcuts="Control+Y">Redo</button></div>
 </div><div>
-<div class="fila"><label for="exemplo">Example</label><select id="exemplo"><option value="">Choose…</option><option value="v">Summer cycle</option><option value="i">Winter cycle</option><option value="vi">Summer and winter</option><option value="u">Single point</option><option value="n">Start empty</option></select><span class="sub" id="nota"></span></div>
+<div class="fila"><button id="ligar">Draw processes</button><label for="exemplo">Example</label><select id="exemplo"><option value="">Choose…</option><option value="v">Summer cycle</option><option value="i">Winter cycle</option><option value="vi">Summer and winter</option><option value="u">Single point</option><option value="n">Start empty</option></select><span class="sub" id="nota"></span></div>
+<p id="modo" role="status" hidden></p>
 <svg id="carta" role="img" aria-label="Psychrometric chart with the points and processes"></svg>
 <p id="cursor" class="sub"></p>
 <div class="fila" id="vista"><label>T from <input id="tmin" inputmode="decimal"></label><label>to <input id="tmax" inputmode="decimal"> °C</label><label>W from <input id="wmin" inputmode="decimal"></label><label>to <input id="wmax" inputmode="decimal"> g/kg</label>
@@ -76,8 +77,8 @@ td input,td select{min-height:40px;padding:2px 8px}td input{text-align:right}
 <p class="sub" style="margin-top:10px">Positive: the air gains heat. Negative: the air gives up heat; negative water is condensate.</p></section>
 <section class="band tab"><div class="fila cab"><h2>Points</h2><div class="fila"><button id="maisp">Add point</button><button class="copia" data-t="p">Copy table</button></div></div>
 <div class="scroll"><table id="tp"><thead></thead><tbody></tbody></table></div></section>
-<style>#lim{background:var(--bg)}#sig dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;margin:14px 0 0}#sig dt{font-weight:600}#sig dt b{color:var(--sub);margin-left:6px}#sig dd{margin:2px 0 0;font-size:15px;line-height:1.45}#sig{scroll-margin-top:8px}.liga{color:var(--sat);display:inline-block;padding:6px 0}</style>
-<section class="band tab" id="sig"><h2>What each field means</h2><dl><div><dt><span>Dry bulb</span><b>Tdb</b></dt><dd>Air temperature, read on an ordinary dry thermometer shielded from radiation.</dd></div>
+<style>summary{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"";flex:none;width:9px;height:9px;border:solid var(--sat);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin:0 3px}details[open]>summary::before{transform:rotate(45deg)}#lim h2,#sig h2{margin:0}#lim>div{align-items:start}#lim{background:var(--bg)}#sig dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;margin:14px 0 0}#sig dt{font-weight:600}#sig dt b{color:var(--sub);margin-left:6px}#sig dd{margin:2px 0 0;font-size:15px;line-height:1.45}#sig{scroll-margin-top:8px}.liga{color:var(--sat);display:inline-block;padding:6px 0}</style>
+<section class="band tab" id="sig"><details><summary><h2>What each field means</h2></summary><dl><div><dt><span>Dry bulb</span><b>Tdb</b></dt><dd>Air temperature, read on an ordinary dry thermometer shielded from radiation.</dd></div>
 <div><dt><span>Wet bulb</span><b>Twb</b></dt><dd>Temperature the air reaches if water evaporates into it until it is saturated, with no heat exchanged with the surroundings. A ventilated thermometer with a wet wick reads close to it.</dd></div>
 <div><dt><span>Dew point</span><b>Tdp</b></dt><dd>Temperature at which vapour starts to condense as the air cools. A surface colder than this gets wet.</dd></div>
 <div><dt><span>Relative humidity</span><b>RH</b></dt><dd>Vapour pressure divided by the saturation pressure at the same temperature. At 100%, the air is saturated.</dd></div>
@@ -87,10 +88,10 @@ td input,td select{min-height:40px;padding:2px 8px}td input{text-align:right}
 <div><dt><span>Density</span><b>ρ</b></dt><dd>Total mass, dry air plus vapour, per cubic metre. Because it counts the vapour, it is not exactly 1/v.</dd></div>
 <div><dt><span>Partial vapour pressure</span><b>pw</b></dt><dd>The share of atmospheric pressure that is due to water vapour.</dd></div>
 <div><dt><span>Saturated vapour pressure</span><b>pws</b></dt><dd>Pressure the vapour has when the air is saturated. It depends only on the dry bulb temperature.</dd></div>
-</dl></section>
-<style>#lim>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px 48px}#lim h2{margin-bottom:8px}#lim ul{margin:0;padding-left:20px}#lim li{margin:6px 0}#lim p{margin-bottom:8px}#lim a{color:var(--sat)}#lim .bib{font-size:14px;line-height:1.45;margin-top:12px}</style>
-<section class="band tab" id="lim"><div><div><h2>Limitations</h2><ul><li>Moist air is treated as an ideal gas. The page has not been validated against measurements or a real gas model.</li><li>Pressure comes from altitude through the standard atmosphere, not from a local measurement.</li><li>Each process is only a start and an end state. It does not describe what happens inside a coil, nor does it select equipment.</li><li>Near 0 °C the wet bulb can have two solutions. The page shows one and warns you.</li><li>The core calculation was compared with PsychroLib 2.5.0, which uses the same equations. That confirms the programming, not the physical accuracy.</li></ul><p style="margin-top:12px"><strong>Free tool, provided as is and without warranty. Check the results before using them in a design.</strong></p></div>
-<div><h2>References and credits</h2><p>The method is not original: the equations and coefficients are those published by ASHRAE and by Hyland and Wexler.</p><p>This page grew out of using Jacob Knight’s calculator and was checked against PsychroLib. Thanks to their authors.</p><p>Concept, requirements and user testing: guiks-zero. Code written with the AI assistant Claude. Not affiliated with ASHRAE or the authors cited, who have not reviewed this page.</p><ul class="bib" translate="no"><li>ASHRAE (2021). <i>ASHRAE Handbook: Fundamentals</i>, SI ed., ch. 1. Atlanta: ASHRAE.</li><li>Hyland, R. W., Wexler, A. (1983). Formulations for the thermodynamic properties of the saturated phases of H₂O from 173.15 K to 473.15 K. <i>ASHRAE Transactions</i>, 89(2A), 500–519.</li><li>Knight, J. (2020). <i>Psychrometric Calculator</i>. <a href="https://www.kwangu.com/work/psychrometric.htm">kwangu.com</a></li><li>Meyer, D., Thevenard, D. (2019). PsychroLib: a library of psychrometric functions to calculate thermodynamic properties of air. <i>Journal of Open Source Software</i>, 4(33), 1137. <a href="https://doi.org/10.21105/joss.01137">doi.org/10.21105/joss.01137</a></li><li>Romps, D. M. (2026). Wet-bulb temperature from pressure, relative humidity, and air temperature. <i>Journal of Applied Meteorology and Climatology</i>, 65(2), 285–298. <a href="https://doi.org/10.1175/JAMC-D-25-0130.1">doi.org/10.1175/JAMC-D-25-0130.1</a></li></ul></div></div></section>
+</dl></details></section>
+<style>#lim>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 48px}#lim ul{margin:0;padding-left:20px}#lim li{margin:6px 0}#lim p{margin-bottom:8px}#lim a{color:var(--sat)}#lim .bib{font-size:14px;line-height:1.45;margin-top:12px}</style>
+<section class="band tab" id="lim"><div><details><summary><h2>Limitations</h2></summary><ul><li>Moist air is treated as an ideal gas. The page has not been validated against measurements or a real gas model.</li><li>Pressure comes from altitude through the standard atmosphere, not from a local measurement.</li><li>Each process is only a start and an end state. It does not describe what happens inside a coil, nor does it select equipment.</li><li>Near 0 °C the wet bulb can have two solutions. The page shows one and warns you.</li><li>The core calculation was compared with PsychroLib 2.5.0, which uses the same equations. That confirms the programming, not the physical accuracy.</li></ul></details>
+<details><summary><h2>References and credits</h2></summary><p>The method is not original: the equations and coefficients are those published by ASHRAE and by Hyland and Wexler.</p><p>This page grew out of using Jacob Knight’s calculator and was checked against PsychroLib. Thanks to their authors.</p><p>Concept, requirements and user testing: guiks-zero. Code written with the AI assistant Claude. Not affiliated with ASHRAE or the authors cited, who have not reviewed this page.</p><ul class="bib" translate="no"><li>ASHRAE (2021). <i>ASHRAE Handbook: Fundamentals</i>, SI ed., ch. 1. Atlanta: ASHRAE.</li><li>Hyland, R. W., Wexler, A. (1983). Formulations for the thermodynamic properties of the saturated phases of H₂O from 173.15 K to 473.15 K. <i>ASHRAE Transactions</i>, 89(2A), 500–519.</li><li>Knight, J. (2020). <i>Psychrometric Calculator</i>. <a href="https://www.kwangu.com/work/psychrometric.htm">kwangu.com</a></li><li>Meyer, D., Thevenard, D. (2019). PsychroLib: a library of psychrometric functions to calculate thermodynamic properties of air. <i>Journal of Open Source Software</i>, 4(33), 1137. <a href="https://doi.org/10.21105/joss.01137">doi.org/10.21105/joss.01137</a></li><li>Romps, D. M. (2026). Wet-bulb temperature from pressure, relative humidity, and air temperature. <i>Journal of Applied Meteorology and Climatology</i>, 65(2), 285–298. <a href="https://doi.org/10.1175/JAMC-D-25-0130.1">doi.org/10.1175/JAMC-D-25-0130.1</a></li></ul></details></div><p style="margin-top:12px"><strong>Free tool, provided as is and without warranty. Check the results before using them in a design.</strong></p></section>
 <style>#base{background:var(--azul);color:#fff}#base div{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px 36px}#base h2{font-size:18px;margin-bottom:4px}#base p{font-size:15px}</style>
 <section class="band" id="base"><div>
 <article><h2>Equations</h2><p>ASHRAE Fundamentals 2021, chapter 1, with moist air as an ideal gas. Values are per kg of dry air, except density, which is that of the moist air.</p></article>
@@ -441,6 +442,11 @@ const TEXTO = {
 "Massa total, ar seco mais vapor, por metro cúbico. Por contar o vapor, não é exatamente 1/v.": ["Total mass, dry air plus vapour, per cubic metre. Because it counts the vapour, it is not exactly 1/v.", "Masa total, aire seco más vapor, por metro cúbico. Como cuenta el vapor, no es exactamente 1/v.", "Masse totale, air sec plus vapeur, par mètre cube. Comme elle compte la vapeur, elle n’est pas exactement 1/v.", "Gesamtmasse aus trockener Luft und Dampf je Kubikmeter. Da der Dampf mitzählt, ist sie nicht genau 1/v."],
 "Parte da pressão atmosférica que se deve ao vapor de água.": ["The share of atmospheric pressure that is due to water vapour.", "Parte de la presión atmosférica que se debe al vapor de agua.", "Part de la pression atmosphérique due à la vapeur d’eau.", "Anteil des Luftdrucks, der auf den Wasserdampf entfällt."],
 "Pressão que o vapor tem quando o ar está saturado. Só depende da temperatura de bolbo seco.": ["Pressure the vapour has when the air is saturated. It depends only on the dry bulb temperature.", "Presión que tiene el vapor cuando el aire está saturado. Solo depende de la temperatura de bulbo seco.", "Pression de la vapeur quand l’air est saturé. Elle ne dépend que de la température de bulbe sec.", "Druck des Dampfs, wenn die Luft gesättigt ist. Er hängt nur von der Trockenkugeltemperatur ab."],
+"Desenhar percursos": ["Draw processes", "Dibujar procesos", "Tracer des évolutions", "Änderungen zeichnen"],
+"Terminar": ["Finish", "Terminar", "Terminer", "Fertig"],
+"Clica no ponto de partida, ou numa zona vazia para criar um.": ["Click the start point, or an empty spot to create one.", "Haz clic en el punto de salida, o en una zona vacía para crear uno.", "Cliquez sur le point de départ, ou sur une zone vide pour en créer un.", "Startpunkt anklicken oder freie Stelle, um einen zu erstellen."],
+"Partida: ponto {0}. Clica no ponto de chegada, ou numa zona vazia para criar um.": ["Start: point {0}. Click the end point, or an empty spot to create one.", "Salida: punto {0}. Haz clic en el punto de llegada, o en una zona vacía para crear uno.", "Départ : point {0}. Cliquez sur le point d’arrivée, ou sur une zone vide pour en créer un.", "Start: Punkt {0}. Endpunkt anklicken oder freie Stelle, um einen zu erstellen."],
+"Clica para juntar um ponto. Arrasta um ponto para o mudar. Roda do rato: zoom. Arrasta o fundo: deslocar.": ["Click to add a point. Drag a point to change it. Mouse wheel: zoom. Drag the background: pan.", "Haz clic para añadir un punto. Arrastra un punto para cambiarlo. Rueda del ratón: zoom. Arrastra el fondo: desplazar.", "Cliquez pour ajouter un point. Faites glisser un point pour le modifier. Molette : zoom. Faites glisser le fond : déplacer.", "Klicken, um einen Punkt hinzuzufügen. Punkt ziehen, um ihn zu ändern. Mausrad: Zoom. Hintergrund ziehen: verschieben."],
 "Bolbo seco": ["Dry bulb", "Bulbo seco", "Bulbe sec", "Trockenkugel"],
 "Ponto de orvalho": ["Dew point", "Punto de rocío", "Point de rosée", "Taupunkt"],
 "Humidade relativa": ["Relative humidity", "Humedad relativa", "Humidité relative", "Relative Feuchte"],
@@ -599,13 +605,15 @@ const EX = {
   u: () => ({ z: '0', pts: [pt('Sala',{TBS:'26',HR:'50'})], per: [], g: Object.assign(vis('0','50','0','30'), { TBH: true }), nota: 'Valores de exemplo.' }),
   n: () => ({ z: '0', pts: [pt('')], per: [], g: vis('0','50','0','30'), nota: '' })
 };
+let lig = null; /* a desenhar percursos: { de: n.º do ponto de partida, ou 0 } */
 let S, sel = 0, hist = [], fut = [], chave = null, pts = [], per = [], P0 = 101325, vista = null;
 const cor = i => 'var(--c' + i + ')';
 const guardar = () => { try { localStorage.setItem('psicro1', JSON.stringify({ S, sel })); } catch (e) {} };
 
+const foto = () => JSON.stringify({ S, sel, de: lig ? lig.de : 0 });
 /* Uma alteração: guarda o estado anterior (uma vez por campo editado), muda e recalcula. */
 function muda(k, f, estrutura) {
-  if (k === null || k !== chave) { hist.push(JSON.stringify({ S, sel })); if (hist.length > 100) hist.shift(); }
+  if (k === null || k !== chave) { hist.push(foto()); if (hist.length > 100) hist.shift(); }
   fut = []; chave = k; f(); if (estrutura) montar(); atualizar();
 }
 function campo(i, c, x) {
@@ -627,7 +635,7 @@ function calcularTudo() {
     const a = pts[q.a - 1], b = pts[q.b - 1], r = { a, b, ic: q.ic, c: null, mt: '' };
     if (!a || !b) r.mt = tr('Escolhe os dois pontos.'); else if (a === b) r.mt = tr('A partida e a chegada são o mesmo ponto.');
     else if (!a.e || !b.e) r.mt = tr('O ponto ' + (a.e ? b.n : a.n) + ' não está calculado.');
-    else { const x = lerNumero(q.m); r.ok = x > 0; const m = r.ok ? (q.u === 'kgs' ? x : x / 3600 / (q.u === 'in' ? a : b).e.V) : 0;
+    else { const x = lerNumero(q.m); r.ok = x > 0; const m = r.mar = r.ok ? (q.u === 'kgs' ? x : x / 3600 / (q.u === 'in' ? a : b).e.V) : 0;
       r.c = calorPercurso(a.e, b.e, m); r.mt = tr(nomeProcesso(r.c) + (r.ok ? '' : q.m.trim() ? ' (caudal inválido)' : ' (falta o caudal)')); }
     return r;
   });
@@ -658,7 +666,7 @@ function volumeCurto(p) {
 }
 function atualizar() {
   calcularTudo();
-  por($('alt'), S.z); $('patm').textContent = isNaN(P0) ? '–' : fmt(P0, 0) + ' Pa'; $('nota').textContent = tr(S.nota || '');
+  por($('alt'), S.z); $('patm').textContent = isNaN(P0) ? '–' : fmt(P0, 0) + ' Pa'; $('nota').textContent = tr(S.nota || ''); fala();
   const p = S.pts[sel], r = pts[sel]; por($('nome'), p.nome);
   CAMPOS.forEach(c => { const el = $('f' + c[0]); por(el, p.o.includes(c[0]) ? p.v[c[0]] : val(r, c[0], c[3])); el.classList.toggle('dado', p.o.includes(c[0])); });
   document.querySelectorAll('#tp input').forEach(el => { const i = +el.dataset.p, c = CAMPOS.find(k => k[0] === el.dataset.c), q = S.pts[i], d = q.o.includes(c[0]); por(el, d ? q.v[c[0]] : val(pts[i], c[0], c[3])); el.classList.toggle('dado', d); });
@@ -668,7 +676,7 @@ function atualizar() {
   for (const k of ['tmin','tmax','wmin','wmax']) por($(k), S.g[k]);
   for (const k of ['TBH','H','V']) $('v' + k).checked = S.g[k];
   $('undo').disabled = !hist.length; $('redo').disabled = !fut.length;
-  desenhar();
+  desenhar(); realce();
   const a = $('aviso'), fora = r.e && vista && !dentroDaCarta(vista.g, r.e);
   a.className = r.m || fora ? 'erro' : 'sub';
   a.textContent = r.m || [fora ? tr('Calculado, mas fora da carta. Usa «Ajustar aos pontos».') : '', r.e && zonaDupla(r.e) ? tr('Perto de 0 °C o bolbo húmido tem duas soluções, uma sobre água e outra sobre gelo. Confirma com outra variável.') : ''].filter(Boolean).join(' ');
@@ -707,13 +715,14 @@ function carta(L, A, g, C) {
   const sl = pts[sel];
   if (sl && sl.e && dentroDaCarta(g, sl.e)) s.push('<path d="M' + n(X(sl.e.TBS)) + ' ' + n(Y(g.wmin)) + 'V' + n(Y(sl.e.W)) + 'H' + n(X(g.tmax)) + '" fill="none" stroke="' + C('c1') + '" stroke-dasharray="4 3"/>');
   const cp = {};
+  s.push('<clipPath id="corte"><rect x="' + n(me) + '" y="' + n(mt) + '" width="' + n(L - me - md) + '" height="' + n(A - mt - mb) + '"/></clipPath><g clip-path="url(#corte)">');
   per.forEach(q => {
     if (!q.c) return; [q.a.n, q.b.n].forEach(k => { cp[k] = cp[k] === undefined || cp[k] === q.ic ? q.ic : -1; });
-    if (!dentroDaCarta(g, q.a.e) || !dentroDaCarta(g, q.b.e)) return;
     const x0 = X(q.a.e.TBS), y0 = Y(q.a.e.W), dx = X(q.b.e.TBS) - x0, dy = Y(q.b.e.W) - y0, c = Math.hypot(dx, dy); if (c < 26) return;
     const ux = dx / c, uy = dy / c, bx = x0 + dx - 13 * ux, by = y0 + dy - 13 * uy, t = Math.min(14, c - 25), f = (k, l) => n(bx - k * ux - l * uy) + ' ' + n(by - k * uy + l * ux);
     s.push('<path d="M' + n(x0 + 12 * ux) + ' ' + n(y0 + 12 * uy) + 'L' + f(t, 0) + '" stroke="' + C('c' + q.ic) + '" stroke-width="3"/><path d="M' + f(0, 0) + 'L' + f(t, 6) + 'L' + f(t, -6) + 'Z" fill="' + C('c' + q.ic) + '"/>');
   });
+  s.push('</g>');
   /* Seta para o ponto escolhido, quando nenhum percurso lhe toca. */
   if (sl && sl.e && cp[sl.n] === undefined && dentroDaCarta(g, sl.e)) {
     const x = X(sl.e.TBS), y = Y(sl.e.W), ux = x < 110 ? -.7 : .7, uy = y < 90 ? -.7 : .7, bx = x - 14 * ux, by = y - 14 * uy;
@@ -725,7 +734,7 @@ function carta(L, A, g, C) {
     s.push('<g class="pt" data-i="' + i + '"><circle cx="' + n(x) + '" cy="' + n(y) + '" r="20" fill="transparent"/><circle cx="' + n(x) + '" cy="' + n(y) + '" r="11" fill="' + (on ? c : C('bg')) + '" stroke="' + c + '" stroke-width="2.2"/>');
     txt(x, y + 4.5, p.n, { c: on ? C('bg') : c, b: 1 }); s.push('</g>');
   });
-  return { svg: s.join(''), g, inv: (x, y) => [g.tmin + (x - me) / (L - me - md) * (g.tmax - g.tmin), g.wmin + (A - mb - y) / (A - mt - mb) * (g.wmax - g.wmin)] };
+  return { svg: s.join(''), g, xy: e => [X(e.TBS), Y(e.W)], inv: (x, y) => [g.tmin + (x - me) / (L - me - md) * (g.tmax - g.tmin), g.wmin + (A - mb - y) / (A - mt - mb) * (g.wmax - g.wmin)] };
 }
 function limites() { const g = { TBH: S.g.TBH, H: S.g.H, V: S.g.V }; for (const k of ['tmin','tmax','wmin','wmax']) g[k] = lerNumero(S.g[k]); validarCarta(g); return g; }
 function desenhar() {
@@ -755,16 +764,17 @@ document.addEventListener('change', e => {
   const t = e.target, d = t.dataset;
   if (d.k && d.k !== 'm') muda(null, () => { S.per[d.q][d.k] = d.k === 'u' ? t.value : +t.value; });
   else if (/^v(TBH|H|V)$/.test(t.id)) muda(null, () => { S.g[t.id.slice(1)] = t.checked; });
-  else if (t.id === 'exemplo' && t.value) { const k = t.value; t.value = ''; muda(null, () => { S = converter(EX[k]()); sel = 0; }, true); }
+  else if (t.id === 'exemplo' && t.value) { const k = t.value; t.value = ''; muda(null, () => { if (lig) lig.de = 0; S = converter(EX[k]()); sel = 0; }, true); }
 });
 /* Desfaz (hist → fut) ou refaz (fut → hist), e devolve o cursor ao campo onde estava. */
 function volta(de, para) {
   if (!de.length) return;
   const a = document.activeElement, id = a && a.matches('input') ? a.id : ''; if (id) a.blur();
-  para.push(JSON.stringify({ S, sel })); ({ S, sel } = JSON.parse(de.pop())); chave = null; montar(); atualizar();
+  para.push(foto()); const o = JSON.parse(de.pop()); S = o.S; sel = o.sel; if (lig) lig.de = o.de || 0; chave = null; montar(); atualizar();
   if (id && $(id)) $(id).focus();
 }
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && lig) { modo(false); return; }
   if (!(e.ctrlKey || e.metaKey) || e.altKey) return; const k = e.key.toLowerCase();
   if (k === 'z' || k === 'y') { e.preventDefault(); if (k === 'y' || e.shiftKey) volta(fut, hist); else volta(hist, fut); }
 });
@@ -775,7 +785,8 @@ document.addEventListener('click', e => {
   if (d.l) { lingua(d.l); try { localStorage.setItem('psicro_lingua', lg); } catch (x) {} converter(S); const cv = h => { const o = JSON.parse(h); converter(o.S); return JSON.stringify(o); }; hist = hist.map(cv); fut = fut.map(cv); $('cursor').textContent = tr(dica); montar(); atualizar(); }
   else if (d.sel) { sel = +d.sel; marca(); atualizar(); }
   else if (b.id === 'mais1' || b.id === 'maisp') juntaP();
-  else if (d.fp || b.id === 'menos1') muda(null, () => { const i = d.fp ? +d.fp : sel; S.pts.splice(i, 1); if (!S.pts.length) S.pts.push(pt('')); const f = k => k === i + 1 ? 0 : k > i + 1 ? k - 1 : k; S.per = S.per.filter(q => q.a !== i + 1 && q.b !== i + 1); S.per.forEach(q => { q.a = f(q.a); q.b = f(q.b); }); if (sel > i) sel--; }, true);
+  else if (b.id === 'ligar') modo(!lig);
+  else if (d.fp || b.id === 'menos1') muda(null, () => { if (lig) lig.de = 0; const i = d.fp ? +d.fp : sel; S.pts.splice(i, 1); if (!S.pts.length) S.pts.push(pt('')); const f = k => k === i + 1 ? 0 : k > i + 1 ? k - 1 : k; S.per = S.per.filter(q => q.a !== i + 1 && q.b !== i + 1); S.per.forEach(q => { q.a = f(q.a); q.b = f(q.b); }); if (sel > i) sel--; }, true);
   else if (d.fq) muda(null, () => S.per.splice(+d.fq, 1), true);
   else if (b.id === 'maisq') { if (S.per.length < MAX) muda(null, () => { const u = S.per[S.per.length - 1], n = S.pts.length; S.per.push(u ? pc(u.b, u.b < n ? u.b + 1 : 0, u.m, u.ic, u.u) : pc(1, n > 1 ? 2 : 0, '1000', 0, 'out')); }, true); }
   else if (b.id === 'limpa') muda(null, () => { S.pts[sel].o = []; S.pts[sel].v = {}; });
@@ -806,14 +817,55 @@ function png(b) {
   im.onload = () => { const c = document.createElement('canvas'); c.width = 2 * L; c.height = 2 * A; c.getContext('2d').drawImage(im, 0, 0, 2 * L, 2 * A); c.toBlob(x => salvar(b, lg === 'pt' ? 'carta_psicrometrica.png' : 'psychrometric_chart.png', x)); };
   im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + 2 * L + '" height="' + 2 * A + '" viewBox="0 0 ' + L + ' ' + A + '" font-family="Arial,sans-serif">' + s + '</svg>');
 }
+/* Desenhar percursos: cada clique liga o ponto anterior ao ponto clicado. */
+const curto = (x, d) => { const s = fmt(Math.round(x * 10 ** d) / 10 ** d + 0, d); return /[.,]/.test(s) ? s.replace(/0+$/, '').replace(/[.,]$/, '') : s; };
+function modo(on) { lig = on ? { de: 0 } : null; $('ligar').classList.toggle('on', !!on); chave = null; atualizar(); }
+function fala() {
+  if (lig && lig.de && !(pts[lig.de - 1] && pts[lig.de - 1].e)) lig.de = 0;
+  $('modo').hidden = !lig; $('nota').hidden = !!lig; $('ligar').textContent = lig ? tr('Terminar') : tr('Desenhar percursos');
+  if (lig) $('modo').textContent = lig.de ? tn('Partida: ponto {0}. Clica no ponto de chegada, ou numa zona vazia para criar um.', lig.de) : tr('Clica no ponto de partida, ou numa zona vazia para criar um.');
+}
+/* Marca o ponto de partida e estica uma linha até ao rato. */
+function realce() {
+  if (!lig || !lig.de || !vista || isNaN(P0)) return; const e = pts[lig.de - 1].e; if (!dentroDaCarta(vista.g, e)) return;
+  const [x, y] = vista.xy(e); $('carta').insertAdjacentHTML('beforeend', '<g pointer-events="none"><circle cx="' + x + '" cy="' + y + '" r="16" fill="none" stroke="var(--c0)" stroke-width="3"/><path id="elastico" data-x="' + x + '" data-y="' + y + '" stroke="var(--c0)" stroke-width="2" stroke-dasharray="6 5" fill="none"/></g>');
+}
+/* Percurso novo. Caudal: o ar seco que chega ao ponto de partida menos o que já saiu de lá; sem isso, o do último percurso. */
+function percursoNovo(a, b) {
+  const A = pts[a - 1].e, B = pts[b - 1].e, dT = B.TBS - A.TBS, dw = B.W - A.W, soma = k => per.reduce((x, r, i) => x + (S.per[i][k] === a && r.mar > 0 ? r.mar : 0), 0);
+  const ic = dT < -.05 ? (dw > .02 ? 2 : 0) : dT > .05 ? (dw > .02 ? 3 : 1) : dw > .02 ? 2 : dw < -.02 ? 4 : 5;
+  const ent = soma('b'), resto = ent - soma('a'), u = S.per[S.per.length - 1];
+  return ent > 0 ? pc(a, b, curto(resto > .01 * ent ? resto : ent, 4), ic, 'kgs') : u ? pc(a, b, u.m, ic, u.u) : pc(a, b, '1000', ic, 'out');
+}
+function ligaPonto(n) {
+  const de = lig.de; if (!pts[n - 1].e) return;
+  if (de && de !== n && S.per.length < MAX && !S.per.some(q => q.a === de && q.b === n)) muda(null, () => { S.per.push(percursoNovo(de, n)); lig.de = n; }, true);
+  else { lig.de = de === n ? 0 : n; atualizar(); }
+}
+/* Zoom: a temperatura e a humidade debaixo do rato ficam no mesmo sítio. fino guarda os limites antes de arredondar. */
+const LIM = ['tmin', 'tmax', 'wmin', 'wmax']; let fino = null;
+function limitesNovos(k, g) { muda(k, () => { for (const c of LIM) S.g[c] = curto(g[c], 1); }); fino = Object.assign({ txt: LIM.map(c => S.g[c]).join() }, g); }
+const limitesFinos = () => fino && fino.txt === LIM.map(c => S.g[c]).join() ? fino : vista.g;
+function zoom(f, t, w) {
+  const g = limitesFinos(), l = (x, a, b) => Math.min(b, Math.max(a, x)); t = l(t, g.tmin, g.tmax); w = l(w, g.wmin, g.wmax);
+  if (f < 1) f = Math.min(1, Math.max(f, 6 / (g.tmax - g.tmin), 2 / (g.wmax - g.wmin))); if (f === 1) return;
+  limitesNovos('zoom', { tmin: Math.max(-40, t - (t - g.tmin) * f), tmax: Math.min(90, t + (g.tmax - t) * f), wmin: Math.max(0, w - (w - g.wmin) * f), wmax: Math.min(200, w + (g.wmax - w) * f) });
+}
 /* Arrastar um ponto: fica definido por Tbs e w. */
 const sv = $('carta'); let ar = null, vazio = null;
 /* No telemóvel, arrastar um ponto não pode fazer rolar a página. */
 sv.addEventListener('touchstart', e => { if (e.target.closest('.pt')) e.preventDefault(); }, { passive: false });
 const pos = e => { const r = sv.getBoundingClientRect(); return vista.inv(e.clientX - r.left, e.clientY - r.top); };
-sv.addEventListener('pointerdown', e => { const g = e.target.closest('.pt'); vazio = !g && e.isPrimary && e.button === 0 ? { x: e.clientX, y: e.clientY } : null; if (!g) return; e.preventDefault(); if (document.activeElement) document.activeElement.blur(); sel = +g.dataset.i; ar = { x: e.clientX, y: e.clientY, on: false, k: 'a' + Date.now() }; sv.setPointerCapture(e.pointerId); marca(); /* só depois do touchstart, senão o alvo do toque desaparece */ requestAnimationFrame(atualizar); });
+sv.addEventListener('pointerdown', e => { const g = e.target.closest('.pt'); vazio = !g && e.isPrimary && e.button === 0 ? { x: e.clientX, y: e.clientY, g: vista && limitesFinos(), k: 'd' + Date.now() } : null; if (!g) { if (vazio && e.pointerType === 'mouse') sv.setPointerCapture(e.pointerId); return; } e.preventDefault(); if (document.activeElement) document.activeElement.blur(); sel = +g.dataset.i; ar = { x: e.clientX, y: e.clientY, on: false, k: 'a' + Date.now() }; sv.setPointerCapture(e.pointerId); marca(); /* só depois do touchstart, senão o alvo do toque desaparece */ requestAnimationFrame(atualizar); });
 sv.addEventListener('pointermove', e => {
   if (!vista || isNaN(P0)) return; let [t, w] = pos(e); const g = vista.g;
+  /* Arrastar o fundo com o rato desloca a carta. */
+  if (vazio && e.pointerType === 'mouse' && (vazio.on || Math.hypot(e.clientX - vazio.x, e.clientY - vazio.y) > 5)) {
+    vazio.on = true; sv.classList.add('desloca'); const r = sv.getBoundingClientRect(), a = vista.inv(vazio.x - r.left, vazio.y - r.top), z = vazio.g;
+    const dt = Math.min(90 - z.tmax, Math.max(-40 - z.tmin, a[0] - t)), dw = Math.min(200 - z.wmax, Math.max(-z.wmin, a[1] - w));
+    limitesNovos(vazio.k, { tmin: z.tmin + dt, tmax: z.tmax + dt, wmin: z.wmin + dw, wmax: z.wmax + dw }); return;
+  }
+  const el = $('elastico'); if (el) { const r = sv.getBoundingClientRect(); el.setAttribute('d', e.pointerType === 'mouse' && !ar ? 'M' + el.dataset.x + ' ' + el.dataset.y + 'L' + (e.clientX - r.left) + ' ' + (e.clientY - r.top) : ''); }
   if (ar && (ar.on || Math.hypot(e.clientX - ar.x, e.clientY - ar.y) > 4)) {
     ar.on = true; t = Math.round(Math.max(g.tmin, Math.min(g.tmax, t)) * 10) / 10; w = Math.max(g.wmin, Math.min(g.wmax, w, Math.floor(wSat(t, P0) * 1e5) / 100)); if (w < 0) return;
     muda(ar.k, () => { S.pts[sel].o = ['TBS', 'W']; S.pts[sel].v = { TBS: fmt(t, 1), W: fmt(Math.floor(w * 100) / 100, 2) }; });
@@ -821,21 +873,35 @@ sv.addEventListener('pointermove', e => {
   let x = ''; if (t >= g.tmin && t <= g.tmax && w >= g.wmin && w <= g.wmax) try { const q = calcular(lerNumero(S.z), 'TBS', t, 'W', w); x = 'Cursor: ' + fmt(t, 1) + ' °C, ' + tr('HR') + ' ' + fmt(q.HR, 0) + pct() + ', ' + tr('w') + ' ' + fmt(w, 1) + ' g/kg, h ' + fmt(q.H, 1) + ' kJ/kg'; } catch (z) {}
   $('cursor').textContent = x || tr(dica);
 });
-const dica = 'Clica na carta para juntar um ponto. Arrasta um ponto para o mudar.';
+const dica = matchMedia('(pointer:fine)').matches ? 'Clica para juntar um ponto. Arrasta um ponto para o mudar. Roda do rato: zoom. Arrasta o fundo: deslocar.' : 'Clica na carta para juntar um ponto. Arrasta um ponto para o mudar.';
 /* Clique (ou toque) numa zona vazia: junta um ponto ali, ou preenche o escolhido se ainda estiver vazio. */
 sv.addEventListener('pointerup', e => {
-  const c = vazio; vazio = null;
-  if (!c || !vista || isNaN(P0) || Math.hypot(e.clientX - c.x, e.clientY - c.y) > 5) return;
+  const c = vazio; vazio = null; sv.classList.remove('desloca');
+  if (lig && ar && !ar.on) { ligaPonto(sel + 1); return; }
+  if (!c || c.on || !vista || isNaN(P0) || Math.hypot(e.clientX - c.x, e.clientY - c.y) > 5) return;
   const g = vista.g; let [t, w] = pos(e);
   if (t < g.tmin || t > g.tmax || w < g.wmin || w > g.wmax || w > wSat(t, P0) * 1000) return;
   t = Math.round(t * 10) / 10; w = Math.min(Math.round(w * 100) / 100, Math.floor(wSat(t, P0) * 1e5) / 100);
   const livre = !S.pts[sel].o.length; if (!livre && S.pts.length >= MAX) return;
   if (document.activeElement) document.activeElement.blur();
-  muda(null, () => { if (!livre) { S.pts.push(pt('')); sel = S.pts.length - 1; } S.pts[sel].o = ['TBS', 'W']; S.pts[sel].v = { TBS: fmt(t, 1), W: fmt(w, 2) }; }, true);
+  muda(null, () => { if (!livre) { S.pts.push(pt('')); sel = S.pts.length - 1; } S.pts[sel].o = ['TBS', 'W']; S.pts[sel].v = { TBS: fmt(t, 1), W: fmt(w, 2) };
+    if (lig) { if (lig.de && S.per.length < MAX) { calcularTudo(); S.per.push(percursoNovo(lig.de, sel + 1)); } lig.de = sel + 1; } }, true);
 });
-sv.addEventListener('pointercancel', () => { vazio = null; });
+sv.addEventListener('pointercancel', () => { vazio = null; sv.classList.remove('desloca'); });
 for (const k of ['pointerup', 'pointercancel']) sv.addEventListener(k, () => { ar = null; chave = null; });
 sv.addEventListener('pointerleave', () => { $('cursor').textContent = tr(dica); });
+/* Roda do rato. Quem já vinha a rolar a página continua a rolar; com a carta toda à vista, a roda volta a ser da página. */
+let foraEm = -1e9, zoomEm = -1e9, roda = null;
+document.addEventListener('wheel', e => { if (!sv.contains(e.target)) foraEm = performance.now(); }, { passive: true });
+sv.addEventListener('wheel', e => {
+  const a = performance.now(), d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1); if (!vista || isNaN(P0) || !d || !e.cancelable) return;
+  if (!e.ctrlKey && (a - foraEm < 300 || (d > 0 && vista.g.tmin <= -40 && vista.g.tmax >= 90 && a - zoomEm > 300))) { foraEm = a; return; }
+  e.preventDefault(); zoomEm = a; const k = Math.max(-300, Math.min(300, d)) * (e.ctrlKey && Math.abs(d) < 50 ? .01 : .0015);
+  if (roda) { roda.k += k; roda.e = e; return; } roda = { k, e };
+  requestAnimationFrame(() => { const r = roda; roda = null; if (!vista || isNaN(P0) || vazio || ar) return; const [t, w] = pos(r.e); if (r.k < 0 || vista.g.tmin > -40 || vista.g.tmax < 90) zoom(Math.exp(r.k), t, w); });
+}, { passive: false });
+document.querySelector('.liga').addEventListener('click', () => { document.querySelector('#sig details').open = true; });
+if (location.hash === '#sig') document.querySelector('#sig details').open = true;
 
 function start(d) {
   let l0 = d && d.lg; if (!l0) try { l0 = localStorage.getItem('psicro_lingua'); } catch (e) {}

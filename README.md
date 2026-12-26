@@ -7,8 +7,8 @@ Online psychrometric calculator and chart in SI units, for HVAC work.
 ## What it does
 
 - **Any two inputs.** Fill in any two of ten properties plus the altitude, and the page works out the rest. There are no drop-downs and no fixed input pair: 39 of the 45 possible pairs are accepted. The other six are refused because the two properties say the same thing, or are too sensitive to rounding.
-- **Live chart.** The chart is redrawn for the altitude you enter. Click it to add a point, or drag a point to change it.
-- **Processes.** Join points to get total, sensible and latent heat in kW, the sensible heat ratio and the water added or condensed.
+- **Live chart.** The chart is redrawn for the altitude you enter. Click it to add a point, or drag a point to change it. Zoom with the mouse wheel and drag the background to pan.
+- **Processes.** Press *Draw processes* and click the points in order, or pick them in the table. You get total, sensible and latent heat in kW, the sensible heat ratio and the water added or condensed.
 - **Export.** Save the chart as PNG and the tables as CSV.
 - **Five languages.** English, Portuguese, Spanish, French and German.
 - **One file.** `index.html` holds everything. There are no libraries and no trackers, and what you type stays in your browser.
