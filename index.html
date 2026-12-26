@@ -526,6 +526,12 @@ const TEXTO = {
 "Com ganhos, a insuflação tem de estar mais fria do que a sala. Com perdas, mais quente.": ["With gains, supply air must be colder than the room. With losses, warmer.", "Con ganancias, la impulsión debe estar más fría que la sala. Con pérdidas, más caliente.", "Avec des apports, le soufflage doit être plus froid que le local. Avec des pertes, plus chaud.", "Bei Gewinnen muss die Zuluft kälter als der Raum sein, bei Verlusten wärmer."],
 "A humidade seria negativa. Muda os dados.": ["Humidity would be negative. Change the inputs.", "La humedad sería negativa. Cambia los datos.", "L’humidité serait négative. Modifiez les données.", "Die Feuchte wäre negativ. Eingaben ändern."],
 "O resultado passa a saturação. Muda os dados.": ["The result is beyond saturation. Change the inputs.", "El resultado supera la saturación. Cambia los datos.", "Le résultat dépasse la saturation. Modifiez les données.", "Das Ergebnis liegt jenseits der Sättigung. Eingaben ändern."],
+"Mistura por percentagem": ["Mixing by percentage", "Mezcla por porcentaje", "Mélange en pourcentage", "Mischung nach Prozent"],
+"Parte do ponto A (massa de ar seco)": ["Share of point A (dry air mass)", "Parte del punto A (masa de aire seco)", "Part du point A (masse d’air sec)", "Anteil von Punkt A (Masse trockener Luft)"],
+"Ponto B (o restante)": ["Point B (the rest)", "Punto B (el resto)", "Point B (le reste)", "Punkt B (der Rest)"],
+"Caudal total da mistura": ["Total mixed flow", "Caudal total de la mezcla", "Débit total du mélange", "Gesamtstrom der Mischung"],
+"A percentagem tem de estar entre 0 e 100.": ["The percentage must be between 0 and 100.", "El porcentaje debe estar entre 0 y 100.", "Le pourcentage doit être compris entre 0 et 100.", "Der Prozentwert muss zwischen 0 und 100 liegen."],
+"{0} % do ponto {1} ({2} kg/s) e {3} % do ponto {4} ({5} kg/s)": ["{0}% of point {1} ({2} kg/s) and {3}% of point {4} ({5} kg/s)", "{0} % del punto {1} ({2} kg/s) y {3} % del punto {4} ({5} kg/s)", "{0} % du point {1} ({2} kg/s) et {3} % du point {4} ({5} kg/s)", "{0} % von Punkt {1} ({2} kg/s) und {3} % von Punkt {4} ({5} kg/s)"],
 "Bolbo seco": ["Dry bulb", "Bulbo seco", "Bulbe sec", "Trockenkugel"],
 "Ponto de orvalho": ["Dew point", "Punto de rocío", "Point de rosée", "Taupunkt"],
 "Humidade relativa": ["Relative humidity", "Humedad relativa", "Humidité relative", "Relative Feuchte"],
@@ -983,12 +989,20 @@ const cx = k => { const c = opV(k); return [c.m, c.u]; };
 /* Estado de chegada para um calor sensível e um latente dados, com as mesmas contas da tabela dos percursos. */
 function comCalor(p, qs, ql, m) { let t = p.t, w = p.w; for (let i = 0; i < 60; i++) { const T = p.t + qs / m / (1.006 + 1.86 * (p.w + w) / 2); w = p.w + ql / m / (2501 + 1.86 * (p.t + t) / 2); t = T; } return [t, w]; }
 const pct1 = (k, min, max) => { const x = N(k); if (!(x >= min && x <= max)) throw new Error('As percentagens vão de 0 a 100.'); return x / 100; };
+/* Mistura com a parte x do ponto A e o restante do ponto B, em massa de ar seco. */
+function estadoMip() {
+  const a = EP('a'), b = EP('b'), x = N('x') / 100; if (a.n === b.n) throw new Error('Escolhe dois pontos diferentes.'); if (!(x > 0 && x < 1)) throw new Error('A percentagem tem de estar entre 0 e 100.');
+  const w = x * a.w + (1 - x) * b.w; return { a, b, x, w, t: Tdeh(x * a.h + (1 - x) * b.h, w) };
+}
 const FRIO = 'Abaixo do ponto de orvalho há condensação. Usa uma das baterias frias.', HVAP = 2675.6; /* kJ/kg, vapor saturado a 100 °C */
 const OPS = {
   mis: { n: 'Mistura de dois caudais', c: [['a', 'Ponto A', 'p'], ['ma', 'Caudal A', 'm'], ['b', 'Ponto B', 'p'], ['mb', 'Caudal B', 'm']], f() {
     const a = EP('a'), b = EP('b'); if (a.n === b.n) throw new Error('Escolhe dois pontos diferentes.');
     const x = Mar('ma', a), y = Mar('mb', b), w = (x * a.w + y * b.w) / (x + y);
     return { pts: [{ n: 'Mistura', t: Tdeh((x * a.h + y * b.h) / (x + y), w), w }], per: [[a.n, -1, ...cx('ma'), 6], [b.n, -1, ...cx('mb'), 6]] }; } },
+  mip: { n: 'Mistura por percentagem', c: [['a', 'Ponto A', 'p'], ['x', 'Parte do ponto A (massa de ar seco)', 'n', '%'], ['b', 'Ponto B (o restante)', 'p'], ['mt', 'Caudal total da mistura', 'm']], f() {
+    const s = estadoMip(), m = Mar('mt', { e: { V: volume(s.t, s.w, P0) } }), x = curto(s.x * m, 4), y = curto((1 - s.x) * m, 4);
+    return { pts: [{ n: 'Mistura', t: s.t, w: s.w }], per: [[s.a.n, -1, x, 'kgs', 6], [s.b.n, -1, y, 'kgs', 6]], partes: [s.a.n, s.x, m * s.x, s.b.n, 1 - s.x, m * (1 - s.x)] }; } },
   sen: { n: 'Aquecimento ou arrefecimento sensível', c: [['a', 'Partida', 'p'], ['ma', 'Caudal', 'm'], ['t', 'Temperatura de chegada', 'n', '°C'], ['q', 'Potência (negativa a arrefecer)', 'n', 'kW', 't']], f() {
     const a = EP('a'), m = Mar('ma', a), t = O.v.q !== undefined && O.v.q !== '' ? Tdeh(a.h + N('q') / m, a.w) : N('t');
     if (t < a.t && a.w > wSat(t, P0)) throw new Error(FRIO);
@@ -1026,6 +1040,7 @@ function opV(k) {
   const bons = pts.filter(p => p.e).map(p => p.n), s = bons.includes(sel + 1) ? sel + 1 : bons[0] || 1;
   if (k === 'a' || (k === 'b' && O.t === 'sal')) return s;
   if (k === 'b') { const a = +opV('a'); return bons.find(n => n > a) || bons.find(n => n !== a) || a; }
+  if (k === 'mt') { const u = per[per.length - 1]; return u && u.mar > 0 ? { m: curto(u.mar, 4), u: 'kgs' } : { m: '1000', u: 'in' }; }
   if (k === 'ma' || k === 'mb') { const c = caudalDe(+opV(k === 'ma' ? 'a' : 'b')); if (c.u !== 'out') return c; const u = per[per.length - 1]; return u && u.mar > 0 ? { m: curto(u.mar, 4), u: 'kgs' } : { m: c.m, u: 'in' }; }
   return k === 'l' && O.t === 'rec' ? '0' : '';
 }
@@ -1043,7 +1058,8 @@ function opCalc() {
   r.pts.forEach(p => { if (!(p.w >= 0)) throw new Error('A humidade seria negativa. Muda os dados.'); if (p.w > wSat(p.t, P0) * 1.000001) throw new Error('O resultado passa a saturação. Muda os dados.'); p.e = calcular(z, 'TBS', p.t, 'W', Math.min(p.w, wSat(p.t, P0)) * 1000); });
   r.txt = r.pts.map(p => tr(p.n) + ': ' + fmt(p.e.TBS, 2) + ' °C, ' + tr('HR') + ' ' + fmt(p.e.HR, 1) + pct() + ', ' + tr('w') + ' ' + fmt(p.e.W, 2) + ' g/kg, h ' + fmt(p.e.H, 2) + ' kJ/kg');
   const E = n => n < 0 ? r.pts[-n - 1].e : pts[n - 1].e, q = r.per[0], x = lerNumero(q[2]), m = q[3] === 'kgs' ? x : x / 3600 / E(q[0]).V;
-  if (O.t !== 'mis') { const c = calorPercurso(E(q[0]), E(q[1]), m); r.txt.push('Q ' + fmt(c.q, 2) + ' kW, ' + tr('Sensível') + ' ' + fmt(c.qs, 2) + ' kW, ' + tr('Latente') + ' ' + fmt(c.ql, 2) + ' kW, ' + tr('Água') + ' ' + fmt(c.agua, 2) + ' kg/h'); }
+  if (r.partes) { const q = r.partes; r.txt.push(tn('{0} % do ponto {1} ({2} kg/s) e {3} % do ponto {4} ({5} kg/s)', curto(q[1] * 100, 2), q[0], fmt(q[2], 3), curto(q[4] * 100, 2), q[3], fmt(q[5], 3))); }
+  else if (O.t !== 'mis') { const c = calorPercurso(E(q[0]), E(q[1]), m); r.txt.push('Q ' + fmt(c.q, 2) + ' kW, ' + tr('Sensível') + ' ' + fmt(c.qs, 2) + ' kW, ' + tr('Latente') + ' ' + fmt(c.ql, 2) + ' kW, ' + tr('Água') + ' ' + fmt(c.agua, 2) + ' kg/h'); }
   if (r.m) r.txt.unshift(tn('Caudal: {0} kg/s de ar seco, {1} m³/h na insuflação', fmt(r.m, 3), fmt(r.m * 3600 * r.pts[0].e.V, 0)));
   return r;
 }
@@ -1057,7 +1073,8 @@ function pintaOp() {
 }
 document.addEventListener('input', e => { const k = e.target.dataset.om; if (k) { O.v[k] = { m: e.target.value, u: opV(k).u }; pintaOp(); } });
 /* Mudar a unidade converte o valor, para o caudal ficar o mesmo. */
-document.addEventListener('change', e => { const k = e.target.dataset.ou; if (!k || aMontar) return; const c = opV(k), p = pts[opV(k === 'ma' ? 'a' : 'b') - 1], u = e.target.value, x = lerNumero(c.m), v = p && p.e ? p.e.V * 3600 : NaN; O.v[k] = { m: x > 0 && v > 0 ? u === 'kgs' ? curto(x / v, 4) : curto(x * v, 0) : c.m, u }; pintaOp(); });
+document.addEventListener('change', e => { const k = e.target.dataset.ou; if (!k || aMontar) return; const c = opV(k), p = pts[opV(k === 'ma' ? 'a' : 'b') - 1], u = e.target.value, x = lerNumero(c.m); let v = NaN; try { if (k === 'mt') { const s = estadoMip(); v = volume(s.t, s.w, P0) * 3600; } else v = p.e.V * 3600; } catch (z) {}
+  O.v[k] = { m: x > 0 && v > 0 ? u === 'kgs' ? curto(x / v, 4) : curto(x * v, 0) : c.m, u }; pintaOp(); });
 function criaOp() {
   let r; try { r = opCalc(); } catch (x) { return; }
   const livre = !S.pts[sel].o.length; if (S.pts.length + r.pts.length - livre > MAX || S.per.length + r.per.length > MAX) return;
