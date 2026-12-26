@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- segurança: só corre o programa desta página e nada pode sair para outros sites. O código sha256 é o do programa: quem mudar o programa à mão tem de o recalcular. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+w63Sh9XZfbn64uHuyBw0E8keWXDCZDE0GW+Re7EQMU='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Psychrometric calculator and chart online (SI units)</title>
 <meta name="description" content="Free online psychrometric calculator and chart in SI units. Enter any two of ten moist air properties and the altitude, plot HVAC processes and get sensible and latent heat in kW.">
 <style>
@@ -31,7 +34,7 @@ header output{font-weight:600}#lingua{gap:4px}#lingua button{padding:0 6px;backg
 #pontos{gap:6px}#pontos button{min-width:44px;padding:4px 8px}#pontos [aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
 #nome{width:100%;margin:12px 0 4px;font-weight:600}
 #campos label{display:grid;grid-template-columns:minmax(0,1fr) 96px 46px;gap:8px;align-items:center;padding:2px 0;line-height:1.2}
-#aviso .forte{display:block;margin:4px 0 10px;padding:8px 10px;border-radius:4px;background:#ff9800;color:#111;font-size:15px;font-weight:600}:lang(de) #campos label>span{hyphens:auto;hyphenate-limit-chars:12 5 5}#campos i{font-style:normal;font-weight:600;color:var(--sub);white-space:nowrap}#campos input{text-align:right;font-variant-numeric:tabular-nums}#campos small{font-size:14px;color:var(--sub)}
+#aviso .forte{display:block;margin:4px 0 10px;padding:8px 10px;border-radius:4px;background:#ff9800;color:#111;font-size:15px;font-weight:600}#campos label>span{hyphens:manual}#campos i{font-style:normal;font-weight:600;color:var(--sub);white-space:nowrap}#campos input{text-align:right;font-variant-numeric:tabular-nums}#campos small{font-size:14px;color:var(--sub)}
 #aviso{min-height:42px;margin:8px 0 0;font-size:15px;line-height:1.35}
 #carta{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}#carta{cursor:crosshair}#carta.desloca,#carta.desloca .pt{cursor:grabbing}#ligar.on{background:var(--azul);color:#fff;border-color:var(--azul)}#modo{margin:8px 0;padding:8px 10px;border-radius:4px;background:var(--faixa);font-weight:500;line-height:1.35}#carta .pt{cursor:grab;touch-action:none}
 #cursor.recado{margin:4px 0;padding:8px 10px;border-radius:4px;background:#ff9800;color:#111;font-weight:600;font-size:15px;line-height:1.35}#cursor{min-height:24px;font-variant-numeric:tabular-nums}
@@ -647,6 +650,7 @@ const TEXTO = {
 "Pressão parcial do vapor (Pa)": ["Vapour partial pressure (Pa)", "Presión parcial de vapor (Pa)", "Pression partielle de vapeur (Pa)", "Wasserdampfpartialdruck (Pa)"],
 "Pressão de saturação (Pa)": ["Saturation vapour pressure (Pa)", "Presión de saturación (Pa)", "Pression de vapeur saturante (Pa)", "Sättigungsdampfdruck (Pa)"]
 };
+Object.setPrototypeOf(TEXTO, null); /* um ponto chamado 'constructor' não pode encontrar nada aqui */
 const LINGUAS = ['en', 'es', 'fr', 'de']; let lg = 'en'; const falta = new Set();
 const MOLDES = [[/^Falta o valor: (.*)\.$/, 'Falta o valor: {0}.'], [/^(.*): fora do intervalo (\S+) a (\S+)\.$/, '{0}: fora do intervalo {1} a {2}.'],
   [/^Estado impossível: daria HR = (\S+) %.*$/, 'Estado impossível: daria HR = {0} % (acima da saturação).'], [/^O ponto (\d+) não está calculado\.$/, 'O ponto {0} não está calculado.']];
@@ -663,7 +667,7 @@ function tr(x) {
 const tn = (k, ...v) => (lg === 'pt' ? k : TEXTO[k][LINGUAS.indexOf(lg)]).replace(/\{(\d)\}/g, (_, i) => v[i]);
 function fmt(x, n) { return x === null ? '-' : x.toFixed(n).replace('.', sep()); }
 /* Nomes dos exemplos e separador decimal acompanham a língua; os nomes dados pela pessoa ficam iguais. */
-const NOMES = ['Exterior', 'Depois do recuperador', 'Sala e retorno', 'Mistura 50/50', 'Saída da bateria fria', 'Saída da bateria quente', 'Rejeição', 'Sala', 'Verão', 'Inverno', 'Mistura', 'Insuflação', 'Depois do humidificador'], INV = {};
+const NOMES = ['Exterior', 'Depois do recuperador', 'Sala e retorno', 'Mistura 50/50', 'Saída da bateria fria', 'Saída da bateria quente', 'Rejeição', 'Sala', 'Verão', 'Inverno', 'Mistura', 'Insuflação', 'Depois do humidificador'], INV = Object.create(null);
 NOMES.forEach(k => [k, ...TEXTO[k]].forEach(x => { INV[x.toLowerCase()] = k; }));
 function traduzNome(n) {
   const k = INV[n.toLowerCase()]; if (k) return tr(k);
@@ -679,7 +683,7 @@ function converter(S) {
 const fixos = [];
 function lingua(x) {
   if (!fixos.length) {
-    const inv = {}; for (const k in TEXTO) if (!inv[TEXTO[k][0]]) inv[TEXTO[k][0]] = k;
+    const inv = Object.create(null); for (const k in TEXTO) if (!inv[TEXTO[k][0]]) inv[TEXTO[k][0]] = k;
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
     while ((n = w.nextNode())) { const c = n.data.trim(), k = n; if (inv[c] && !/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName) && !n.parentNode.closest('#lingua')) { const [a, b] = n.data.split(c); fixos.push([y => { k.data = a + y + b; }, inv[c]]); } }
     document.querySelectorAll('[aria-label],[placeholder]').forEach(e => { for (const a of ['aria-label', 'placeholder']) { const c = e.getAttribute(a); if (inv[c]) fixos.push([y => e.setAttribute(a, y), inv[c]]); } });
@@ -889,7 +893,7 @@ function desenhar() {
 /* ---------- Ligações ---------- */
 function cabecas() {
   if ($('campos').dataset.l === lg) return; $('campos').dataset.l = lg;
-  $('campos').innerHTML = CAMPOS.map(c => '<label for="f' + c[0] + '"><span>' + tr(c[1]) + ' <i>' + (/^[hvρ]$/.test(c[4]) ? c[4] : tr(c[4])) + '</i></span><input id="f' + c[0] + '" data-c="' + c[0] + '" inputmode="decimal" autocomplete="off"><small>' + c[2] + '</small></label>').join('');
+  $('campos').innerHTML = CAMPOS.map(c => '<label for="f' + c[0] + '"><span>' + tr(c[1]).replace(/(dampf|kugel|punkt)(?=partialdruck|druck|temperatur)/, '$1&shy;') + ' <i>' + (/^[hvρ]$/.test(c[4]) ? c[4] : tr(c[4])) + '</i></span><input id="f' + c[0] + '" data-c="' + c[0] + '" inputmode="decimal" autocomplete="off"><small>' + c[2] + '</small></label>').join('');
   $('tp').tHead.innerHTML = '<tr><th>' + tr('N.º') + '</th><th class="e">' + tr('Nome') + '</th>' + CAMPOS.map(c => '<th title="' + tr(c[1]) + '">' + (/^[hvρ]$/.test(c[4]) ? c[4] : tr(c[4])) + '<br>' + c[2] + '</th>').join('') + '<th></th></tr>';
 }
 const juntaP = () => { if (S.pts.length < MAX) { muda(null, () => { S.pts.push(pt('')); sel = S.pts.length - 1; }, true); } };
@@ -961,11 +965,11 @@ document.addEventListener('click', e => {
       const T = es.map(x => x.TBS), W = es.map(x => x.W), l = (a, z, m) => Math.min(z, Math.max(m, a)); let a = Math.floor(Math.min(...T) - 3), z = Math.ceil(Math.max(...T) + 3), c = Math.max(0, Math.floor(Math.min(...W) - 1.5)), f = Math.ceil(Math.max(...W) + 1.5);
       if (z - a < 12) z = a + 12; if (f - c < 5) f = c + 5; S.g.tmin = '' + l(a, 80, -40); S.g.tmax = '' + l(z, 90, -30); S.g.wmin = '' + l(c, 190, 0); S.g.wmax = '' + l(f, 200, 1); }); }
   else if (b.classList.contains('copia')) copiar(b, tabela(d.t).map(l => l.join('\t')).join('\n'));
-  else if (b.id === 'csv') salvar(b, lg === 'pt' ? 'psicrometria.csv' : 'psychrometrics.csv', '\ufeff' + [[tr('Altitude (m)'), S.z], [], ...tabela('p'), [], ...tabela('q')].map(l => l.map(x => /[;,"\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x).join(lg === 'en' ? ',' : ';')).join('\r\n'));
+  else if (b.id === 'csv') salvar(b, lg === 'pt' ? 'psicrometria.csv' : 'psychrometrics.csv', '\ufeff' + [[tr('Altitude (m)'), seguro(S.z)], [], ...tabela('p'), [], ...tabela('q')].map(l => l.map(x => /[;,"\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x).join(lg === 'en' ? ',' : ';')).join('\r\n'));
   else if (b.id === 'png') png(b);
 });
 /* Um nome que comece por = + - @ seria lido como fórmula na folha de cálculo. */
-const seguro = x => /^[=+@-]/.test(x) ? "'" + x : x;
+const seguro = x => { x = String(x).replace(/[\u0000-\u001f\u2028\u2029]+/g, ' ').trim(); return /^[=+@-]/.test(x) && !/^[+-]?[\d.,]+$/.test(x) ? "'" + x : x; };
 function tabela(t) {
   return t === 'p' ? [[tr('N.º'), tr('Nome')].concat(CAMPOS.map(c => tr(c[1]) + ' (' + c[2] + ')'))].concat(pts.map((p, i) => [String(p.n), seguro(S.pts[i].nome)].concat(CAMPOS.map(c => val(p, c[0], c[3])))))
     : [['De', 'Para', 'Caudal', 'Unidade', 'Ar seco (kg/s)', 'Q total (kW)', 'Q sensível (kW)', 'Q latente (kW)', 'Qs/Q', 'Δh (kJ/kg)', 'Água (kg/h)', 'Processo'].map(x => /^[QΔ][sh]/.test(x) ? x : tr(x))].concat(per.map((r, i) => { const q = S.per[i]; return [String(q.a), String(q.b), seguro(q.m), tr(UNID.find(u => u[0] === q.u)[1]), r.mar > 0 ? fmt(r.mar, 4) : ''].concat(vq(r)); }));
@@ -1275,8 +1279,9 @@ function start(d) {
   const lk = lerLigacao(location.hash);
   if (lk) { S = lk; sel = 0; if (d && d.S) hist = [JSON.stringify({ S: d.S, sel: d.sel | 0 })]; limpaHash(); }
   else if (d && d.S && Array.isArray(d.S.pts) && d.S.pts.length) { S = d.S; sel = d.sel | 0; hist = d.hist || []; } else S = EX.v();
-  converter(S);
-  montar(); atualizar(); let la = 0; const ro = new ResizeObserver(() => { const l = sv.clientWidth; if (l !== la) { la = l; desenhar(); } }); ro.observe(sv);
+  try { converter(S); } catch (e) { S = converter(EX.v()); sel = 0; hist = []; }
+  /* Se o que ficou guardado estiver estragado, a página volta ao exemplo em vez de encravar. */
+  try { montar(); atualizar(); } catch (e) { S = EX.v(); sel = 0; hist = []; montar(); atualizar(); } let la = 0; const ro = new ResizeObserver(() => { const l = sv.clientWidth; if (l !== la) { la = l; desenhar(); } }); ro.observe(sv);
 }
 window.addEventListener('hashchange', () => { const lk = lerLigacao(location.hash); if (lk) { muda(null, () => { S = converter(lk); sel = 0; }, true); limpaHash(); } });
 const hot = window.claude && window.claude.hot;
