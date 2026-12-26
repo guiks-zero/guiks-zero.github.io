@@ -9,7 +9,9 @@ Online psychrometric calculator and chart in SI units, for HVAC work.
 - **Any two inputs.** Fill in any two of ten properties plus the altitude, and the page works out the rest. There are no drop-downs and no fixed input pair: 39 of the 45 possible pairs are accepted. The other six are refused because the two properties say the same thing, or are too sensitive to rounding.
 - **Live chart.** The chart is redrawn for the altitude you enter. Click it to add a point, or drag a point to change it. Zoom with the mouse wheel and drag the background to pan.
 - **Processes.** Press *Draw processes* and click the points in order, or pick them in the table. You get total, sensible and latent heat in kW, the sensible heat ratio and the water added or condensed.
-- **Export.** Save the chart as PNG and the tables as CSV.
+- **End point calculator.** Works out the state after mixing, sensible heating or cooling, a cooling coil, heat recovery, or water or steam humidification. It also gives the supply air flow for a room from its sensible and latent loads.
+- **Air flow.** Enter m³/h at one point. The page converts it to the mass of dry air and rescales every process, and it warns you when the flows at a point do not balance.
+- **Export and share.** Save the chart as PNG and the tables as CSV, or copy a link that opens your points and processes. The data sits after the `#` in the link, which browsers do not send to the server.
 - **Five languages.** English, Portuguese, Spanish, French and German.
 - **One file.** `index.html` holds everything. There are no libraries and no trackers, and what you type stays in your browser.
 
@@ -19,6 +21,7 @@ The ten properties are dry bulb, wet bulb, dew point, relative humidity, humidit
 
 - The core calculation was compared with [PsychroLib](https://github.com/psychrometrics/psychrolib) 2.5.0 in 28,500 cases. The largest temperature difference was 0.027 °C, in the dew point, and it comes from PsychroLib's default stopping tolerance.
 - Density and the two vapour pressures were added later as inputs. They were checked by recalculating 3,000 known states from every new pair.
+- The end point calculator was checked with about 140,000 random results across its eight calculations, by closing the water and energy balances with separate code.
 - PsychroLib uses the same equations, so this confirms the programming, not the physical accuracy.
 
 ## Limitations
@@ -35,13 +38,14 @@ This is a free tool, provided as is and without warranty. Check the results befo
 - **Concept, requirements and user testing:** guiks-zero.
 - **Code:** written with Claude, Anthropic's AI assistant.
 - **Method:** not original. The equations and coefficients are those published by ASHRAE and by Hyland and Wexler.
-- **Starting point:** [Jacob Knight's psychrometric calculator](https://www.kwangu.com/work/psychrometric.htm).
+- **Starting point:** [Jacob Knight's psychrometric calculator](https://www.kwangu.com/work/psychrometric.htm) and [FlyCarpet's Online Interactive Psychrometric Chart](http://www.flycarpet.net/en/psyonline), which helped a great deal.
 
 Not affiliated with ASHRAE or the authors cited, who have not reviewed this page.
 
 ## References
 
 - ASHRAE (2021). *ASHRAE Handbook: Fundamentals*, SI ed., ch. 1. Atlanta: ASHRAE.
+- FlyCarpet Inc. (2026). *Online Interactive Psychrometric Chart*. http://www.flycarpet.net/en/psyonline
 - Hyland, R. W., Wexler, A. (1983). Formulations for the thermodynamic properties of the saturated phases of H₂O from 173.15 K to 473.15 K. *ASHRAE Transactions*, 89(2A), 500–519.
 - Knight, J. (2020). *Psychrometric Calculator*. https://www.kwangu.com/work/psychrometric.htm
 - Meyer, D., Thevenard, D. (2019). PsychroLib: a library of psychrometric functions to calculate thermodynamic properties of air. *Journal of Open Source Software*, 4(33), 1137. https://doi.org/10.21105/joss.01137

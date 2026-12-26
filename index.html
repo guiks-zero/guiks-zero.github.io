@@ -35,11 +35,14 @@ header output{font-weight:600}#lingua{gap:4px}#lingua button{padding:0 6px;backg
 #aviso{min-height:42px;margin:8px 0 0;font-size:15px;line-height:1.35}
 #carta{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}#carta{cursor:crosshair}#carta.desloca,#carta.desloca .pt{cursor:grabbing}#ligar.on{background:var(--azul);color:#fff;border-color:var(--azul)}#modo{margin:8px 0;padding:8px 10px;border-radius:4px;background:var(--faixa);font-weight:500;line-height:1.35}#carta .pt{cursor:grab;touch-action:none}
 #cursor{min-height:24px;font-variant-numeric:tabular-nums}
-#vista{margin-top:8px;gap:8px 14px}#vista label{display:flex;align-items:center;gap:6px;min-height:44px}#vista input:not([type=checkbox]){width:62px;padding:4px 8px}#vista [type=checkbox]{width:20px;min-height:20px;accent-color:var(--azul)}
-@media(max-width:860px){#topo{grid-template-columns:minmax(0,1fr)}#campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0 24px}}
+#vista,#vista2{gap:4px 14px}#vista,#vista2{margin-top:8px}#vista label,#vista2 label{display:flex;align-items:center;gap:6px;min-height:44px}#vista2 input{width:62px;padding:4px 8px}#vista [type=checkbox]{width:20px;min-height:20px;accent-color:var(--azul)}
+#botoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}#botoes button{padding:4px 6px;line-height:1.2}
+#campos:not(.livre) input:not(.dado),#tp tr:not(.livre) td input:not(.dado){background:none;border-color:transparent;border-bottom-color:var(--linha);border-radius:0}#campos:not(.livre) input:not(.dado):is(:hover,:focus),#tp tr:not(.livre) td input:not(.dado):is(:hover,:focus){background:var(--campo);border-color:var(--sub);border-radius:4px}
+@media(min-width:861px){#pontos button{min-width:36px;padding:4px 2px}}
+@media(max-width:860px){.cc{order:-1}#topo{grid-template-columns:minmax(0,1fr)}#campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0 24px}}
 @media(max-width:600px){h1{font-size:26px}header{gap:8px 16px}
 #campos{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}#campos label{grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;padding:0;font-size:15px}#campos label span{grid-column:1/-1;align-self:end}#campos small{min-width:38px}#aviso{min-height:0}}
-@media(max-width:600px){#tp th:nth-child(2),#tp .nm{position:sticky;left:0;background:var(--bg);min-width:104px;max-width:104px;font-size:14px;z-index:1}}
+@media(max-width:600px){#tp th:nth-child(2),#tp .nm{position:sticky;left:0;background:var(--faixa);min-width:104px;max-width:104px;font-size:14px;z-index:1}}
 </style>
 <main><section class="band" id="topo"><div>
 <div class="fila" id="pontos" role="group" aria-label="Points"></div>
@@ -47,19 +50,26 @@ header output{font-weight:600}#lingua{gap:4px}#lingua button{padding:0 6px;backg
 <p class="sub">Fill in any two fields. Yours stay in yellow. <a class="liga" href="#sig">What does each field mean?</a></p>
 <div id="campos" style="margin-top:8px"></div>
 <p id="aviso" role="status"></p>
-<div class="fila" style="margin-top:10px"><button id="limpa">Clear point</button><button id="undo" aria-keyshortcuts="Control+Z">Undo</button><button id="redo" aria-keyshortcuts="Control+Y">Redo</button></div>
-</div><div>
+<div id="botoes"><button id="limpa">Clear point</button><button id="limpatudo">Clear all points</button><button id="undo" aria-keyshortcuts="Control+Z">Undo</button><button id="redo" aria-keyshortcuts="Control+Y">Redo</button></div>
+</div><div class="cc">
 <div class="fila"><button id="ligar">Draw processes</button><label for="exemplo">Example</label><select id="exemplo"><option value="">Choose…</option><option value="v">Summer cycle</option><option value="i">Winter cycle</option><option value="vi">Summer and winter</option><option value="u">Single point</option><option value="n">Start empty</option></select><span class="sub" id="nota"></span></div>
 <p id="modo" role="status" hidden></p>
 <svg id="carta" role="img" aria-label="Psychrometric chart with the points and processes"></svg>
 <p id="cursor" class="sub"></p>
-<div class="fila" id="vista"><label>T from <input id="tmin" inputmode="decimal"></label><label>to <input id="tmax" inputmode="decimal"> °C</label><label>W from <input id="wmin" inputmode="decimal"></label><label>to <input id="wmax" inputmode="decimal"> g/kg</label>
-<button id="ajusta">Fit to points</button><label><input type="checkbox" id="vTBH"> Wet bulb</label><label><input type="checkbox" id="vH"> Enthalpy</label><label><input type="checkbox" id="vV"> Volume</label><button id="png" hidden>Save chart (PNG)</button></div>
+<div class="fila" id="vista"><button id="ajusta">Fit to points</button><label><input type="checkbox" id="vTBH"> Wet bulb</label><label><input type="checkbox" id="vH"> Enthalpy</label><label><input type="checkbox" id="vV"> Volume</label></div>
+<div class="fila" id="vista2"><label>T from <input id="tmin" inputmode="decimal"></label><label>to <input id="tmax" inputmode="decimal"> °C</label><label>W from <input id="wmin" inputmode="decimal"></label><label>to <input id="wmax" inputmode="decimal"> g/kg</label><button id="png" hidden>Save chart (PNG)</button><button id="partilha">Copy link</button></div>
 <p id="avisoCarta" class="erro" role="status"></p>
 </div></section>
 <style>
-.tab{background:var(--faixa)}.tab+.tab{background:var(--bg)}
-.cab{justify-content:space-between;margin-bottom:12px}
+.tab{background:var(--bg)}#calc,#spts,#lim{background:var(--faixa)}
+.dob{position:relative}.acoes{position:absolute;right:0;top:0}@media(max-width:760px){.acoes{position:static;margin:4px 0 12px}}
+.tab .dob>summary{margin-bottom:8px}.tab>details:not([open])>summary{margin:0}
+.cel{display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.2}.cel>span:last-child{display:flex;align-items:center;gap:6px}.cel input{width:92px;text-align:right}.cel small{color:var(--sub);font-size:14px}
+#op{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}#opc{display:contents}#op select{max-width:100%}#op .ou{align-self:center;color:var(--sub);padding-top:20px}#opr{min-height:24px;margin:14px 0 10px;font-weight:500;font-variant-numeric:tabular-nums}#opr.sub{font-weight:400}#opr span{display:block}
+#cdl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 14px}#cdl input{width:92px;text-align:right}#cdl output{font-variant-numeric:tabular-nums;font-weight:600}
+.ms{display:block;font-size:13px;color:var(--sub);line-height:1.3;padding:2px 2px 0}#balanco{margin-top:10px}#balanco span{display:block;margin-top:6px;padding:8px 10px;border-radius:4px;background:#ff9800;color:#111;font-weight:600}
+.amostra{min-width:44px;width:44px;min-height:40px;padding:0;display:inline-grid;place-items:center}.amostra::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--k)}#paleta{position:absolute;z-index:5;display:grid;grid-template-columns:repeat(4,44px);gap:4px;padding:8px;background:var(--bg);border:1px solid var(--sub);border-radius:6px;box-shadow:0 6px 20px #0004}#paleta[hidden]{display:none}#paleta [aria-pressed=true]{border:2px solid var(--ink)}
+.cond{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:6px}.cond input{width:20px;min-height:20px;accent-color:var(--azul)}
 table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
 th{text-align:right;font-weight:600;padding:6px 8px;border-bottom:2px solid var(--sat);line-height:1.2;vertical-align:bottom;white-space:nowrap}
 td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--linha);white-space:nowrap}
@@ -72,12 +82,16 @@ td input,td select{min-height:40px;padding:2px 8px}td input{text-align:right}
 #tq td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--sub);line-height:1.3}#tq td[colspan]{grid-column:1/-1;white-space:normal}
 #tq td:nth-child(-n+2){grid-column:span 1}#tq td:nth-child(3){grid-column:1/-1;order:2}#tq td:nth-child(4){grid-column:span 3}#tq td:nth-child(n+5):nth-child(-n+10){grid-column:span 2;order:3}#tq td:nth-child(11){grid-column:1/-1;order:4;font-weight:600}#tq td:nth-child(12){align-self:end;text-align:right}#tq td:nth-child(-n+2) select{width:100%}}
 </style>
-<section class="band tab"><div class="fila cab"><h2>Processes: heat exchanged by the air</h2><div class="fila"><button id="maisq">Add process</button><button class="copia" data-t="q">Copy table</button><button id="csv" hidden>Save CSV</button></div></div>
+<section class="band tab" id="calc"><details open><summary><h2>Calculate the end point</h2></summary>
+<div id="op"><label class="cel"><span>Process</span><span><select id="opt"></select></span></label><span id="opc"></span></div>
+<p id="opr" role="status"></p><button id="opb">Create on the chart</button></details></section>
+<section class="band tab" id="sper"><details open class="dob"><summary><h2>Processes: heat exchanged by the air</h2></summary><div class="fila acoes"><button id="maisq">Add process</button><button class="copia" data-t="q">Copy table</button><button id="csv" hidden>Save CSV</button></div>
+<div id="cdl"><label for="cdv">Air flow</label><input id="cdv" inputmode="decimal" autocomplete="off"><select id="cdu" aria-label="Flow rate unit"><option value="in">m³/h</option><option value="kgs">kg/s dry air</option></select><label for="cdp">at point</label><select id="cdp"></select><output id="cdr"></output><button id="cdb">Apply to all processes</button></div>
 <div class="scroll"><table id="tq"><thead><tr><th class="e">From</th><th class="e">To</th><th class="e">Flow rate</th><th class="e">Colour</th><th>Total Q<br>kW</th><th>Sensible<br>kW</th><th>Latent<br>kW</th><th>Qs/Q</th><th>Δh<br>kJ/kg</th><th>Water<br>kg/h</th><th class="e">Process</th><th></th></tr></thead><tbody></tbody></table></div>
-<p class="sub" style="margin-top:10px">Positive: the air gains heat. Negative: the air gives up heat; negative water is condensate.</p></section>
-<section class="band tab"><div class="fila cab"><h2>Points</h2><div class="fila"><button id="maisp">Add point</button><button class="copia" data-t="p">Copy table</button></div></div>
-<div class="scroll"><table id="tp"><thead></thead><tbody></tbody></table></div></section>
-<style>summary{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"";flex:none;width:9px;height:9px;border:solid var(--sat);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin:0 3px}details[open]>summary::before{transform:rotate(45deg)}#lim h2,#sig h2{margin:0}#lim>div{align-items:start}#lim{background:var(--bg)}#sig dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;margin:14px 0 0}#sig dt{font-weight:600}#sig dt b{color:var(--sub);margin-left:6px}#sig dd{margin:2px 0 0;font-size:15px;line-height:1.45}#sig{scroll-margin-top:8px}.liga{color:var(--sat);display:inline-block;padding:6px 0}</style>
+<p class="sub" style="margin-top:10px">Positive: the air gains heat. Negative: the air gives up heat. Negative water is the moisture the air loses.</p><div id="balanco" role="status"></div><label class="cond"><input type="checkbox" id="cond"> Deduct the heat carried away from the coil by the condensate</label></details></section>
+<section class="band tab" id="spts"><details open class="dob"><summary><h2>Points</h2></summary><div class="fila acoes"><button id="maisp">Add point</button><button class="copia" data-t="p">Copy table</button></div>
+<div class="scroll"><table id="tp"><thead></thead><tbody></tbody></table></div></details></section>
+<style>summary{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"";flex:none;width:9px;height:9px;border:solid var(--sat);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin:0 3px}details[open]>summary::before{transform:rotate(45deg)}#lim h2,#sig h2{margin:0}#lim>div{align-items:start}#sig dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;margin:14px 0 0}#sig dt{font-weight:600}#sig dt b{color:var(--sub);margin-left:6px}#sig dd{margin:2px 0 0;font-size:15px;line-height:1.45}#sig{scroll-margin-top:8px}.liga{color:var(--sat);display:inline-block;padding:6px 0}</style>
 <section class="band tab" id="sig"><details><summary><h2>What each field means</h2></summary><dl><div><dt><span>Dry bulb</span><b>Tdb</b></dt><dd>Air temperature, read on an ordinary dry thermometer shielded from radiation.</dd></div>
 <div><dt><span>Wet bulb</span><b>Twb</b></dt><dd>Temperature the air reaches if water evaporates into it until it is saturated, with no heat exchanged with the surroundings. A ventilated thermometer with a wet wick reads close to it.</dd></div>
 <div><dt><span>Dew point</span><b>Tdp</b></dt><dd>Temperature at which vapour starts to condense as the air cools. A surface colder than this gets wet.</dd></div>
@@ -91,14 +105,11 @@ td input,td select{min-height:40px;padding:2px 8px}td input{text-align:right}
 </dl></details></section>
 <style>#lim>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 48px}#lim ul{margin:0;padding-left:20px}#lim li{margin:6px 0}#lim p{margin-bottom:8px}#lim a{color:var(--sat)}#lim .bib{font-size:14px;line-height:1.45;margin-top:12px}</style>
 <section class="band tab" id="lim"><div><details><summary><h2>Limitations</h2></summary><ul><li>Moist air is treated as an ideal gas. The page has not been validated against measurements or a real gas model.</li><li>Pressure comes from altitude through the standard atmosphere, not from a local measurement.</li><li>Each process is only a start and an end state. It does not describe what happens inside a coil, nor does it select equipment.</li><li>Near 0 °C the wet bulb can have two solutions. The page shows one and warns you.</li><li>The core calculation was compared with PsychroLib 2.5.0, which uses the same equations. That confirms the programming, not the physical accuracy.</li></ul></details>
-<details><summary><h2>References and credits</h2></summary><p>The method is not original: the equations and coefficients are those published by ASHRAE and by Hyland and Wexler.</p><p>This page grew out of using Jacob Knight’s calculator and was checked against PsychroLib. Thanks to their authors.</p><p>Concept, requirements and user testing: guiks-zero. Code written with the AI assistant Claude. Not affiliated with ASHRAE or the authors cited, who have not reviewed this page.</p><ul class="bib" translate="no"><li>ASHRAE (2021). <i>ASHRAE Handbook: Fundamentals</i>, SI ed., ch. 1. Atlanta: ASHRAE.</li><li>Hyland, R. W., Wexler, A. (1983). Formulations for the thermodynamic properties of the saturated phases of H₂O from 173.15 K to 473.15 K. <i>ASHRAE Transactions</i>, 89(2A), 500–519.</li><li>Knight, J. (2020). <i>Psychrometric Calculator</i>. <a href="https://www.kwangu.com/work/psychrometric.htm">kwangu.com</a></li><li>Meyer, D., Thevenard, D. (2019). PsychroLib: a library of psychrometric functions to calculate thermodynamic properties of air. <i>Journal of Open Source Software</i>, 4(33), 1137. <a href="https://doi.org/10.21105/joss.01137">doi.org/10.21105/joss.01137</a></li><li>Romps, D. M. (2026). Wet-bulb temperature from pressure, relative humidity, and air temperature. <i>Journal of Applied Meteorology and Climatology</i>, 65(2), 285–298. <a href="https://doi.org/10.1175/JAMC-D-25-0130.1">doi.org/10.1175/JAMC-D-25-0130.1</a></li></ul></details></div><p style="margin-top:12px"><strong>Free tool, provided as is and without warranty. Check the results before using them in a design.</strong></p></section>
-<style>#base{background:var(--azul);color:#fff}#base div{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px 36px}#base h2{font-size:18px;margin-bottom:4px}#base p{font-size:15px}</style>
-<section class="band" id="base"><div>
-<article><h2>Equations</h2><p>ASHRAE Fundamentals 2021, chapter 1, with moist air as an ideal gas. Values are per kg of dry air, except density, which is that of the moist air.</p></article>
-<article><h2>Pairs that give no result</h2><p>Humidity ratio, dew point and partial pressure say the same thing. So do dry bulb and saturated pressure. Wet bulb with enthalpy, and volume with density, are too sensitive to rounding.</p></article>
-<article><h2>Heat</h2><p>Q = dry air flow rate × Δh. It neither deducts the enthalpy of the condensate nor adds that of the injected water.</p></article>
-<article><h2>What it is for</h2><p>Checking and comparing states and processes. It does not replace load calculation software or the manufacturer's selection.</p></article>
-</div></section></main>
+<details><summary><h2>References and credits</h2></summary><p>The method is not original: the equations and coefficients are those published by ASHRAE and by Hyland and Wexler.</p><p>This page grew out of using Jacob Knight’s calculator and FlyCarpet’s interactive chart, which helped a great deal, and was checked against PsychroLib. Thanks to their authors.</p><p>Concept, requirements and user testing: guiks-zero. Code written with the AI assistant Claude. Not affiliated with ASHRAE or the authors cited, who have not reviewed this page.</p><ul class="bib" translate="no"><li>ASHRAE (2021). <i>ASHRAE Handbook: Fundamentals</i>, SI ed., ch. 1. Atlanta: ASHRAE.</li><li>FlyCarpet Inc. (2026). <i>Online Interactive Psychrometric Chart</i>. <a href="http://www.flycarpet.net/en/psyonline">flycarpet.net</a></li><li>Hyland, R. W., Wexler, A. (1983). Formulations for the thermodynamic properties of the saturated phases of H₂O from 173.15 K to 473.15 K. <i>ASHRAE Transactions</i>, 89(2A), 500–519.</li><li>Knight, J. (2020). <i>Psychrometric Calculator</i>. <a href="https://www.kwangu.com/work/psychrometric.htm">kwangu.com</a></li><li>Meyer, D., Thevenard, D. (2019). PsychroLib: a library of psychrometric functions to calculate thermodynamic properties of air. <i>Journal of Open Source Software</i>, 4(33), 1137. <a href="https://doi.org/10.21105/joss.01137">doi.org/10.21105/joss.01137</a></li><li>Romps, D. M. (2026). Wet-bulb temperature from pressure, relative humidity, and air temperature. <i>Journal of Applied Meteorology and Climatology</i>, 65(2), 285–298. <a href="https://doi.org/10.1175/JAMC-D-25-0130.1">doi.org/10.1175/JAMC-D-25-0130.1</a></li></ul></details>
+<details><summary><h2>Method and calculations</h2></summary><h3>Equations</h3><p>ASHRAE Fundamentals 2021, chapter 1, with moist air as an ideal gas. Values are per kg of dry air, except density, which is that of the moist air.</p><h3>Pairs that give no result</h3><p>Humidity ratio, dew point and partial pressure say the same thing. So do dry bulb and saturated pressure. Wet bulb with enthalpy, and volume with density, are too sensitive to rounding.</p><h3>Heat</h3><p>Q = dry air flow rate × Δh. The enthalpy of the condensate counts only if you turn that option on, and that of the injected water is never added.</p><h3>End point</h3><p>Mixing conserves dry air, water and enthalpy. The cooling coil gives the average leaving state, without describing the inside. Heat recovery works on the smaller flow and closes the balance on the extract side. Steam enters saturated at 100 °C.</p><h3>What it is for</h3><p>Checking and comparing states and processes. It does not replace load calculation software or the manufacturer's selection.</p></details></div></section>
+<style>#base{background:var(--azul);color:#fff;padding-block:18px}#lim h3{font-size:16px;margin:12px 0 2px}</style>
+<section class="band" id="base"><p><strong>Free tool, provided as is and without warranty. Check the results before using them in a design.</strong></p></section>
+<div id="paleta" role="group" aria-label="Colour" hidden></div></main>
 <script>
 {
 const R_AR = 287.042;      // J/(kg·K), ar seco
@@ -395,7 +406,6 @@ const TEXTO = {
 "Latente": ["Latent", "Latente", "Latente", "Latent"],
 "Água": ["Water", "Agua", "Eau", "Wasser"],
 "Processo": ["Process", "Proceso", "Évolution", "Vorgang"],
-"Positivo: o ar recebe calor. Negativo: o ar cede calor; água negativa são condensados.": ["Positive: the air gains heat. Negative: the air gives up heat; negative water is condensate.", "Positivo: el aire recibe calor. Negativo: el aire cede calor; el agua negativa es condensado.", "Positif : l’air reçoit de la chaleur. Négatif : l’air cède de la chaleur ; une eau négative est du condensat.", "Positiv: Die Luft nimmt Wärme auf. Negativ: Die Luft gibt Wärme ab; negatives Wasser ist Kondensat."],
 "Pontos": ["Points", "Puntos", "Points", "Punkte"],
 "Juntar ponto": ["Add point", "Añadir punto", "Ajouter un point", "Punkt hinzufügen"],
 "Equações": ["Equations", "Ecuaciones", "Équations", "Gleichungen"],
@@ -403,7 +413,6 @@ const TEXTO = {
 "Pares que não dão resultado": ["Pairs that give no result", "Pares que no dan resultado", "Couples sans résultat", "Paare ohne Ergebnis"],
 "w, orvalho e pressão parcial dizem o mesmo. Bolbo seco e pressão de saturação também. Bolbo húmido com entalpia, e volume com massa volúmica, são sensíveis demais aos arredondamentos.": ["Humidity ratio, dew point and partial pressure say the same thing. So do dry bulb and saturated pressure. Wet bulb with enthalpy, and volume with density, are too sensitive to rounding.", "La humedad absoluta, el punto de rocío y la presión parcial dicen lo mismo. El bulbo seco y la presión de saturación también. Bulbo húmedo con entalpía, y volumen con densidad, son demasiado sensibles al redondeo.", "L’humidité absolue, le point de rosée et la pression partielle disent la même chose. Le bulbe sec et la pression de saturation aussi. Bulbe humide avec enthalpie, et volume avec masse volumique, sont trop sensibles aux arrondis.", "Wassergehalt, Taupunkt und Partialdruck sagen dasselbe aus. Trockenkugel und Sättigungsdruck ebenso. Feuchtkugel mit Enthalpie und Volumen mit Dichte sind zu empfindlich gegen Rundung."],
 "Calor": ["Heat", "Calor", "Chaleur", "Wärme"],
-"Q = caudal de ar seco × Δh. Não desconta a entalpia dos condensados nem soma a da água injetada.": ["Q = dry air flow rate × Δh. It neither deducts the enthalpy of the condensate nor adds that of the injected water.", "Q = caudal de aire seco × Δh. No descuenta la entalpía del condensado ni suma la del agua inyectada.", "Q = débit d’air sec × Δh. L’enthalpie des condensats n’est pas déduite et celle de l’eau injectée n’est pas ajoutée.", "Q = Massenstrom der trockenen Luft × Δh. Die Enthalpie des Kondensats wird nicht abgezogen, die des eingespritzten Wassers nicht addiert."],
 "Para que serve": ["What it is for", "Para qué sirve", "À quoi elle sert", "Wofür sie da ist"],
 "Conferir e comparar estados e processos. Não substitui o programa de cargas nem a seleção do fabricante.": ["Checking and comparing states and processes. It does not replace load calculation software or the manufacturer's selection.", "Comprobar y comparar estados y procesos. No sustituye al programa de cargas ni a la selección del fabricante.", "Vérifier et comparer des états et des évolutions. Elle ne remplace ni le logiciel de calcul des charges ni la sélection du fabricant.", "Zustände und Vorgänge prüfen und vergleichen. Sie ersetzt weder die Lastberechnung noch die Auslegung durch den Hersteller."],
 "Calculadora psicrométrica": ["Psychrometric calculator", "Calculadora psicrométrica", "Calculateur psychrométrique", "Psychrometrischer Rechner"],
@@ -420,7 +429,6 @@ const TEXTO = {
 "Ferramenta gratuita, fornecida tal como está e sem garantias. Confirma os resultados antes de os usares num projeto.": ["Free tool, provided as is and without warranty. Check the results before using them in a design.", "Herramienta gratuita, ofrecida tal cual y sin garantías. Comprueba los resultados antes de usarlos en un proyecto.", "Outil gratuit, fourni tel quel et sans garantie. Vérifiez les résultats avant de les utiliser dans un projet.", "Kostenloses Werkzeug, bereitgestellt wie es ist und ohne Gewähr. Ergebnisse vor der Verwendung in einer Planung prüfen."],
 "Referências e créditos": ["References and credits", "Referencias y créditos", "Références et crédits", "Quellen und Danksagung"],
 "O método não é original: as equações e os coeficientes são os publicados pela ASHRAE e por Hyland e Wexler.": ["The method is not original: the equations and coefficients are those published by ASHRAE and by Hyland and Wexler.", "El método no es original: las ecuaciones y los coeficientes son los publicados por ASHRAE y por Hyland y Wexler.", "La méthode n’est pas originale : les équations et les coefficients sont ceux publiés par l’ASHRAE et par Hyland et Wexler.", "Die Methode ist nicht neu: Gleichungen und Koeffizienten stammen aus den Veröffentlichungen von ASHRAE sowie von Hyland und Wexler."],
-"A página parte do uso da calculadora de Jacob Knight e foi conferida com a PsychroLib. Obrigado aos autores.": ["This page grew out of using Jacob Knight’s calculator and was checked against PsychroLib. Thanks to their authors.", "La página nace del uso de la calculadora de Jacob Knight y se comprobó con PsychroLib. Gracias a sus autores.", "Cette page est née de l’utilisation du calculateur de Jacob Knight et a été vérifiée avec PsychroLib. Merci à leurs auteurs.", "Diese Seite entstand aus der Arbeit mit dem Rechner von Jacob Knight und wurde mit PsychroLib geprüft. Dank an die Autoren."],
 "Ideia, requisitos e ensaios de uso: guiks-zero. Código escrito com o assistente de IA Claude. Sem ligação à ASHRAE nem aos autores citados, que não reviram esta página.": ["Concept, requirements and user testing: guiks-zero. Code written with the AI assistant Claude. Not affiliated with ASHRAE or the authors cited, who have not reviewed this page.", "Idea, requisitos y pruebas de uso: guiks-zero. Código escrito con el asistente de IA Claude. Sin relación con ASHRAE ni con los autores citados, que no han revisado esta página.", "Idée, cahier des charges et essais d’utilisation : guiks-zero. Code écrit avec l’assistant IA Claude. Sans lien avec l’ASHRAE ni avec les auteurs cités, qui n’ont pas relu cette page.", "Idee, Anforderungen und Anwendungstests: guiks-zero. Code mit dem KI-Assistenten Claude geschrieben. Keine Verbindung zu ASHRAE oder den zitierten Autoren, die diese Seite nicht geprüft haben."],
 "Ponto {0}": ["Point {0}", "Punto {0}", "Point {0}", "Punkt {0}"],
 "Apagar ponto {0}": ["Delete point {0}", "Borrar punto {0}", "Supprimer le point {0}", "Punkt {0} löschen"],
@@ -447,6 +455,77 @@ const TEXTO = {
 "Clica no ponto de partida, ou numa zona vazia para criar um.": ["Click the start point, or an empty spot to create one.", "Haz clic en el punto de salida, o en una zona vacía para crear uno.", "Cliquez sur le point de départ, ou sur une zone vide pour en créer un.", "Startpunkt anklicken oder freie Stelle, um einen zu erstellen."],
 "Partida: ponto {0}. Clica no ponto de chegada, ou numa zona vazia para criar um.": ["Start: point {0}. Click the end point, or an empty spot to create one.", "Salida: punto {0}. Haz clic en el punto de llegada, o en una zona vacía para crear uno.", "Départ : point {0}. Cliquez sur le point d’arrivée, ou sur une zone vide pour en créer un.", "Start: Punkt {0}. Endpunkt anklicken oder freie Stelle, um einen zu erstellen."],
 "Clica para juntar um ponto. Arrasta um ponto para o mudar. Roda do rato: zoom. Arrasta o fundo: deslocar.": ["Click to add a point. Drag a point to change it. Mouse wheel: zoom. Drag the background: pan.", "Haz clic para añadir un punto. Arrastra un punto para cambiarlo. Rueda del ratón: zoom. Arrastra el fondo: desplazar.", "Cliquez pour ajouter un point. Faites glisser un point pour le modifier. Molette : zoom. Faites glisser le fond : déplacer.", "Klicken, um einen Punkt hinzuzufügen. Punkt ziehen, um ihn zu ändern. Mausrad: Zoom. Hintergrund ziehen: verschieben."],
+"Positivo: o ar recebe calor. Negativo: o ar cede calor. Água negativa é a humidade que o ar perde.": ["Positive: the air gains heat. Negative: the air gives up heat. Negative water is the moisture the air loses.", "Positivo: el aire recibe calor. Negativo: el aire cede calor. El agua negativa es la humedad que pierde el aire.", "Positif : l’air reçoit de la chaleur. Négatif : l’air cède de la chaleur. Une eau négative est l’humidité perdue par l’air.", "Positiv: Die Luft nimmt Wärme auf. Negativ: Die Luft gibt Wärme ab. Negatives Wasser ist die Feuchte, die die Luft verliert."],
+"Q = caudal de ar seco × Δh. A entalpia dos condensados só conta se ligares essa opção, e a da água injetada nunca se soma.": ["Q = dry air flow rate × Δh. The enthalpy of the condensate counts only if you turn that option on, and that of the injected water is never added.", "Q = caudal de aire seco × Δh. La entalpía del condensado solo cuenta si activas esa opción, y la del agua inyectada nunca se suma.", "Q = débit d’air sec × Δh. L’enthalpie des condensats ne compte que si vous activez cette option, et celle de l’eau injectée n’est jamais ajoutée.", "Q = Massenstrom der trockenen Luft × Δh. Die Enthalpie des Kondensats zählt nur, wenn diese Option aktiv ist; die des eingespritzten Wassers wird nie addiert."],
+"A página parte do uso da calculadora de Jacob Knight e da carta interativa da FlyCarpet, que ajudaram muito, e foi conferida com a PsychroLib. Obrigado aos autores.": ["This page grew out of using Jacob Knight’s calculator and FlyCarpet’s interactive chart, which helped a great deal, and was checked against PsychroLib. Thanks to their authors.", "La página nace del uso de la calculadora de Jacob Knight y del diagrama interactivo de FlyCarpet, que ayudaron mucho, y se comprobó con PsychroLib. Gracias a sus autores.", "Cette page est née de l’utilisation du calculateur de Jacob Knight et du diagramme interactif de FlyCarpet, qui ont beaucoup aidé, et a été vérifiée avec PsychroLib. Merci à leurs auteurs.", "Diese Seite entstand aus der Arbeit mit dem Rechner von Jacob Knight und dem interaktiven Diagramm von FlyCarpet, die sehr geholfen haben, und wurde mit PsychroLib geprüft. Dank an die Autoren."],
+"Limpar todos os pontos": ["Clear all points", "Vaciar todos los puntos", "Effacer tous les points", "Alle Punkte löschen"],
+"Copiar ligação": ["Copy link", "Copiar enlace", "Copier le lien", "Link kopieren"],
+"Calcular o ponto de chegada": ["Calculate the end point", "Calcular el punto de llegada", "Calculer le point d’arrivée", "Endpunkt berechnen"],
+"Criar na carta": ["Create on the chart", "Crear en el diagrama", "Créer sur le diagramme", "Im Diagramm anlegen"],
+"Caudal de ar": ["Air flow", "Caudal de aire", "Débit d’air", "Luftstrom"],
+"no ponto": ["at point", "en el punto", "au point", "an Punkt"],
+"Aplicar a todos os percursos": ["Apply to all processes", "Aplicar a todos los procesos", "Appliquer à toutes les évolutions", "Auf alle Änderungen anwenden"],
+"Descontar o calor que os condensados levam da bateria": ["Deduct the heat carried away from the coil by the condensate", "Descontar el calor que el condensado se lleva de la batería", "Déduire la chaleur emportée de la batterie par les condensats", "Vom Kondensat aus dem Register abgeführte Wärme abziehen"],
+"Método e contas": ["Method and calculations", "Método y cálculos", "Méthode et calculs", "Methode und Berechnung"],
+"Ponto de chegada": ["End point", "Punto de llegada", "Point d’arrivée", "Endpunkt"],
+"A mistura conserva ar seco, água e entalpia. A bateria fria dá o estado médio à saída, sem descrever o interior. O recuperador trabalha com o caudal menor e fecha o balanço na extração. O vapor entra saturado a 100 °C.": ["Mixing conserves dry air, water and enthalpy. The cooling coil gives the average leaving state, without describing the inside. Heat recovery works on the smaller flow and closes the balance on the extract side. Steam enters saturated at 100 °C.", "La mezcla conserva aire seco, agua y entalpía. La batería fría da el estado medio a la salida, sin describir el interior. El recuperador trabaja con el caudal menor y cierra el balance en la extracción. El vapor entra saturado a 100 °C.", "Le mélange conserve l’air sec, l’eau et l’enthalpie. La batterie froide donne l’état moyen de sortie, sans décrire l’intérieur. Le récupérateur travaille avec le plus petit débit et boucle le bilan sur l’air extrait. La vapeur entre saturée à 100 °C.", "Die Mischung erhält trockene Luft, Wasser und Enthalpie. Das Kühlregister liefert den mittleren Austrittszustand, ohne das Innere zu beschreiben. Die Wärmerückgewinnung rechnet mit dem kleineren Strom und schließt die Bilanz auf der Abluftseite. Der Dampf tritt gesättigt mit 100 °C ein."],
+"Ar seco (kg/s)": ["Dry air (kg/s)", "Aire seco (kg/s)", "Air sec (kg/s)", "Trockene Luft (kg/s)"],
+"= {0} m³/h à chegada": ["= {0} m³/h at end point", "= {0} m³/h a la llegada", "= {0} m³/h à l’arrivée", "= {0} m³/h am Endpunkt"],
+"= {0} m³/h": ["= {0} m³/h", "= {0} m³/h", "= {0} m³/h", "= {0} m³/h"],
+"= {0} kg/s de ar seco": ["= {0} kg/s of dry air", "= {0} kg/s de aire seco", "= {0} kg/s d’air sec", "= {0} kg/s trockene Luft"],
+"Ponto {0}: chegam {1} kg/s de ar seco e saem {2} kg/s. Confirma os caudais.": ["Point {0}: {1} kg/s of dry air arrives and {2} kg/s leaves. Check the flow rates.", "Punto {0}: llegan {1} kg/s de aire seco y salen {2} kg/s. Comprueba los caudales.", "Point {0} : {1} kg/s d’air sec arrivent et {2} kg/s partent. Vérifiez les débits.", "Punkt {0}: {1} kg/s trockene Luft kommen an, {2} kg/s gehen ab. Massenströme prüfen."],
+"Mistura de dois caudais": ["Mixing two air streams", "Mezcla de dos caudales", "Mélange de deux débits", "Mischung zweier Luftströme"],
+"Aquecimento ou arrefecimento sensível": ["Sensible heating or cooling", "Calentamiento o enfriamiento sensible", "Chauffage ou refroidissement sensible", "Sensible Erwärmung oder Kühlung"],
+"Bateria fria: potência e Qs/Q": ["Cooling coil: capacity and Qs/Q", "Batería fría: potencia y Qs/Q", "Batterie froide : puissance et Qs/Q", "Kühlregister: Leistung und Qs/Q"],
+"Bateria fria: temperatura da superfície e bypass": ["Cooling coil: surface temperature and bypass", "Batería fría: temperatura de la superficie y bypass", "Batterie froide : température de surface et bypass", "Kühlregister: Oberflächentemperatur und Bypass"],
+"Recuperador de calor": ["Heat recovery", "Recuperador de calor", "Récupérateur de chaleur", "Wärmerückgewinnung"],
+"Humidificação adiabática (água)": ["Adiabatic humidification (water)", "Humidificación adiabática (agua)", "Humidification adiabatique (eau)", "Adiabate Befeuchtung (Wasser)"],
+"Humidificação a vapor": ["Steam humidification", "Humidificación con vapor", "Humidification à la vapeur", "Dampfbefeuchtung"],
+"Caudal de insuflação pelas cargas da sala": ["Supply air flow from room loads", "Caudal de impulsión según las cargas de la sala", "Débit de soufflage selon les charges du local", "Zuluftstrom aus den Raumlasten"],
+"Ponto A": ["Point A", "Punto A", "Point A", "Punkt A"],
+"Ponto B": ["Point B", "Punto B", "Point B", "Punkt B"],
+"Caudal A": ["Flow A", "Caudal A", "Débit A", "Strom A"],
+"Caudal B": ["Flow B", "Caudal B", "Débit B", "Strom B"],
+"Partida": ["Start", "Salida", "Départ", "Start"],
+"Temperatura de chegada": ["End temperature", "Temperatura de llegada", "Température d’arrivée", "Endtemperatur"],
+"Potência (negativa a arrefecer)": ["Heat rate (negative when cooling)", "Potencia (negativa al enfriar)", "Puissance (négative en refroidissement)", "Leistung (negativ beim Kühlen)"],
+"Potência de arrefecimento": ["Cooling capacity", "Potencia de enfriamiento", "Puissance de refroidissement", "Kühlleistung"],
+"Qs/Q": ["Qs/Q", "Qs/Q", "Qs/Q", "Qs/Q"],
+"Temperatura da superfície": ["Surface temperature", "Temperatura de la superficie", "Température de surface", "Oberflächentemperatur"],
+"Fator de bypass": ["Bypass factor", "Factor de bypass", "Facteur de bypass", "Bypassfaktor"],
+"Ar novo": ["Outdoor air", "Aire exterior", "Air neuf", "Außenluft"],
+"Caudal de ar novo": ["Outdoor air flow", "Caudal de aire exterior", "Débit d’air neuf", "Außenluftstrom"],
+"Ar de extração": ["Extract air", "Aire de extracción", "Air extrait", "Abluft"],
+"Caudal de extração": ["Extract air flow", "Caudal de extracción", "Débit d’extraction", "Abluftstrom"],
+"Eficiência sensível": ["Sensible effectiveness", "Eficiencia sensible", "Efficacité sensible", "Sensibler Wirkungsgrad"],
+"Eficiência latente": ["Latent effectiveness", "Eficiencia latente", "Efficacité latente", "Latenter Wirkungsgrad"],
+"Eficiência de saturação": ["Saturation effectiveness", "Eficiencia de saturación", "Efficacité de saturation", "Sättigungswirkungsgrad"],
+"Vapor": ["Steam", "Vapor", "Vapeur", "Dampf"],
+"Humidade relativa de chegada": ["End relative humidity", "Humedad relativa de llegada", "Humidité relative d’arrivée", "Relative Feuchte am Ende"],
+"Carga sensível (ganhos positivos)": ["Sensible load (gains positive)", "Carga sensible (ganancias positivas)", "Charge sensible (apports positifs)", "Sensible Last (Gewinne positiv)"],
+"Carga latente": ["Latent load", "Carga latente", "Charge latente", "Latente Last"],
+"Temperatura de insuflação": ["Supply temperature", "Temperatura de impulsión", "Température de soufflage", "Zulufttemperatur"],
+"Caudal: {0} kg/s de ar seco, {1} m³/h na insuflação": ["Flow: {0} kg/s of dry air, {1} m³/h of supply air", "Caudal: {0} kg/s de aire seco, {1} m³/h en la impulsión", "Débit : {0} kg/s d’air sec, {1} m³/h au soufflage", "Strom: {0} kg/s trockene Luft, {1} m³/h Zuluft"],
+"ou": ["or", "o", "ou", "oder"],
+"Mistura": ["Mixed air", "Mezcla", "Mélange", "Mischluft"],
+"Insuflação": ["Supply air", "Impulsión", "Soufflage", "Zuluft"],
+"Depois do humidificador": ["After humidifier", "Después del humidificador", "Après l’humidificateur", "Nach dem Befeuchter"],
+"Preenche os campos em falta.": ["Fill in the missing fields.", "Rellena los campos que faltan.", "Remplissez les champs manquants.", "Fehlende Felder ausfüllen."],
+"Falta o caudal.": ["Flow rate missing.", "Falta el caudal.", "Débit manquant.", "Strom fehlt."],
+"Escolhe um ponto já calculado.": ["Choose a point that is already calculated.", "Elige un punto ya calculado.", "Choisissez un point déjà calculé.", "Bereits berechneten Punkt wählen."],
+"Escolhe dois pontos diferentes.": ["Choose two different points.", "Elige dos puntos distintos.", "Choisissez deux points différents.", "Zwei verschiedene Punkte wählen."],
+"As percentagens vão de 0 a 100.": ["Percentages go from 0 to 100.", "Los porcentajes van de 0 a 100.", "Les pourcentages vont de 0 à 100.", "Prozentwerte liegen zwischen 0 und 100."],
+"Abaixo do ponto de orvalho há condensação. Usa uma das baterias frias.": ["Below the dew point there is condensation. Use one of the cooling coils.", "Por debajo del punto de rocío hay condensación. Usa una de las baterías frías.", "Sous le point de rosée, il y a condensation. Utilisez une des batteries froides.", "Unter dem Taupunkt kondensiert Wasser. Eines der Kühlregister verwenden."],
+"A potência de arrefecimento tem de ser maior do que zero.": ["Cooling capacity must be greater than zero.", "La potencia de enfriamiento debe ser mayor que cero.", "La puissance de refroidissement doit être supérieure à zéro.", "Die Kühlleistung muss größer als null sein."],
+"Qs/Q tem de estar entre 0 e 1.": ["Qs/Q must be between 0 and 1.", "Qs/Q debe estar entre 0 y 1.", "Qs/Q doit être compris entre 0 et 1.", "Qs/Q muss zwischen 0 und 1 liegen."],
+"A superfície tem de estar mais fria do que o ar.": ["The surface must be colder than the air.", "La superficie debe estar más fría que el aire.", "La surface doit être plus froide que l’air.", "Die Oberfläche muss kälter als die Luft sein."],
+"O ar novo condensaria no recuperador. Este cálculo não serve para esse caso.": ["The outdoor air would condense in the heat recovery unit. This calculation does not cover that case.", "El aire exterior condensaría en el recuperador. Este cálculo no sirve para ese caso.", "L’air neuf condenserait dans le récupérateur. Ce calcul ne couvre pas ce cas.", "Die Außenluft würde in der Wärmerückgewinnung kondensieren. Diese Berechnung gilt dafür nicht."],
+"O ar de extração condensaria no recuperador. Este cálculo não serve para esse caso.": ["The extract air would condense in the heat recovery unit. This calculation does not cover that case.", "El aire de extracción condensaría en el recuperador. Este cálculo no sirve para ese caso.", "L’air extrait condenserait dans le récupérateur. Ce calcul ne couvre pas ce cas.", "Die Abluft würde in der Wärmerückgewinnung kondensieren. Diese Berechnung gilt dafür nicht."],
+"A humidade relativa de chegada tem de ser maior do que a de partida.": ["The end relative humidity must be higher than the start one.", "La humedad relativa de llegada debe ser mayor que la de salida.", "L’humidité relative d’arrivée doit être supérieure à celle de départ.", "Die relative Feuchte am Ende muss höher sein als am Start."],
+"O vapor não pode ser negativo.": ["Steam cannot be negative.", "El vapor no puede ser negativo.", "La vapeur ne peut pas être négative.", "Der Dampf kann nicht negativ sein."],
+"Com ganhos, a insuflação tem de estar mais fria do que a sala. Com perdas, mais quente.": ["With gains, supply air must be colder than the room. With losses, warmer.", "Con ganancias, la impulsión debe estar más fría que la sala. Con pérdidas, más caliente.", "Avec des apports, le soufflage doit être plus froid que le local. Avec des pertes, plus chaud.", "Bei Gewinnen muss die Zuluft kälter als der Raum sein, bei Verlusten wärmer."],
+"A humidade seria negativa. Muda os dados.": ["Humidity would be negative. Change the inputs.", "La humedad sería negativa. Cambia los datos.", "L’humidité serait négative. Modifiez les données.", "Die Feuchte wäre negativ. Eingaben ändern."],
+"O resultado passa a saturação. Muda os dados.": ["The result is beyond saturation. Change the inputs.", "El resultado supera la saturación. Cambia los datos.", "Le résultat dépasse la saturation. Modifiez les données.", "Das Ergebnis liegt jenseits der Sättigung. Eingaben ändern."],
 "Bolbo seco": ["Dry bulb", "Bulbo seco", "Bulbe sec", "Trockenkugel"],
 "Ponto de orvalho": ["Dew point", "Punto de rocío", "Point de rosée", "Taupunkt"],
 "Humidade relativa": ["Relative humidity", "Humedad relativa", "Humidité relative", "Relative Feuchte"],
@@ -558,7 +637,7 @@ function tr(x) {
 const tn = (k, ...v) => (lg === 'pt' ? k : TEXTO[k][LINGUAS.indexOf(lg)]).replace(/\{(\d)\}/g, (_, i) => v[i]);
 function fmt(x, n) { return x === null ? '-' : x.toFixed(n).replace('.', sep()); }
 /* Nomes dos exemplos e separador decimal acompanham a língua; os nomes dados pela pessoa ficam iguais. */
-const NOMES = ['Exterior', 'Depois do recuperador', 'Sala e retorno', 'Mistura 50/50', 'Saída da bateria fria', 'Saída da bateria quente', 'Rejeição', 'Sala', 'Verão', 'Inverno'], INV = {};
+const NOMES = ['Exterior', 'Depois do recuperador', 'Sala e retorno', 'Mistura 50/50', 'Saída da bateria fria', 'Saída da bateria quente', 'Rejeição', 'Sala', 'Verão', 'Inverno', 'Mistura', 'Insuflação', 'Depois do humidificador'], INV = {};
 NOMES.forEach(k => [k, ...TEXTO[k]].forEach(x => { INV[x.toLowerCase()] = k; }));
 function traduzNome(n) {
   const k = INV[n.toLowerCase()]; if (k) return tr(k);
@@ -632,21 +711,32 @@ function calcularTudo() {
     return r;
   });
   per = S.per.map(q => {
-    const a = pts[q.a - 1], b = pts[q.b - 1], r = { a, b, ic: q.ic, c: null, mt: '' };
+    const a = pts[q.a - 1], b = pts[q.b - 1], r = { a, b, ic: q.ic, reta: q.r, c: null, mt: '' };
     if (!a || !b) r.mt = tr('Escolhe os dois pontos.'); else if (a === b) r.mt = tr('A partida e a chegada são o mesmo ponto.');
     else if (!a.e || !b.e) r.mt = tr('O ponto ' + (a.e ? b.n : a.n) + ' não está calculado.');
     else { const x = lerNumero(q.m); r.ok = x > 0; const m = r.mar = r.ok ? (q.u === 'kgs' ? x : x / 3600 / (q.u === 'in' ? a : b).e.V) : 0;
-      r.c = calorPercurso(a.e, b.e, m); r.mt = tr(nomeProcesso(r.c) + (r.ok ? '' : q.m.trim() ? ' (caudal inválido)' : ' (falta o caudal)')); }
+      r.c = calorPercurso(a.e, b.e, m); if (S.cond) condensados(r, m, S.per.filter(k => k.b === q.b).length); r.mt = tr(nomeProcesso(r.c) + (r.ok ? '' : q.m.trim() ? ' (caudal inválido)' : ' (falta o caudal)')); }
     return r;
   });
+}
+/* Opção: o condensado sai à temperatura do ar de chegada e leva parte do calor. Numa mistura (duas chegadas ao mesmo ponto) não há condensado. */
+function condensados(r, m, chegadas) {
+  const c = r.c; if (chegadas > 1 || !(c.dT < -.05 && c.dw < -.02 && r.b.e.TBS > 0)) return;
+  const e = -m * c.dw / 1000 * 4.186 * r.b.e.TBS; c.q += e; c.ql += e; if (Math.abs(c.q) > 0) c.fcs = c.qs / c.q;
+}
+/* Ar seco que chega (k = 'b') ou sai (k = 'a') de um ponto; null se faltar algum caudal. */
+function arSeco(k, n) { let s = 0; for (let i = 0; i < per.length; i++) if (S.per[i][k] === n) { if (!(per[i].mar > 0)) return null; s += per[i].mar; } return s; }
+function balancos() {
+  return pts.map(p => { const e = arSeco('b', p.n), s = arSeco('a', p.n); return e && s && Math.abs(e - s) > .01 * Math.max(e, s) ? tn('Ponto {0}: chegam {1} kg/s de ar seco e saem {2} kg/s. Confirma os caudais.', p.n, fmt(e, 3), fmt(s, 3)) : ''; }).filter(Boolean);
 }
 const vq = r => { const c = r.c, k = r.ok; return [k ? fmt(c.q, 2) : '', k ? fmt(c.qs, 2) : '', k ? fmt(c.ql, 2) : '', k && c.fcs !== null ? fmt(c.fcs, 2) : k ? tr('n.d.') : '', c ? fmt(c.dh, 2) : '', k ? fmt(c.agua, 2) : '', r.mt]; };
 const val = (p, c, d) => !p.e ? '' : p.e[c] === null ? tr('n.d.') : fmt(p.e[c], c.startsWith('P') && Math.abs(p.e[c]) < 100 ? 2 : d);
 
+let aMontar = 0; /* refazer uma lista com o cursor lá dentro dispara «change»: esses avisos são ignorados */
 const pn = i => tn('Ponto {0}', i + 1);
 function montar() {
   cabecas();
-  sel = Math.max(0, Math.min(sel, S.pts.length - 1));
+  aMontar++; sel = Math.max(0, Math.min(sel, S.pts.length - 1));
   $('pontos').innerHTML = S.pts.map((p, i) => '<button data-sel="' + i + '" aria-pressed="' + (i === sel) + '">' + (i + 1) + '</button>').join('') + (S.pts.length < MAX ? '<button id="mais1" aria-label="' + tr('Juntar ponto') + '">+</button>' : '') + '<button id="menos1" aria-label="' + tr('Apagar o ponto escolhido') + '">−</button>';
   $('tp').tBodies[0].innerHTML = S.pts.map((p, i) => '<tr aria-current="' + (i === sel) + '"><td>' + (i + 1) + '</td><td class="e nm"></td>' +
     CAMPOS.map(c => '<td><input data-p="' + i + '" data-c="' + c[0] + '" inputmode="decimal" autocomplete="off" aria-label="' + pn(i) + ', ' + tr(c[1]) + '"></td>').join('') +
@@ -654,9 +744,9 @@ function montar() {
   const op = (n, v) => '<option value="0">–</option>' + S.pts.map((p, i) => '<option value="' + (i + 1) + '"' + (v === i + 1 ? ' selected' : '') + '>' + (i + 1) + '</option>').join('');
   $('tq').tBodies[0].innerHTML = S.per.map((q, i) => '<tr><td class="e"><select data-q="' + i + '" data-k="a" aria-label="' + tr('De') + '">' + op(0, q.a) + '</select></td><td class="e"><select data-q="' + i + '" data-k="b" aria-label="' + tr('Para') + '">' + op(0, q.b) +
     '</select></td><td class="e"><input data-q="' + i + '" data-k="m" value="' + esc(q.m) + '" style="width:84px" class="dado" inputmode="decimal" autocomplete="off" aria-label="' + tr('Caudal') + '"> <select data-q="' + i + '" data-k="u" aria-label="' + tr('Unidade do caudal') + '">' +
-    UNID.map(u => '<option value="' + u[0] + '"' + (u[0] === q.u ? ' selected' : '') + '>' + tr(u[1]) + '</option>').join('') + '</select></td><td class="e"><select data-q="' + i + '" data-k="ic" aria-label="' + tr('Cor') + '">' +
-    CORES.map((c, j) => '<option value="' + j + '"' + (j === q.ic ? ' selected' : '') + '>' + tr(c) + '</option>').join('') + '</select></td><td class="q"></td><td></td><td></td><td></td><td></td><td></td><td class="e pr"></td><td><button class="x" data-fq="' + i + '" aria-label="' + tr('Apagar percurso') + '">✕</button></td></tr>').join('') ||
+    UNID.map(u => '<option value="' + u[0] + '"' + (u[0] === q.u ? ' selected' : '') + '>' + tr(u[1]) + '</option>').join('') + '</select><small class="ms"></small></td><td class="e"><button class="amostra" data-cor="' + i + '" aria-haspopup="true" aria-label="' + tr('Cor') + ': ' + tr(CORES[q.ic]) + '" title="' + tr(CORES[q.ic]) + '" style="--k:' + cor(q.ic) + '"></button></td><td class="q"></td><td></td><td></td><td></td><td></td><td></td><td class="e pr"></td><td><button class="x" data-fq="' + i + '" aria-label="' + tr('Apagar percurso') + '">✕</button></td></tr>').join('') ||
     '<tr><td class="e" colspan="12">' + tr('Ainda não há percursos. Precisas de dois pontos.') + '</td></tr>';
+  montarOp(); $('cdp').innerHTML = S.pts.map((p, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '</option>').join(''); aMontar--;
 }
 function por(el, x) { if (el !== document.activeElement) el.value = x; }
 /* Bolbo seco com volume ou massa volúmica a menos de quatro casas decimais: a humidade sai pouco exata. */
@@ -668,11 +758,14 @@ function atualizar() {
   calcularTudo();
   por($('alt'), S.z); $('patm').textContent = isNaN(P0) ? '–' : fmt(P0, 0) + ' Pa'; $('nota').textContent = tr(S.nota || ''); fala();
   const p = S.pts[sel], r = pts[sel]; por($('nome'), p.nome);
-  CAMPOS.forEach(c => { const el = $('f' + c[0]); por(el, p.o.includes(c[0]) ? p.v[c[0]] : val(r, c[0], c[3])); el.classList.toggle('dado', p.o.includes(c[0])); });
+  CAMPOS.forEach(c => { const el = $('f' + c[0]); por(el, p.o.includes(c[0]) ? p.v[c[0]] : val(r, c[0], c[3])); el.classList.toggle('dado', p.o.includes(c[0])); }); $('campos').classList.toggle('livre', p.o.length < 2);
+  [...$('tp').tBodies[0].rows].forEach((l, i) => l.classList.toggle('livre', S.pts[i].o.length < 2));
   document.querySelectorAll('#tp input').forEach(el => { const i = +el.dataset.p, c = CAMPOS.find(k => k[0] === el.dataset.c), q = S.pts[i], d = q.o.includes(c[0]); por(el, d ? q.v[c[0]] : val(pts[i], c[0], c[3])); el.classList.toggle('dado', d); });
   document.querySelectorAll('#tp .nm').forEach((el, i) => { el.textContent = S.pts[i].nome; });
   if (S.per.length) [...$('tq').tBodies[0].rows].forEach((tr, i) => { vq(per[i]).forEach((x, j) => { tr.cells[4 + j].textContent = x; });
-    if (!tr.cells[0].dataset.l) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(j => { tr.cells[j].dataset.l = $('tq').tHead.rows[0].cells[j].innerHTML.replace('<br>', ', '); }); tr.cells[4].style.color = cor(S.per[i].ic); });
+    if (!tr.cells[0].dataset.l) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(j => { tr.cells[j].dataset.l = $('tq').tHead.rows[0].cells[j].innerHTML.replace('<br>', ', '); }); tr.cells[4].style.color = cor(S.per[i].ic);
+    const q = per[i]; tr.querySelector('.ms').textContent = !(q.mar > 0) ? '' : S.per[i].u === 'kgs' ? tn('= {0} m³/h à chegada', fmt(q.mar * 3600 * q.b.e.V, 0)) : tn('= {0} kg/s de ar seco', fmt(q.mar, 3)); });
+  $('balanco').innerHTML = balancos().map(x => '<span>' + esc(x) + '</span>').join(''); $('cond').checked = !!S.cond; pintaOp(); pintaCaudal();
   for (const k of ['tmin','tmax','wmin','wmax']) por($(k), S.g[k]);
   for (const k of ['TBH','H','V']) $('v' + k).checked = S.g[k];
   $('undo').disabled = !hist.length; $('redo').disabled = !fut.length;
@@ -686,7 +779,7 @@ function atualizar() {
 
 /* A carta. C dá as cores: variáveis da página no ecrã, valores fixos no PNG. */
 function carta(L, A, g, C) {
-  const me = 26, md = 54, mt = 14, mb = 44, X = t => me + (t - g.tmin) / (g.tmax - g.tmin) * (L - me - md), Y = w => A - mb - (w - g.wmin) / (g.wmax - g.wmin) * (A - mt - mb);
+  const me = 26, md = 54, mt = 24, mb = 44, X = t => me + (t - g.tmin) / (g.tmax - g.tmin) * (L - me - md), Y = w => A - mb - (w - g.wmin) / (g.wmax - g.wmin) * (A - mt - mb);
   const s = [], n = x => x.toFixed(1), peq = L < 520;
   const txt = (x, y, c, o = {}) => s.push('<text x="' + n(x) + '" y="' + n(y) + '" font-size="' + (o.s || 13) + '" fill="' + (o.c || C('sub')) + '" text-anchor="' + (o.a || 'middle') + '"' + (o.b ? ' font-weight="700"' : '') +
     (o.halo ? ' stroke="' + C('bg') + '" stroke-width="4" paint-order="stroke"' : '') + (o.r ? ' transform="rotate(' + n(o.r) + ' ' + n(x) + ' ' + n(y) + ')"' : '') + '>' + c + '</text>');
@@ -699,17 +792,25 @@ function carta(L, A, g, C) {
     s.push('<path d="M' + n(X(t0)) + ' ' + n(Y(w)) + 'H' + n(X(g.tmax)) + '" stroke="' + C('grelha') + '"/>'); txt(X(g.tmax) + 6, Y(w) + 4, String(w).replace('.', sep()), { a: 'start' });
   });
   txt((me + L - md) / 2, A - 6, tr('Bolbo seco (°C)')); txt(L - 6, (A + mt - mb) / 2, tr('Razão de humidade (g/kg de ar seco)'), { r: -90 });
-  const leg = [], usados = [];
+  const leg = [], usados = [], usadosH = [];
   familias(g, P0).filter(Boolean).forEach(l => {
     const p = [], N = 500;
     for (let i = 0; i <= N; i++) { const t = g.tmin + (g.tmax - g.tmin) * i / N, w = wLinha(l, t, g, P0); if (w !== null) p.push([X(t), Y(w)]); }
     if (p.length < 2) return;
     const sat = l.cod === 'HR' && l.x === 100, c = C(sat ? 'sat' : { HR: 'hr', TBH: 'tbh', H: 'h', V: 'v' }[l.cod]);
     s.push('<path d="M' + p.map(q => n(q[0]) + ' ' + n(q[1])).join('L') + '" fill="none" stroke="' + c + '" stroke-width="' + (sat ? 2.6 : 1) + '"' + (l.cod === 'TBH' ? ' stroke-dasharray="6 3"' : l.cod === 'V' ? ' stroke-dasharray="2 3"' : '') + '/>');
+    /* Etiquetas nas pontas: a entalpia do lado da saturação, as outras perto do fim da linha, longe dos pontos. */
+    if (l.cod === 'H') {
+      const [x, y] = p[0], q = x < me + 4 ? [x + 4, y - 4, 'start'] : y < mt + 4 ? [x, mt - 7, 'middle'] : [x - 7, y - 2, 'end'];
+      if (p.length < 12 || q[1] > A - mb - 8 || usadosH.some(u => Math.abs(u[0] - q[0]) < 30 && Math.abs(u[1] - q[1]) < 13)) return; usadosH.push(q);
+      leg.push([q[0], q[1], 'h ' + l.x, { s: 12, c, halo: 1, a: q[2] }]); return;
+    }
     if (p.length < 30 || (peq && l.cod === 'HR' && l.x % 20)) return;
-    const i = Math.round({ HR: .86, TBH: .3, H: .62, V: .45 }[l.cod] * (p.length - 1)), a = p[Math.max(0, i - 4)], b = p[Math.min(p.length - 1, i + 4)];
+    let i = p.length - 1; const fim = p[i], longe = l.cod === 'HR' ? 34 : 26; while (i > 4 && Math.hypot(p[i][0] - fim[0], p[i][1] - fim[1]) < longe) i--;
+    const a = p[Math.max(0, i - 4)], b = p[Math.min(p.length - 1, i + 4)];
     if (usados.some(u => Math.hypot(u[0] - p[i][0], u[1] - p[i][1]) < 24)) return; usados.push(p[i]);
-    leg.push([p[i][0], p[i][1] + 4, l.cod === 'HR' ? l.x + pct() : l.cod === 'H' ? 'h ' + l.x : l.cod === 'TBH' ? tr('Tbh') + ' ' + l.x : 'v ' + fmt(l.x, 2), { s: 12, c, halo: 1, r: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI || .01 }]);
+    const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), dx = sat ? -13 * Math.sin(ang) : 0, dy = sat ? 13 * Math.cos(ang) : 0;
+    leg.push([p[i][0] + dx, p[i][1] + dy + 4, l.cod === 'HR' ? l.x + pct() : l.cod === 'TBH' ? tr('Tbh') + ' ' + l.x : 'v ' + fmt(l.x, 2), { s: 12, c, halo: 1, r: ang * 180 / Math.PI || .01 }]);
   });
   leg.forEach(q => txt(...q));
   const sl = pts[sel];
@@ -721,6 +822,9 @@ function carta(L, A, g, C) {
     const x0 = X(q.a.e.TBS), y0 = Y(q.a.e.W), dx = X(q.b.e.TBS) - x0, dy = Y(q.b.e.W) - y0, c = Math.hypot(dx, dy); if (c < 26) return;
     const ux = dx / c, uy = dy / c, bx = x0 + dx - 13 * ux, by = y0 + dy - 13 * uy, t = Math.min(14, c - 25), f = (k, l) => n(bx - k * ux - l * uy) + ' ' + n(by - k * uy + l * ux);
     s.push('<path d="M' + n(x0 + 12 * ux) + ' ' + n(y0 + 12 * uy) + 'L' + f(t, 0) + '" stroke="' + C('c' + q.ic) + '" stroke-width="3"/><path d="M' + f(0, 0) + 'L' + f(t, 6) + 'L' + f(t, -6) + 'Z" fill="' + C('c' + q.ic) + '"/>');
+    if (!q.reta) return; /* reta da sala: prolonga a insuflação até à saturação */
+    const T = k => q.b.e.TBS + k * (q.a.e.TBS - q.b.e.TBS), W = k => q.b.e.W + k * (q.a.e.W - q.b.e.W); let k = 1; while (k < 15 && W(k) >= 0 && T(k) > -60 && T(k) < 120 && W(k) < wSat(T(k), P0) * 1000) k += .01;
+    s.push('<path d="M' + n(x0) + ' ' + n(y0) + 'L' + n(X(T(k))) + ' ' + n(Y(W(k))) + '" stroke="' + C('c' + q.ic) + '" stroke-width="1.5" stroke-dasharray="7 5"/>');
   });
   s.push('</g>');
   /* Seta para o ponto escolhido, quando nenhum percurso lhe toca. */
@@ -756,14 +860,21 @@ document.addEventListener('input', e => {
   if (t.id === 'alt') muda('alt', () => { S.z = t.value; });
   else if (t.id === 'nome') muda('nome' + sel, () => { S.pts[sel].nome = t.value; });
   else if (d.c) { const i = d.p === undefined ? sel : +d.p; if (i !== sel) { sel = i; marca(); } muda('c' + i + d.c, () => campo(i, d.c, t.value)); }
+  else if (d.o) { O.v[d.o] = t.value; const par = OPS[O.t].c.find(c => c[4] === d.o || (c[0] === d.o && c[4])); if (par) delete O.v[par[0] === d.o ? par[4] : par[0]]; pintaOp(); }
+  else if (t.id === 'cdv') { cd.v = t.value; pintaCaudal(); }
   else if (d.k === 'm') muda('m' + d.q, () => { S.per[d.q].m = t.value; });
   else if (['tmin','tmax','wmin','wmax'].includes(t.id)) muda(t.id, () => { S.g[t.id] = t.value; });
 });
 const marca = () => { document.querySelectorAll('#pontos [data-sel]').forEach((b, i) => b.setAttribute('aria-pressed', i === sel)); [...$('tp').tBodies[0].rows].forEach((r, i) => r.setAttribute('aria-current', i === sel)); };
 document.addEventListener('change', e => {
+  if (aMontar) return;
   const t = e.target, d = t.dataset;
   if (d.k && d.k !== 'm') muda(null, () => { S.per[d.q][d.k] = d.k === 'u' ? t.value : +t.value; });
   else if (/^v(TBH|H|V)$/.test(t.id)) muda(null, () => { S.g[t.id.slice(1)] = t.checked; });
+  else if (t.id === 'cond') muda(null, () => { S.cond = t.checked; });
+  else if (t.id === 'opt') { O = { t: t.value, v: {} }; montarOp(); pintaOp(); }
+  else if (d.o) { O.v[d.o] = t.value; pintaOp(); }
+  else if (t.id === 'cdu' || t.id === 'cdp') { cd[t.id === 'cdu' ? 'u' : 'p'] = t.value; pintaCaudal(); }
   else if (t.id === 'exemplo' && t.value) { const k = t.value; t.value = ''; muda(null, () => { if (lig) lig.de = 0; S = converter(EX[k]()); sel = 0; }, true); }
 });
 /* Desfaz (hist → fut) ou refaz (fut → hist), e devolve o cursor ao campo onde estava. */
@@ -774,6 +885,7 @@ function volta(de, para) {
   if (id && $(id)) $(id).focus();
 }
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('paleta').hidden) { fechaPaleta(true); return; }
   if (e.key === 'Escape' && lig) { modo(false); return; }
   if (!(e.ctrlKey || e.metaKey) || e.altKey) return; const k = e.key.toLowerCase();
   if (k === 'z' || k === 'y') { e.preventDefault(); if (k === 'y' || e.shiftKey) volta(fut, hist); else volta(hist, fut); }
@@ -781,8 +893,11 @@ document.addEventListener('keydown', e => {
 document.addEventListener('focusin', e => { const t = e.target; if (t.matches('input[inputmode]')) t.select(); });
 document.addEventListener('focusout', e => { chave = null; if (e.target.matches('input[inputmode]')) setTimeout(atualizar); });
 document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if (d.l) { lingua(d.l); try { localStorage.setItem('psicro_lingua', lg); } catch (x) {} converter(S); const cv = h => { const o = JSON.parse(h); converter(o.S); return JSON.stringify(o); }; hist = hist.map(cv); fut = fut.map(cv); $('cursor').textContent = tr(dica); montar(); atualizar(); }
+  const b = e.target.closest('button'), pal = $('paleta'); if (!pal.hidden && !pal.contains(e.target)) { const era = b && b.dataset.cor === pal.dataset.q; fechaPaleta(); if (era) return; }
+  if (!b) return; const d = b.dataset;
+  if (d.cor) { abrePaleta(b); return; }
+  if (d.ic) { const q = +pal.dataset.q; pal.hidden = true; muda(null, () => { S.per[q].ic = +d.ic; }, true); const n = document.querySelector('[data-cor="' + q + '"]'); if (n) n.focus(); return; }
+  if (d.l) { lingua(d.l); try { localStorage.setItem('psicro_lingua', lg); } catch (x) {} converter(S); convO(); const cv = h => { const o = JSON.parse(h); converter(o.S); return JSON.stringify(o); }; hist = hist.map(cv); fut = fut.map(cv); $('cursor').textContent = tr(dica); montar(); atualizar(); }
   else if (d.sel) { sel = +d.sel; marca(); atualizar(); }
   else if (b.id === 'mais1' || b.id === 'maisp') juntaP();
   else if (b.id === 'ligar') modo(!lig);
@@ -790,6 +905,10 @@ document.addEventListener('click', e => {
   else if (d.fq) muda(null, () => S.per.splice(+d.fq, 1), true);
   else if (b.id === 'maisq') { if (S.per.length < MAX) muda(null, () => { const u = S.per[S.per.length - 1], n = S.pts.length; S.per.push(u ? pc(u.b, u.b < n ? u.b + 1 : 0, u.m, u.ic, u.u) : pc(1, n > 1 ? 2 : 0, '1000', 0, 'out')); }, true); }
   else if (b.id === 'limpa') muda(null, () => { S.pts[sel].o = []; S.pts[sel].v = {}; });
+  else if (b.id === 'limpatudo') muda(null, () => { S.pts = [pt('')]; S.per = []; S.nota = ''; sel = 0; if (lig) lig.de = 0; }, true);
+  else if (b.id === 'opb') criaOp();
+  else if (b.id === 'cdb') aplicaCaudal();
+  else if (b.id === 'partilha') copiar(b, ligacao());
   else if (b.id === 'undo') volta(hist, fut);
   else if (b.id === 'redo') volta(fut, hist);
   else if (b.id === 'ajusta') { const es = pts.filter(p => p.e).map(p => p.e); if (es.length) muda(null, () => {
@@ -803,7 +922,7 @@ document.addEventListener('click', e => {
 const seguro = x => /^[=+@-]/.test(x) ? "'" + x : x;
 function tabela(t) {
   return t === 'p' ? [[tr('N.º'), tr('Nome')].concat(CAMPOS.map(c => tr(c[1]) + ' (' + c[2] + ')'))].concat(pts.map((p, i) => [String(p.n), seguro(S.pts[i].nome)].concat(CAMPOS.map(c => val(p, c[0], c[3])))))
-    : [['De', 'Para', 'Caudal', 'Unidade', 'Q total (kW)', 'Q sensível (kW)', 'Q latente (kW)', 'Qs/Q', 'Δh (kJ/kg)', 'Água (kg/h)', 'Processo'].map(x => /^[QΔ][sh]/.test(x) ? x : tr(x))].concat(per.map((r, i) => { const q = S.per[i]; return [String(q.a), String(q.b), seguro(q.m), tr(UNID.find(u => u[0] === q.u)[1])].concat(vq(r)); }));
+    : [['De', 'Para', 'Caudal', 'Unidade', 'Ar seco (kg/s)', 'Q total (kW)', 'Q sensível (kW)', 'Q latente (kW)', 'Qs/Q', 'Δh (kJ/kg)', 'Água (kg/h)', 'Processo'].map(x => /^[QΔ][sh]/.test(x) ? x : tr(x))].concat(per.map((r, i) => { const q = S.per[i]; return [String(q.a), String(q.b), seguro(q.m), tr(UNID.find(u => u[0] === q.u)[1]), r.mar > 0 ? fmt(r.mar, 4) : ''].concat(vq(r)); }));
 }
 const diz = (b, x) => { if (b.dataset.on) return; const y = b.textContent; b.dataset.on = 1; b.textContent = x; setTimeout(() => { delete b.dataset.on; if (b.textContent === x) b.textContent = y; }, 1800); };
 async function copiar(b, x) { try { await navigator.clipboard.writeText(x); diz(b, tr('Copiado')); } catch (e) { diz(b, tr('Não foi possível')); } }
@@ -830,12 +949,14 @@ function realce() {
   if (!lig || !lig.de || !vista || isNaN(P0)) return; const e = pts[lig.de - 1].e; if (!dentroDaCarta(vista.g, e)) return;
   const [x, y] = vista.xy(e); $('carta').insertAdjacentHTML('beforeend', '<g pointer-events="none"><circle cx="' + x + '" cy="' + y + '" r="16" fill="none" stroke="var(--c0)" stroke-width="3"/><path id="elastico" data-x="' + x + '" data-y="' + y + '" stroke="var(--c0)" stroke-width="2" stroke-dasharray="6 5" fill="none"/></g>');
 }
-/* Percurso novo. Caudal: o ar seco que chega ao ponto de partida menos o que já saiu de lá; sem isso, o do último percurso. */
+/* Caudal que falta passar no ponto n: o ar seco que lá chega menos o que já saiu; sem isso, o do último percurso. */
+function caudalDe(n) {
+  const ent = arSeco('b', n) || 0, resto = ent - (arSeco('a', n) || 0), u = S.per[S.per.length - 1];
+  return ent > 0 ? { m: curto(resto > .01 * ent ? resto : ent, 4), u: 'kgs' } : u ? { m: u.m, u: u.u } : { m: '1000', u: 'out' };
+}
 function percursoNovo(a, b) {
-  const A = pts[a - 1].e, B = pts[b - 1].e, dT = B.TBS - A.TBS, dw = B.W - A.W, soma = k => per.reduce((x, r, i) => x + (S.per[i][k] === a && r.mar > 0 ? r.mar : 0), 0);
-  const ic = dT < -.05 ? (dw > .02 ? 2 : 0) : dT > .05 ? (dw > .02 ? 3 : 1) : dw > .02 ? 2 : dw < -.02 ? 4 : 5;
-  const ent = soma('b'), resto = ent - soma('a'), u = S.per[S.per.length - 1];
-  return ent > 0 ? pc(a, b, curto(resto > .01 * ent ? resto : ent, 4), ic, 'kgs') : u ? pc(a, b, u.m, ic, u.u) : pc(a, b, '1000', ic, 'out');
+  const A = pts[a - 1].e, B = pts[b - 1].e, dT = B.TBS - A.TBS, dw = B.W - A.W, c = caudalDe(a);
+  return pc(a, b, c.m, dT < -.05 ? (dw > .02 ? 2 : 0) : dT > .05 ? (dw > .02 ? 3 : 1) : dw > .02 ? 2 : dw < -.02 ? 4 : 5, c.u);
 }
 function ligaPonto(n) {
   const de = lig.de; if (!pts[n - 1].e) return;
@@ -851,6 +972,141 @@ function zoom(f, t, w) {
   if (f < 1) f = Math.min(1, Math.max(f, 6 / (g.tmax - g.tmin), 2 / (g.wmax - g.wmin))); if (f === 1) return;
   limitesNovos('zoom', { tmin: Math.max(-40, t - (t - g.tmin) * f), tmax: Math.min(90, t + (g.tmax - t) * f), wmin: Math.max(0, w - (w - g.wmin) * f), wmax: Math.min(200, w + (g.wmax - w) * f) });
 }
+/* ---------- Calcular o ponto de chegada ----------
+   c: campos [chave, nome, tipo, unidade, alternativa]; tipo p = ponto, m = caudal, n = número.
+   f devolve os pontos novos { n, t, w } (w em kg/kg) e os percursos [de, para, caudal, unidade, cor, reta]; -1 e -2 são os pontos novos. */
+const N = k => { const x = lerNumero(opV(k)); if (isNaN(x)) throw new Error('Preenche os campos em falta.'); return x; };
+const EP = k => { const p = pts[opV(k) - 1]; if (!p || !p.e) throw new Error('Escolhe um ponto já calculado.'); return { t: p.e.TBS, w: p.e.W / 1000, h: entalpia(p.e.TBS, p.e.W / 1000), e: p.e, n: p.n }; };
+const Tdeh = (h, w) => (h - 2501 * w) / (1.006 + 1.86 * w);
+function Mar(k, p) { const c = opV(k), x = lerNumero(c.m); if (!(x > 0)) throw new Error('Falta o caudal.'); return c.u === 'kgs' ? x : x / 3600 / p.e.V; }
+const cx = k => { const c = opV(k); return [c.m, c.u]; };
+/* Estado de chegada para um calor sensível e um latente dados, com as mesmas contas da tabela dos percursos. */
+function comCalor(p, qs, ql, m) { let t = p.t, w = p.w; for (let i = 0; i < 60; i++) { const T = p.t + qs / m / (1.006 + 1.86 * (p.w + w) / 2); w = p.w + ql / m / (2501 + 1.86 * (p.t + t) / 2); t = T; } return [t, w]; }
+const pct1 = (k, min, max) => { const x = N(k); if (!(x >= min && x <= max)) throw new Error('As percentagens vão de 0 a 100.'); return x / 100; };
+const FRIO = 'Abaixo do ponto de orvalho há condensação. Usa uma das baterias frias.', HVAP = 2675.6; /* kJ/kg, vapor saturado a 100 °C */
+const OPS = {
+  mis: { n: 'Mistura de dois caudais', c: [['a', 'Ponto A', 'p'], ['ma', 'Caudal A', 'm'], ['b', 'Ponto B', 'p'], ['mb', 'Caudal B', 'm']], f() {
+    const a = EP('a'), b = EP('b'); if (a.n === b.n) throw new Error('Escolhe dois pontos diferentes.');
+    const x = Mar('ma', a), y = Mar('mb', b), w = (x * a.w + y * b.w) / (x + y);
+    return { pts: [{ n: 'Mistura', t: Tdeh((x * a.h + y * b.h) / (x + y), w), w }], per: [[a.n, -1, ...cx('ma'), 6], [b.n, -1, ...cx('mb'), 6]] }; } },
+  sen: { n: 'Aquecimento ou arrefecimento sensível', c: [['a', 'Partida', 'p'], ['ma', 'Caudal', 'm'], ['t', 'Temperatura de chegada', 'n', '°C'], ['q', 'Potência (negativa a arrefecer)', 'n', 'kW', 't']], f() {
+    const a = EP('a'), m = Mar('ma', a), t = O.v.q !== undefined && O.v.q !== '' ? Tdeh(a.h + N('q') / m, a.w) : N('t');
+    if (t < a.t && a.w > wSat(t, P0)) throw new Error(FRIO);
+    return { pts: [{ n: t < a.t ? 'Saída da bateria fria' : 'Saída da bateria quente', t, w: a.w }], per: [[a.n, -1, ...cx('ma'), t < a.t ? 0 : 1]] }; } },
+  bat: { n: 'Bateria fria: potência e Qs/Q', c: [['a', 'Partida', 'p'], ['ma', 'Caudal', 'm'], ['q', 'Potência de arrefecimento', 'n', 'kW'], ['r', 'Qs/Q', 'n', '']], f() {
+    const a = EP('a'), m = Mar('ma', a), q = N('q'), r = N('r'); if (!(q > 0)) throw new Error('A potência de arrefecimento tem de ser maior do que zero.'); if (!(r > 0 && r <= 1)) throw new Error('Qs/Q tem de estar entre 0 e 1.');
+    const [t, w] = comCalor(a, -q * r, -q * (1 - r), m); return { pts: [{ n: 'Saída da bateria fria', t, w }], per: [[a.n, -1, ...cx('ma'), 0]] }; } },
+  adp: { n: 'Bateria fria: temperatura da superfície e bypass', c: [['a', 'Partida', 'p'], ['ma', 'Caudal', 'm'], ['s', 'Temperatura da superfície', 'n', '°C'], ['y', 'Fator de bypass', 'n', '%']], f() {
+    const a = EP('a'), s = N('s'), y = pct1('y', 0, 100); Mar('ma', a); if (!(s < a.t && s >= -40)) throw new Error('A superfície tem de estar mais fria do que o ar.');
+    const ws = Math.min(a.w, wSat(s, P0)), w = ws + y * (a.w - ws), t = Tdeh(entalpia(s, ws) + y * (a.h - entalpia(s, ws)), w);
+    return { pts: [{ n: 'Saída da bateria fria', t, w }], per: [[a.n, -1, ...cx('ma'), 0]] }; } },
+  rec: { n: 'Recuperador de calor', c: [['a', 'Ar novo', 'p'], ['ma', 'Caudal de ar novo', 'm'], ['b', 'Ar de extração', 'p'], ['mb', 'Caudal de extração', 'm'], ['s', 'Eficiência sensível', 'n', '%'], ['l', 'Eficiência latente', 'n', '%']], f() {
+    const a = EP('a'), b = EP('b'); if (a.n === b.n) throw new Error('Escolhe dois pontos diferentes.');
+    const x = Mar('ma', a), y = Mar('mb', b), k = Math.min(x, y) / x, s = pct1('s', 0, 100), l = pct1('l', 0, 100), t = a.t + s * k * (b.t - a.t), w = a.w + l * k * (b.w - a.w);
+    if (w > wSat(t, P0) * 1.000001) throw new Error('O ar novo condensaria no recuperador. Este cálculo não serve para esse caso.');
+    const w4 = b.w - x / y * (w - a.w), t4 = Tdeh(b.h - x / y * (entalpia(t, w) - a.h), w4); if (w4 > wSat(t4, P0) * 1.000001) throw new Error('O ar de extração condensaria no recuperador. Este cálculo não serve para esse caso.');
+    return { pts: [{ n: 'Depois do recuperador', t, w }, { n: 'Rejeição', t: t4, w: w4 }], per: [[a.n, -1, ...cx('ma'), 2], [b.n, -2, ...cx('mb'), 2]] }; } },
+  adi: { n: 'Humidificação adiabática (água)', c: [['a', 'Partida', 'p'], ['ma', 'Caudal', 'm'], ['s', 'Eficiência de saturação', 'n', '%']], f() {
+    const a = EP('a'), s = pct1('s', 0, 100), tb = a.e.TBH; Mar('ma', a); if (tb === null) throw new Error('Escolhe um ponto já calculado.');
+    const t = a.t - s * (a.t - tb); return { pts: [{ n: 'Depois do humidificador', t, w: wDaVar('TBH', tb, t, P0) }], per: [[a.n, -1, ...cx('ma'), 4]] }; } },
+  vap: { n: 'Humidificação a vapor', c: [['a', 'Partida', 'p'], ['ma', 'Caudal', 'm'], ['g', 'Vapor', 'n', 'kg/h'], ['r', 'Humidade relativa de chegada', 'n', '%', 'g']], f() {
+    const a = EP('a'), m = Mar('ma', a), T = d => Tdeh(a.h + d * HVAP, a.w + d), hr = d => { const w = a.w + d; return P0 * w / (EPS + w) / pSat(T(d)); }; let d;
+    if (O.v.r !== undefined && O.v.r !== '') { const r = pct1('r', 0, 100); if (r < hr(0)) throw new Error('A humidade relativa de chegada tem de ser maior do que a de partida.'); let z = .001; while (hr(z) < r && z < 1) z *= 2; d = bissecao(x => hr(x) - r, 0, z); }
+    else { d = N('g') / 3600 / m; if (d < 0) throw new Error('O vapor não pode ser negativo.'); }
+    return { pts: [{ n: 'Depois do humidificador', t: T(d), w: a.w + d }], per: [[a.n, -1, ...cx('ma'), 4]] }; } },
+  sal: { n: 'Caudal de insuflação pelas cargas da sala', c: [['b', 'Sala', 'p'], ['s', 'Carga sensível (ganhos positivos)', 'n', 'kW'], ['l', 'Carga latente', 'n', 'kW'], ['t', 'Temperatura de insuflação', 'n', '°C']], f() {
+    const b = EP('b'), s = N('s'), l = N('l'), t = N('t'), dT = b.t - t; if (!(s * dT > 0)) throw new Error('Com ganhos, a insuflação tem de estar mais fria do que a sala. Com perdas, mais quente.');
+    const R = l / s, d = R * (1.006 + 1.86 * b.w) * dT / (2501 + 1.86 * (t + b.t) / 2 + .93 * R * dT), w = b.w - d, m = s / ((1.006 + 1.86 * (w + b.w) / 2) * dT);
+    return { pts: [{ n: 'Insuflação', t, w }], per: [[-1, b.n, curto(m, 4), 'kgs', 3, 1]], m }; } }
+};
+let O = { t: 'mis', v: {} };
+/* Valor de um campo: o que a pessoa escolheu ou uma sugestão (o ponto escolhido, o caudal que lá chega). */
+function opV(k) {
+  if (O.v[k] !== undefined) return O.v[k];
+  const bons = pts.filter(p => p.e).map(p => p.n), s = bons.includes(sel + 1) ? sel + 1 : bons[0] || 1;
+  if (k === 'a' || (k === 'b' && O.t === 'sal')) return s;
+  if (k === 'b') { const a = +opV('a'); return bons.find(n => n > a) || bons.find(n => n !== a) || a; }
+  if (k === 'ma' || k === 'mb') { const c = caudalDe(+opV(k === 'ma' ? 'a' : 'b')); if (c.u !== 'out') return c; const u = per[per.length - 1]; return u && u.mar > 0 ? { m: curto(u.mar, 4), u: 'kgs' } : { m: c.m, u: 'in' }; }
+  return k === 'l' && O.t === 'rec' ? '0' : '';
+}
+function montarOp() {
+  aMontar++;
+  $('opt').innerHTML = Object.keys(OPS).map(k => '<option value="' + k + '"' + (k === O.t ? ' selected' : '') + '>' + tr(OPS[k].n) + '</option>').join('');
+  const o = c => S.pts.map((p, i) => '<option value="' + (i + 1) + '">' + (i + 1) + ' ' + esc(p.nome) + '</option>').join('');
+  $('opc').innerHTML = OPS[O.t].c.map(c => (c[4] ? '<span class="ou">' + tr('ou') + '</span>' : '') + '<label class="cel"><span>' + tr(c[1]) + '</span><span>' + (c[2] === 'p' ? '<select data-o="' + c[0] + '">' + o() + '</select>' :
+    c[2] === 'm' ? '<input data-om="' + c[0] + '" inputmode="decimal" autocomplete="off"><select data-ou="' + c[0] + '" aria-label="' + tr('Unidade do caudal') + '"><option value="in">m³/h</option><option value="kgs">' + tr('kg/s ar seco') + '</option></select>' :
+    '<input data-o="' + c[0] + '" inputmode="decimal" autocomplete="off"><small>' + c[3] + '</small>') + '</span></label>').join(''); aMontar--;
+}
+/* Faz as contas e devolve também os estados e as linhas a mostrar. */
+function opCalc() {
+  const r = OPS[O.t].f(), z = lerNumero(S.z);
+  r.pts.forEach(p => { if (!(p.w >= 0)) throw new Error('A humidade seria negativa. Muda os dados.'); if (p.w > wSat(p.t, P0) * 1.000001) throw new Error('O resultado passa a saturação. Muda os dados.'); p.e = calcular(z, 'TBS', p.t, 'W', Math.min(p.w, wSat(p.t, P0)) * 1000); });
+  r.txt = r.pts.map(p => tr(p.n) + ': ' + fmt(p.e.TBS, 2) + ' °C, ' + tr('HR') + ' ' + fmt(p.e.HR, 1) + pct() + ', ' + tr('w') + ' ' + fmt(p.e.W, 2) + ' g/kg, h ' + fmt(p.e.H, 2) + ' kJ/kg');
+  const E = n => n < 0 ? r.pts[-n - 1].e : pts[n - 1].e, q = r.per[0], x = lerNumero(q[2]), m = q[3] === 'kgs' ? x : x / 3600 / E(q[0]).V;
+  if (O.t !== 'mis') { const c = calorPercurso(E(q[0]), E(q[1]), m); r.txt.push('Q ' + fmt(c.q, 2) + ' kW, ' + tr('Sensível') + ' ' + fmt(c.qs, 2) + ' kW, ' + tr('Latente') + ' ' + fmt(c.ql, 2) + ' kW, ' + tr('Água') + ' ' + fmt(c.agua, 2) + ' kg/h'); }
+  if (r.m) r.txt.unshift(tn('Caudal: {0} kg/s de ar seco, {1} m³/h na insuflação', fmt(r.m, 3), fmt(r.m * 3600 * r.pts[0].e.V, 0)));
+  return r;
+}
+function pintaOp() {
+  document.querySelectorAll('#opc [data-o]').forEach(e => { const k = e.dataset.o; if (e.nodeName === 'SELECT') { e.value = opV(k); [...e.options].forEach((x, i) => { const y = (i + 1) + ' ' + S.pts[i].nome; if (x.textContent !== y) x.textContent = y; }); } else { por(e, opV(k)); e.classList.toggle('dado', String(opV(k)).trim() !== ''); } });
+  document.querySelectorAll('#opc [data-om]').forEach(e => { const c = opV(e.dataset.om); por(e, c.m); e.classList.add('dado'); e.nextElementSibling.value = c.u; });
+  const r = $('opr'); let ok = false;
+  try { if (isNaN(P0)) throw new Error('Escreve uma altitude entre -500 e 11 000 m.'); r.innerHTML = opCalc().txt.map(x => '<span>' + esc(x) + '</span>').join(''); r.className = ''; ok = true; }
+  catch (x) { r.textContent = tr(x.message); r.className = /^(Preenche|Falta|Escolhe um)/.test(x.message) ? 'sub' : 'erro'; }
+  $('opb').disabled = !ok;
+}
+document.addEventListener('input', e => { const k = e.target.dataset.om; if (k) { O.v[k] = { m: e.target.value, u: opV(k).u }; pintaOp(); } });
+/* Mudar a unidade converte o valor, para o caudal ficar o mesmo. */
+document.addEventListener('change', e => { const k = e.target.dataset.ou; if (!k || aMontar) return; const c = opV(k), p = pts[opV(k === 'ma' ? 'a' : 'b') - 1], u = e.target.value, x = lerNumero(c.m), v = p && p.e ? p.e.V * 3600 : NaN; O.v[k] = { m: x > 0 && v > 0 ? u === 'kgs' ? curto(x / v, 4) : curto(x * v, 0) : c.m, u }; pintaOp(); });
+function criaOp() {
+  let r; try { r = opCalc(); } catch (x) { return; }
+  const livre = !S.pts[sel].o.length; if (S.pts.length + r.pts.length - livre > MAX || S.per.length + r.per.length > MAX) return;
+  muda(null, () => {
+    const id = r.pts.map((p, i) => { let n = sel + 1; if (i || !livre) { S.pts.push(pt('')); n = S.pts.length; } const q = S.pts[n - 1]; q.nome = tr(p.n);
+      if (p.e.HR > 99.95) { q.o = ['TBS', 'HR']; q.v = { TBS: curto(p.t, 2), HR: '100' }; } else { q.o = ['TBS', 'W']; q.v = { TBS: curto(p.t, 2), W: curto(p.w * 1000, 3) }; } return n; });
+    r.per.forEach(q => { const k = pc(q[0] < 0 ? id[-q[0] - 1] : q[0], q[1] < 0 ? id[-q[1] - 1] : q[1], q[2], q[4], q[3]); if (q[5]) k.r = 1; S.per.push(k); }); sel = id[0]- 1; O.v = {};
+  }, true);
+}
+function convO() { const v = x => String(x).replace(/[.,]/, sep()); for (const k in O.v) O.v[k] = typeof O.v[k] === 'object' ? { m: v(O.v[k].m), u: O.v[k].u } : v(O.v[k]); cd.v = v(cd.v); }
+/* ---------- Um caudal para todos os percursos ----------
+   O caudal dado num ponto passa a massa de ar seco com o volume específico desse ponto; os percursos mudam todos na mesma proporção. */
+let cd = { v: '', u: 'in', p: 0 };
+function caudalPonto() {
+  const toca = [...new Set(S.per.flatMap(q => [q.b, q.a]))].filter(n => pts[n - 1] && pts[n - 1].e); let n = +cd.p; if (!toca.includes(n)) n = toca.includes(sel + 1) ? sel + 1 : toca[0] || 0;
+  const e = n ? pts[n - 1].e : null, x = lerNumero(cd.v); return { n, toca, m: e && x > 0 ? cd.u === 'kgs' ? x : x / 3600 / e.V : NaN, tem: n ? Math.max(arSeco('b', n) || 0, arSeco('a', n) || 0) : 0 };
+}
+function pintaCaudal() {
+  const c = caudalPonto(); $('cdl').hidden = !c.toca.length; if (!c.n) return;
+  por($('cdv'), cd.v); $('cdv').classList.toggle('dado', cd.v.trim() !== ''); $('cdu').value = cd.u; [...$('cdp').options].forEach(o => { o.disabled = !c.toca.includes(+o.value); }); $('cdp').value = c.n;
+  $('cdr').textContent = c.m > 0 ? cd.u === 'kgs' ? tn('= {0} m³/h', fmt(c.m * 3600 * pts[c.n - 1].e.V, 0)) : tn('= {0} kg/s de ar seco', fmt(c.m, 3)) : ''; $('cdb').disabled = !(c.m > 0);
+}
+function aplicaCaudal() { const c = caudalPonto(); if (!(c.m > 0)) return; const f = c.tem > 0 ? c.m / c.tem : 0; muda(null, () => { S.per.forEach((q, i) => { q.m = curto(f && per[i].mar > 0 ? per[i].mar * f : c.m, 4); q.u = 'kgs'; }); }, true); }
+/* ---------- Cores ---------- */
+function abrePaleta(b) {
+  const p = $('paleta'), q = b.dataset.cor, r = b.getBoundingClientRect(); p.dataset.q = q;
+  p.innerHTML = CORES.map((c, i) => '<button class="amostra" data-ic="' + i + '" aria-pressed="' + (i === S.per[q].ic) + '" aria-label="' + tr(c) + '" title="' + tr(c) + '" style="--k:' + cor(i) + '"></button>').join(''); p.hidden = false;
+  p.style.left = Math.max(8, Math.min(innerWidth - p.offsetWidth - 8, r.left)) + scrollX + 'px'; p.style.top = r.bottom + 4 + scrollY + 'px'; p.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+}
+function fechaPaleta(volta) { const p = $('paleta'); p.hidden = true; if (volta) { const b = document.querySelector('[data-cor="' + p.dataset.q + '"]'); if (b) b.focus(); } }
+/* ---------- Ligação para partilhar ----------
+   Vai tudo depois do #, que o navegador não envia ao servidor. Ao abrir, cada valor é conferido. */
+function ligacao() {
+  const d = [1, S.z, S.cond ? 1 : 0, LIM.map(k => S.g[k]), ['TBH', 'H', 'V'].map(k => S.g[k] ? 1 : 0), S.pts.map(p => [p.nome].concat(...p.o.map(k => [k, p.v[k]]))), S.per.map(q => [q.a, q.b, q.m, q.ic, q.u, q.r ? 1 : 0])];
+  const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return (/github\.io$/.test(location.hostname) ? location.origin + location.pathname : 'https://guiks-zero.github.io/') + '#s=' + b;
+}
+function lerLigacao(h) {
+  if (!/^#s=/.test(h || '')) return null;
+  try {
+    const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.slice(3).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))), tx = (x, n) => String(x === null || x === undefined ? '' : x).slice(0, n || 16), cod = CAMPOS.map(c => c[0]);
+    if (d[0] !== 1 || !d[5].length || d[5].length > MAX || d[6].length > MAX) return null;
+    const P = d[5].map(q => { const p = pt(tx(q[0], 80)); for (let i = 1; i < q.length && i < 5; i += 2) if (cod.includes(q[i]) && !p.o.includes(q[i])) { p.o.push(q[i]); p.v[q[i]] = tx(q[i + 1]); } return p; }), np = x => Number.isInteger(x) && x >= 0 && x <= P.length ? x : 0;
+    const Q = d[6].map(q => { const k = pc(np(q[0]), np(q[1]), tx(q[2]), Number.isInteger(q[3]) && q[3] >= 0 && q[3] < CORES.length ? q[3] : 0, UNID.some(u => u[0] === q[4]) ? q[4] : 'kgs'); if (q[5] === 1) k.r = 1; return k; });
+    const g = {}; LIM.forEach((k, i) => { g[k] = tx(d[3][i]); }); ['TBH', 'H', 'V'].forEach((k, i) => { g[k] = d[4][i] === 1; });
+    return { z: tx(d[1]), cond: d[2] === 1, pts: P, per: Q, g, nota: '' };
+  } catch (e) { return null; }
+}
+function limpaHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
 /* Arrastar um ponto: fica definido por Tbs e w. */
 const sv = $('carta'); let ar = null, vazio = null;
 /* No telemóvel, arrastar um ponto não pode fazer rolar a página. */
@@ -907,10 +1163,13 @@ function start(d) {
   let l0 = d && d.lg; if (!l0) try { l0 = localStorage.getItem('psicro_lingua'); } catch (e) {}
   lingua(l0 === 'pt' || LINGUAS.includes(l0) ? l0 : 'en'); $('cursor').textContent = tr(dica);
   if (!d || !d.S) try { d = JSON.parse(localStorage.getItem('psicro1')); } catch (e) {}
-  if (d && d.S && Array.isArray(d.S.pts) && d.S.pts.length) { S = d.S; sel = d.sel | 0; hist = d.hist || []; } else S = EX.v();
+  const lk = lerLigacao(location.hash);
+  if (lk) { S = lk; sel = 0; if (d && d.S) hist = [JSON.stringify({ S: d.S, sel: d.sel | 0 })]; limpaHash(); }
+  else if (d && d.S && Array.isArray(d.S.pts) && d.S.pts.length) { S = d.S; sel = d.sel | 0; hist = d.hist || []; } else S = EX.v();
   converter(S);
   montar(); atualizar(); let la = 0; const ro = new ResizeObserver(() => { const l = sv.clientWidth; if (l !== la) { la = l; desenhar(); } }); ro.observe(sv);
 }
+window.addEventListener('hashchange', () => { const lk = lerLigacao(location.hash); if (lk) { muda(null, () => { S = converter(lk); sel = 0; }, true); limpaHash(); } });
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(() => ({ lg, S, sel, hist: hist.slice(-20) }));
 if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
