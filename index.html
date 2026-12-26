@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- segurança: só corre o programa desta página e nada pode sair para outros sites. O código sha256 é o do programa: quem mudar o programa à mão tem de o recalcular. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7HNl0jT5/y6BW6QqlhlSTPKDGTh+oQukf09gKSFWs3Q='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5otkqVuH9nf2DTMie5JwlGlIkZHzfstg3x2HIse8zHs='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Psychrometric calculator and chart online (SI units)</title>
 <meta name="description" content="Free online psychrometric calculator and chart in SI units. Enter any two of ten moist air properties and the altitude, plot HVAC processes and get sensible and latent heat in kW.">
@@ -73,7 +73,7 @@ header output{font-weight:600}#lingua{gap:4px}#lingua button{padding:0 6px;backg
 .cel{display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.2}.cel>span:last-child{display:flex;align-items:center;gap:6px}.cel input{width:92px;text-align:right}.cel small{color:var(--sub);font-size:14px}
 #op{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}#opc{display:contents}#op select{max-width:100%}#op .ou{align-self:center;color:var(--sub);padding-top:20px}#opr{min-height:24px;margin:14px 0 10px;font-weight:500;font-variant-numeric:tabular-nums}#opr.sub{font-weight:400}#opr span{display:block}
 #cdl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 14px}#cdl input{width:92px;text-align:right}#cdl output{font-variant-numeric:tabular-nums;font-weight:600}
-.ms{display:block;font-size:13px;color:var(--sub);line-height:1.3;padding:2px 2px 0}#balanco{margin-top:10px}#alerta span,#balanco span{display:block;margin-top:6px;padding:8px 10px;border-radius:4px;background:#ff9800;color:#111;font-weight:600}
+.ms{display:block;font-size:13px;color:var(--sub);line-height:1.3;padding:2px 2px 0}#balanco{margin-top:10px}#alerta p{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--sat);font-size:14px}#alerta span,#balanco span{display:block;margin-top:6px;padding:8px 10px;border-radius:4px;background:#ff9800;color:#111;font-weight:600}
 .amostra{min-width:44px;width:44px;min-height:40px;padding:0;display:inline-grid;place-items:center}.amostra::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--k)}#paleta{position:absolute;z-index:5;display:grid;grid-template-columns:repeat(4,44px);gap:4px;padding:8px;background:var(--bg);border:1px solid var(--sub);border-radius:6px;box-shadow:0 6px 20px #0004}#paleta[hidden]{display:none}#paleta [aria-pressed=true]{border:2px solid var(--ink)}
 .cond{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:6px}.cond input{width:20px;min-height:20px;accent-color:var(--azul)}
 table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
@@ -555,6 +555,7 @@ const TEXTO = {
 "O ar de extração condensa no recuperador.": ["The extract air condenses in the heat recovery unit.", "El aire de extracción condensa en el recuperador.", "L’air extrait condense dans le récupérateur.", "Die Abluft kondensiert in der Wärmerückgewinnung.", "O ar de exaustão condensa no recuperador."],
 "Há risco de gelo.": ["There is a risk of frost.", "Hay riesgo de escarcha.", "Il y a un risque de givre.", "Es besteht Vereisungsgefahr.", "Há risco de congelamento."],
 "Percurso {0} → {1}: uma bateria fria não junta água ao ar, e aqui ele ganha {2} g/kg. Baixa o ponto {1}, ou muda a cor se não for uma bateria.": ["Process {0} → {1}: a cooling coil cannot add water to the air, and here it gains {2} g/kg. Lower point {1}, or change the colour if it is not a coil.", "Proceso {0} → {1}: una batería de frío no añade agua al aire, y aquí gana {2} g/kg. Baja el punto {1}, o cambia el color si no es una batería.", "Évolution {0} → {1} : une batterie froide n’ajoute pas d’eau à l’air, et ici il gagne {2} g/kg. Abaissez le point {1}, ou changez la couleur si ce n’est pas une batterie.", "Zustandsänderung {0} → {1}: Ein Kühlregister kann der Luft kein Wasser zuführen, hier steigt die Feuchte um {2} g/kg. Punkt {1} absenken oder die Farbe ändern, wenn es kein Register ist.", "Processo {0} → {1}: uma serpentina de resfriamento não adiciona água ao ar, e aqui ele ganha {2} g/kg. Baixe o ponto {1}, ou mude a cor se não for uma serpentina."],
+"Percurso {0} → {1}: a reta passaria acima dos 100 %, onde o ar não pode estar. O traço segue a curva de saturação. O Δh é o mesmo.": ["Process {0} → {1}: a straight line would go above 100%, where the air cannot be. The line follows the saturation curve. Δh is the same.", "Proceso {0} → {1}: la recta pasaría por encima del 100 %, donde el aire no puede estar. El trazo sigue la curva de saturación. El Δh es el mismo.", "Évolution {0} → {1} : la droite passerait au-dessus de 100 %, où l’air ne peut pas se trouver. Le tracé suit la courbe de saturation. Le Δh reste le même.", "Zustandsänderung {0} → {1}: Die Gerade läge über 100 %, wo die Luft nicht sein kann. Die Linie folgt der Sättigungskurve. Δh bleibt gleich.", "Processo {0} → {1}: a reta passaria acima de 100%, onde o ar não pode estar. O traço segue a curva de saturação. O Δh é o mesmo."],
 "Bolbo seco": ["Dry bulb", "Bulbo seco", "Température sèche", "Lufttemperatur", "Bulbo seco"],
 "Ponto de orvalho": ["Dew point", "Punto de rocío", "Point de rosée", "Taupunkttemperatur", "Ponto de orvalho"],
 "Humidade relativa": ["Relative humidity", "Humedad relativa", "Humidité relative", "Relative Feuchte", "Umidade relativa"],
@@ -767,6 +768,18 @@ function arSeco(k, n) { let s = 0; for (let i = 0; i < per.length; i++) if (S.pe
 function balancos() {
   return pts.map(p => { const e = arSeco('b', p.n), s = arSeco('a', p.n); return e && s && Math.abs(e - s) > .01 * Math.max(e, s) ? tn('Ponto {0}: chegam {1} kg/s de ar seco e saem {2} kg/s. Confirma os caudais.', p.n, fmt(e, 3), fmt(s, 3)) : ''; }).filter(Boolean);
 }
+/* O ar não passa acima dos 100 %: onde a reta entre dois estados lá passaria, o traço segue a curva de saturação.
+   Numa mistura fica a reta, que é a verdadeira. Devolve os estados [T, w] do traço, ou null se a reta serve. */
+function trajeto(q, i) {
+  if (!q.c || S.per.filter(k => k.b === S.per[i].b).length > 1 || (S.pts[q.b.n - 1].f || {}).t === 'mis') return null;
+  const a = q.a.e, b = q.b.e, l = []; let passa = 0;
+  for (let k = 0; k <= 200; k++) { const T = a.TBS + k / 200 * (b.TBS - a.TBS), w = a.W + k / 200 * (b.W - a.W), s = wSat(T, P0) * 1000; passa = Math.max(passa, w - s); l.push([T, Math.min(w, s)]); }
+  l[0] = [a.TBS, a.W]; l[200] = [b.TBS, b.W];
+  return passa > .05 ? l : null;
+}
+function curvos() {
+  return per.map((q, i) => trajeto(q, i) ? tn('Percurso {0} → {1}: a reta passaria acima dos 100 %, onde o ar não pode estar. O traço segue a curva de saturação. O Δh é o mesmo.', q.a.n, q.b.n) : '').filter(Boolean);
+}
 /* Um percurso azul é uma bateria fria: arrefece e tira água, nunca põe. As misturas (duas chegadas) ficam de fora. */
 function azuis() {
   return per.map((q, i) => q.c && q.ic === 0 && q.c.dw > .02 && S.per.filter(k => k.b === S.per[i].b).length === 1 ? tn('Percurso {0} → {1}: uma bateria fria não junta água ao ar, e aqui ele ganha {2} g/kg. Baixa o ponto {1}, ou muda a cor se não for uma bateria.', q.a.n, q.b.n, fmt(q.c.dw, 2)) : '').filter(Boolean);
@@ -807,7 +820,7 @@ function atualizar() {
   if (S.per.length) [...$('tq').tBodies[0].rows].forEach((tr, i) => { vq(per[i]).forEach((x, j) => { tr.cells[4 + j].textContent = x; });
     if (!tr.cells[0].dataset.l) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(j => { tr.cells[j].dataset.l = $('tq').tHead.rows[0].cells[j].innerHTML.replace('<br>', ', '); }); tr.cells[4].style.color = cor(S.per[i].ic);
     const q = per[i]; const im = tr.cells[2].querySelector('input'); por(im, S.per[i].m); im.classList.toggle('dado', !daSala(S.per[i])); tr.querySelector('.ms').textContent = !(q.mar > 0) ? '' : S.per[i].u === 'kgs' ? tn('= {0} m³/h à chegada', fmt(q.mar * 3600 * q.b.e.V, 0)) : tn('= {0} kg/s de ar seco', fmt(q.mar, 3)); });
-  $('alerta').innerHTML = azuis().map(x => '<span>' + esc(x) + '</span>').join(''); $('balanco').innerHTML = balancos().map(x => '<span>' + esc(x) + '</span>').join(''); $('cond').checked = !!S.cond; pintaOp(); pintaCaudal();
+  $('alerta').innerHTML = azuis().map(x => '<span>' + esc(x) + '</span>').concat(curvos().map(x => '<p>' + esc(x) + '</p>')).join(''); $('balanco').innerHTML = balancos().map(x => '<span>' + esc(x) + '</span>').join(''); $('cond').checked = !!S.cond; pintaOp(); pintaCaudal();
   for (const k of ['tmin','tmax','wmin','wmax']) por($(k), S.g[k]);
   for (const k of ['TBH','H','V']) $('v' + k).checked = S.g[k];
   $('undo').disabled = !hist.length; $('redo').disabled = !fut.length;
@@ -859,9 +872,18 @@ function carta(L, A, g, C) {
   if (sl && sl.e && dentroDaCarta(g, sl.e)) s.push('<path d="M' + n(X(sl.e.TBS)) + ' ' + n(Y(g.wmin)) + 'V' + n(Y(sl.e.W)) + 'H' + n(X(g.tmax)) + '" fill="none" stroke="' + C('c1') + '" stroke-dasharray="4 3"/>');
   const cp = {};
   s.push('<clipPath id="corte"><rect x="' + n(me) + '" y="' + n(mt) + '" width="' + n(L - me - md) + '" height="' + n(A - mt - mb) + '"/></clipPath><g clip-path="url(#corte)">');
-  per.forEach(q => {
+  per.forEach((q, i) => {
     if (!q.c) return; [q.a.n, q.b.n].forEach(k => { cp[k] = cp[k] === undefined || cp[k] === q.ic ? q.ic : -1; });
     const x0 = X(q.a.e.TBS), y0 = Y(q.a.e.W), dx = X(q.b.e.TBS) - x0, dy = Y(q.b.e.W) - y0, c = Math.hypot(dx, dy); if (c < 26) return;
+    const tj = trajeto(q, i);
+    if (tj) { /* corta o traço à volta dos dois pontos e aponta a seta pela direção final */
+      const l = tj.map(e => [X(e[0]), Y(e[1])]), fim = l[200], ate = d => { let k = 200; while (k > 0 && Math.hypot(l[k][0] - fim[0], l[k][1] - fim[1]) < d) k--; return k; };
+      const cor = C('c' + q.ic), ib = ate(27), b = l[ib], [tx, ty] = l[ate(13)], h = Math.hypot(tx - b[0], ty - b[1]) || 1, ux = (tx - b[0]) / h, uy = (ty - b[1]) / h;
+      const m = l.slice(0, ib + 1).filter(e => Math.hypot(e[0] - x0, e[1] - y0) >= 12);
+      if (m.length > 1) s.push('<path class="curvo" d="M' + m.map(e => n(e[0]) + ' ' + n(e[1])).join('L') + '" fill="none" stroke="' + cor + '" stroke-width="3" stroke-linejoin="round"/>');
+      s.push('<path d="M' + n(b[0] + 14 * ux) + ' ' + n(b[1] + 14 * uy) + 'L' + n(b[0] - 6 * uy) + ' ' + n(b[1] + 6 * ux) + 'L' + n(b[0] + 6 * uy) + ' ' + n(b[1] - 6 * ux) + 'Z" fill="' + cor + '"/>');
+      return;
+    }
     const ux = dx / c, uy = dy / c, bx = x0 + dx - 13 * ux, by = y0 + dy - 13 * uy, t = Math.min(14, c - 25), f = (k, l) => n(bx - k * ux - l * uy) + ' ' + n(by - k * uy + l * ux);
     s.push('<path d="M' + n(x0 + 12 * ux) + ' ' + n(y0 + 12 * uy) + 'L' + f(t, 0) + '" stroke="' + C('c' + q.ic) + '" stroke-width="3"/><path d="M' + f(0, 0) + 'L' + f(t, 6) + 'L' + f(t, -6) + 'Z" fill="' + C('c' + q.ic) + '"/>');
     if (!q.reta) return; /* reta da sala: prolonga a insuflação até à saturação */
