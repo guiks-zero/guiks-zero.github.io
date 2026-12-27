@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- segurança: só corre o programa desta página e nada pode sair para outros sites. O código sha256 é o do programa: quem mudar o programa à mão tem de o recalcular. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F/Ko1H5rmqTWS/TAqOqaCpQUj/DvBzgBsmtMB1rngc0='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X69hloSISHFZs7ZjcEk7sXNEch0OCrh0tlvZhtOJF5c='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Psychrometric calculator and chart online (SI units)</title>
 <meta name="description" content="Free online psychrometric calculator and chart in SI units. Enter any two of ten moist air properties and the altitude, plot HVAC processes and get sensible and latent heat in kW.">
@@ -964,8 +964,10 @@ function carta(L, A, g, C) {
   /* Régua da entalpia: riscos curtos para fora da curva de 100 %, na direção das linhas de entalpia. */
   if (g.H && !peq) {
     const hx = familias(g, P0).filter(l => l && l.cod === 'H').map(l => l.x), p = hx.length > 1 ? (hx[1] - hx[0]) / 5 : 0, hs = t => entalpia(t, wSat(t, P0));
-    if (p > 0) for (let k = Math.ceil(hs(g.tmin) / p); k * p < hs(g.tmax); k++) {
-      const h = k * p, t = bissecao(x => hs(x) - h, g.tmin, g.tmax), w = wSat(t, P0) * 1000; if (w > g.wmax || w < g.wmin) continue;
+    /* Só até onde a curva sai da carta: a grande altitude a água ferve dentro da escala e a entalpia de saturação vai para infinito. */
+    const tM = wSat(g.tmax, P0) * 1000 <= g.wmax ? g.tmax : wSat(g.tmin, P0) * 1000 >= g.wmax ? g.tmin : bissecao(x => wSat(x, P0) * 1000 - g.wmax, g.tmin, g.tmax), k0 = Math.ceil(hs(g.tmin) / p);
+    if (p > 0) for (let k = k0; k * p < hs(tM) && k - k0 < 300; k++) {
+      const h = k * p, t = bissecao(x => hs(x) - h, g.tmin, tM), w = wSat(t, P0) * 1000; if (w > g.wmax || w < g.wmin) continue;
       const w2 = (h - 1.006 * (t - 1)) / (2501 + 1.86 * (t - 1)) * 1000, dx = X(t - 1) - X(t), dy = Y(w2) - Y(w), c = Math.hypot(dx, dy), m = k % 5 ? 4 : 9;
       s.push('<path d="M' + n(X(t)) + ' ' + n(Y(w)) + 'l' + n(dx / c * m) + ' ' + n(dy / c * m) + '" stroke="' + C('h') + '"/>');
     }
