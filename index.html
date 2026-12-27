@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- segurança: só corre o programa desta página e nada pode sair para outros sites. O código sha256 é o do programa: quem mudar o programa à mão tem de o recalcular. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X69hloSISHFZs7ZjcEk7sXNEch0OCrh0tlvZhtOJF5c='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-luRBt5EQeMA13A0KBVGVDr2tFxUYRXkF1xPHQxIU4M8='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Psychrometric calculator and chart online (SI units)</title>
 <meta name="description" content="Free online psychrometric calculator and chart in SI units. Enter any two of ten moist air properties and the altitude, plot HVAC processes and get sensible and latent heat in kW.">
@@ -76,7 +76,7 @@ header output{font-weight:600}#lingua{gap:4px}#lingua button{padding:0 6px;backg
 #cdl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 14px}#cdl input{width:92px;text-align:right}#cdl output{font-variant-numeric:tabular-nums;font-weight:600}
 .ms{display:block;font-size:13px;color:var(--sub);line-height:1.3;padding:2px 2px 0}#balanco{margin-top:10px}#alerta p{margin:6px 0 0;padding:6px 10px;border-left:3px solid var(--sat);font-size:14px}#alerta span,#balanco span{display:block;margin-top:6px;padding:8px 10px;border-radius:4px;background:#ff9800;color:#111;font-weight:600}
 .amostra{min-width:44px;width:44px;min-height:40px;padding:0;display:inline-grid;place-items:center}.amostra::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--k)}#paleta{position:absolute;z-index:5;display:grid;grid-template-columns:repeat(4,44px);gap:4px;padding:8px;background:var(--bg);border:1px solid var(--sub);border-radius:6px;box-shadow:0 6px 20px #0004}#paleta[hidden]{display:none}#paleta [aria-pressed=true]{border:2px solid var(--ink)}
-.cond{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:6px}.cond input{width:20px;min-height:20px;accent-color:var(--azul)}
+#agl{display:inline-flex;align-items:center;gap:8px}#agl select{min-width:120px}@media(min-width:1000px){#agl{margin-left:auto}}.cond{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:6px}.cond input{width:20px;min-height:20px;accent-color:var(--azul)}
 table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
 th{text-align:right;font-weight:600;padding:6px 8px;border-bottom:2px solid var(--sat);line-height:1.2;vertical-align:bottom;white-space:nowrap}
 td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--linha);white-space:nowrap}
@@ -87,15 +87,15 @@ td input,td select{min-height:40px;padding:2px 8px}td input{text-align:right}
 #tq .q{font-size:18px;font-weight:700}#tq .pr{white-space:normal;min-width:170px;line-height:1.25}#tq select{padding:2px 4px}
 @media(max-width:600px){#tq thead{display:none}#tq tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 8px;padding:12px 0;border-bottom:1px solid var(--linha)}#tq td{border:0;padding:0;text-align:left}
 #tq td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--sub);line-height:1.3}#tq td[colspan]{grid-column:1/-1;white-space:normal}
-#tq td:nth-child(-n+2){grid-column:span 1}#tq td:nth-child(3){grid-column:1/-1;order:2}#tq td:nth-child(4){grid-column:span 3}#tq td:nth-child(n+5):nth-child(-n+10){grid-column:span 2;order:3}#tq td:nth-child(11){grid-column:1/-1;order:4;font-weight:600}#tq td:nth-child(12){align-self:end;text-align:right}#tq td:nth-child(-n+2) select{width:100%}}
+#tq td:nth-child(-n+2){grid-column:span 1}#tq td:nth-child(3){grid-column:1/-1;order:2}#tq td:nth-child(4){grid-column:span 3}#tq td:nth-child(n+5):nth-child(-n+12){grid-column:span 2;order:3}#tq td:nth-child(13){grid-column:1/-1;order:4;font-weight:600}#tq td:nth-child(14){align-self:end;text-align:right}#tq td:nth-child(-n+2) select{width:100%}}
 </style>
 <section class="band tab" id="calc"><details open><summary><h2>Calculate the end point</h2></summary>
 <div id="op"><label class="cel"><span>Process</span><span><select id="opt"></select></span></label><span id="opc"></span></div>
 <p id="opr" role="status"></p><div class="fila"><button id="opb">Create on the chart</button><span class="sub">The point stays linked to its start points and updates when you change them.</span></div></details></section>
 <section class="band tab" id="sper"><details open class="dob"><summary><h2>Processes: heat exchanged by the air</h2></summary><div class="fila acoes"><button id="maisq">Add process</button><button class="copia" data-t="q">Copy table</button><button id="csv" hidden>Save CSV</button></div>
-<div id="cdl"><label for="cdv">Air flow</label><input id="cdv" inputmode="decimal" autocomplete="off"><select id="cdu" aria-label="Flow rate unit"><option value="in">m³/h</option><option value="kgs">kg/s dry air</option></select><label for="cdp">at point</label><select id="cdp"></select><output id="cdr"></output><button id="cdb">Apply to all processes</button></div>
-<div class="scroll"><table id="tq"><thead><tr><th class="e">From</th><th class="e">To</th><th class="e">Flow rate</th><th class="e">Colour</th><th>Total Q<br>kW</th><th>Sensible<br>kW</th><th>Latent<br>kW</th><th>SHR</th><th>Δh<br>kJ/kg</th><th>Water<br>kg/h</th><th class="e">Process</th><th></th></tr></thead><tbody></tbody></table></div>
-<p class="sub" style="margin-top:10px">Positive: the air gains heat. Negative: the air gives up heat. A negative water value is moisture lost by the air.</p><div id="balanco" role="status"></div><label class="cond"><input type="checkbox" id="cond"> Deduct the heat carried away from the coil by the condensate</label></details></section>
+<div id="cdl"><label for="cdv">Air flow</label><input id="cdv" inputmode="decimal" autocomplete="off"><select id="cdu" aria-label="Flow rate unit"><option value="in">m³/h</option><option value="kgs">kg/s dry air</option></select><label for="cdp">at point</label><select id="cdp"></select><output id="cdr"></output><button id="cdb">Apply to all processes</button><label id="agl"><span>Water per</span><select id="agu"><option value="s">second</option><option value="min">minute</option><option value="h">hour</option><option value="d">day (24 h)</option></select></label></div>
+<div class="scroll"><table id="tq"><thead><tr><th class="e">From</th><th class="e">To</th><th class="e">Flow rate</th><th class="e">Colour</th><th>Total Q<br>kW</th><th>Sensible<br>kW</th><th>Latent<br>kW</th><th>SHR</th><th>Δh<br>kJ/kg</th><th>Water<br>kg/h</th><th id="thl"></th><th id="thm"></th><th class="e">Process</th><th></th></tr></thead><tbody></tbody></table></div>
+<p class="sub" style="margin-top:10px">Positive: the air gains heat. Negative: the air gives up heat. A negative water value is moisture lost by the air.</p><div id="balanco" role="status"></div><p class="sub" style="margin-top:4px">1 L of water is taken as 1 kg. A humidifier uses more than this, because of the drain or bleed.</p><label class="cond"><input type="checkbox" id="cond"> Deduct the heat carried away from the coil by the condensate</label></details></section>
 <section class="band tab" id="spts"><details open class="dob"><summary><h2>Points</h2></summary><div class="fila acoes"><button id="maisp">Add point</button><button class="copia" data-t="p">Copy table</button></div>
 <div class="scroll"><table id="tp"><thead></thead><tbody></tbody></table></div></details></section>
 <style>summary{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"";flex:none;width:9px;height:9px;border:solid var(--sat);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin:0 3px}details[open]>summary::before{transform:rotate(45deg)}#lim h2,#sig h2{margin:0}#sig dl{padding-left:27px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;margin:14px 0 0}#sig dt{font-weight:600}#sig dt b{color:var(--sub);margin-left:6px}#sig dd{margin:2px 0 0;font-size:15px;line-height:1.45}#sig{scroll-margin-top:8px}#uso{border-top:1px solid var(--linha);margin-top:14px;padding-top:6px;scroll-margin-top:8px}.uso{padding-left:27px;line-height:1.5}.uso p{margin:8px 0}.uso ol{margin:8px 0;padding-left:22px}.uso li{margin:4px 0}.liga{color:var(--sat);display:inline-block;padding:6px 0}</style>
@@ -593,6 +593,13 @@ const TEXTO = {
 "Linhas no cursor": ["Cursor lines", "Líneas en el cursor", "Lignes au curseur", "Linien am Cursor", "Linhas no cursor"],
 "T e w": ["T and W", "T y w", "T et w", "t und x", "T e w"],
 "Ponto {0} apagado. Ctrl+Z anula.": ["Point {0} deleted. Ctrl+Z to undo.", "Punto {0} borrado. Ctrl+Z para deshacer.", "Point {0} supprimé. Ctrl+Z pour annuler.", "Punkt {0} gelöscht. Strg+Z macht es rückgängig.", "Ponto {0} excluído. Ctrl+Z desfaz."],
+"Água por": ["Water per", "Agua por", "Eau par", "Wasser je", "Água por"],
+"segundo": ["second", "segundo", "seconde", "Sekunde", "segundo"],
+"minuto": ["minute", "minuto", "minute", "Minute", "minuto"],
+"hora": ["hour", "hora", "heure", "Stunde", "hora"],
+"dia (24 h)": ["day (24 h)", "día (24 h)", "jour (24 h)", "Tag (24 h)", "dia (24 h)"],
+"dia": ["day", "día", "jour", "Tag", "dia"],
+"1 L de água corresponde a 1 kg. O consumo de um humidificador é maior, porque inclui a purga.": ["1 L of water is taken as 1 kg. A humidifier uses more than this, because of the drain or bleed.", "1 L de agua equivale a 1 kg. El consumo de un humidificador es mayor, porque incluye la purga.", "1 L d’eau correspond à 1 kg. La consommation d’un humidificateur est plus élevée, car elle comprend la purge.", "1 L Wasser entspricht 1 kg. Der Verbrauch eines Befeuchters ist höher, weil die Abschlämmung hinzukommt.", "1 L de água corresponde a 1 kg. O consumo de um umidificador é maior, porque inclui a purga."],
 "Bolbo seco": ["Dry bulb", "Bulbo seco", "Température sèche", "Lufttemperatur", "Bulbo seco"],
 "Ponto de orvalho": ["Dew point", "Punto de rocío", "Point de rosée", "Taupunkttemperatur", "Ponto de orvalho"],
 "Humidade relativa": ["Relative humidity", "Humedad relativa", "Humidité relative", "Relative Feuchte", "Umidade relativa"],
@@ -822,7 +829,15 @@ function curvos() {
 function azuis() {
   return per.map((q, i) => q.c && q.ic === 0 && q.c.dw > .02 && S.per.filter(k => k.b === S.per[i].b).length === 1 ? tn('Percurso {0} → {1}: uma bateria fria não junta água ao ar, e aqui ele ganha {2} g/kg. Baixa o ponto {1}, ou muda a cor se não for uma bateria.', q.a.n, q.b.n, fmt(q.c.dw, 2)) : '').filter(Boolean);
 }
-const vq = r => { const c = r.c, k = r.ok; return [k ? fmt(c.q, 2) : '', k ? fmt(c.qs, 2) : '', k ? fmt(c.ql, 2) : '', k && c.fcs !== null ? fmt(c.fcs, 2) : k ? tr('n.d.') : '', c ? fmt(c.dh, 2) : '', k ? fmt(c.agua, 2) : '', r.mt]; };
+/* Água em volume: 1 kg = 1 L. A unidade de tempo é escolhida em «Água por»; o segundo é a de origem. */
+const TEMPO = { s: 3600, min: 60, h: 1, d: 1 / 24 }, agU = () => Object.keys(TEMPO).includes(S.ag) ? S.ag : 's', agN = v => v + '/' + (agU() === 'd' ? tr('dia') : agU());
+/* Três algarismos significativos; muito pequeno vai em potências de 10, menos na cópia e no CSV, onde tem de ser um número simples. */
+function sig(x, plano) {
+  const a = Math.abs(x); if (!(a > 0)) return '0'; let e = Math.floor(Math.log10(a)); if (Math.round(a / 10 ** (e - 2)) >= 1000) e++;
+  if (e >= -3 || plano) return fmt(x, Math.max(0, 2 - e)); return fmt(x / 10 ** e, 2) + ' × 10' + String(e).replace(/[-\d]/g, d => d === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+}
+const litros = (kgh, plano) => { const x = Math.abs(kgh) < .005 ? 0 : kgh / TEMPO[agU()]; return [sig(x, plano), sig(x / 1000, plano)]; };
+const vq = (r, plano) => { const c = r.c, k = r.ok; return [k ? fmt(c.q, 2) : '', k ? fmt(c.qs, 2) : '', k ? fmt(c.ql, 2) : '', k && c.fcs !== null ? fmt(c.fcs, 2) : k ? tr('n.d.') : '', c ? fmt(c.dh, 2) : '', k ? fmt(c.agua, 2) : ''].concat(k ? litros(c.agua, plano) : ['', ''], r.mt); };
 const val = (p, c, d) => !p.e ? '' : p.e[c] === null ? tr('n.d.') : fmt(p.e[c], c.startsWith('P') && Math.abs(p.e[c]) < 100 ? 2 : d);
 
 let aMontar = 0; /* refazer uma lista com o cursor lá dentro dispara «change»: esses avisos são ignorados */
@@ -846,8 +861,8 @@ function montar() {
   const op = (n, v) => '<option value="0">–</option>' + S.pts.map((p, i) => '<option value="' + (i + 1) + '"' + (v === i + 1 ? ' selected' : '') + '>' + (i + 1) + '</option>').join('');
   $('tq').tBodies[0].innerHTML = S.per.map((q, i) => '<tr><td class="e"><select data-q="' + i + '" data-k="a" aria-label="' + tr('De') + '">' + op(0, q.a) + '</select></td><td class="e"><select data-q="' + i + '" data-k="b" aria-label="' + tr('Para') + '">' + op(0, q.b) +
     '</select></td><td class="e"><input data-q="' + i + '" data-k="m" value="' + esc(q.m) + '" style="width:84px" class="dado" inputmode="decimal" autocomplete="off" aria-label="' + tr('Caudal') + '"> <select data-q="' + i + '" data-k="u" aria-label="' + tr('Unidade do caudal') + '">' +
-    UNID.map(u => '<option value="' + u[0] + '"' + (u[0] === q.u ? ' selected' : '') + '>' + tr(u[1]) + '</option>').join('') + '</select><small class="ms"></small></td><td class="e"><button class="amostra" data-cor="' + i + '" aria-haspopup="true" aria-label="' + tr('Cor') + ': ' + tr(CORES[q.ic]) + '" title="' + tr(CORES[q.ic]) + '" style="--k:' + cor(q.ic) + '"></button></td><td class="q"></td><td></td><td></td><td></td><td></td><td></td><td class="e pr"></td><td><button class="x" data-fq="' + i + '" aria-label="' + tr('Apagar percurso') + '">✕</button></td></tr>').join('') ||
-    '<tr><td class="e" colspan="12">' + tr('Ainda não há percursos. Precisas de dois pontos.') + '</td></tr>';
+    UNID.map(u => '<option value="' + u[0] + '"' + (u[0] === q.u ? ' selected' : '') + '>' + tr(u[1]) + '</option>').join('') + '</select><small class="ms"></small></td><td class="e"><button class="amostra" data-cor="' + i + '" aria-haspopup="true" aria-label="' + tr('Cor') + ': ' + tr(CORES[q.ic]) + '" title="' + tr(CORES[q.ic]) + '" style="--k:' + cor(q.ic) + '"></button></td><td class="q"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="e pr"></td><td><button class="x" data-fq="' + i + '" aria-label="' + tr('Apagar percurso') + '">✕</button></td></tr>').join('') ||
+    '<tr><td class="e" colspan="14">' + tr('Ainda não há percursos. Precisas de dois pontos.') + '</td></tr>';
   $('ligado').dataset.k = ''; montarOp(); $('cdp').innerHTML = S.pts.map((p, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '</option>').join(''); aMontar--;
 }
 function por(el, x) { if (el !== document.activeElement) el.value = x; }
@@ -864,8 +879,9 @@ function atualizar() {
   [...$('tp').tBodies[0].rows].forEach((l, i) => l.classList.toggle('livre', S.pts[i].o.length < 2));
   document.querySelectorAll('#tp input').forEach(el => { const i = +el.dataset.p, c = CAMPOS.find(k => k[0] === el.dataset.c), q = S.pts[i], d = !q.f && q.o.includes(c[0]); por(el, d ? q.v[c[0]] : val(pts[i], c[0], c[3])); el.classList.toggle('dado', d); });
   document.querySelectorAll('#tp .nm').forEach((el, i) => { el.textContent = S.pts[i].nome; });
+  $('agu').value = agU(); [['thl', 'L'], ['thm', 'm³']].forEach(([k, u]) => { $(k).innerHTML = tr('Água') + '<br>' + agN(u); });
   if (S.per.length) [...$('tq').tBodies[0].rows].forEach((tr, i) => { vq(per[i]).forEach((x, j) => { tr.cells[4 + j].textContent = x; });
-    if (!tr.cells[0].dataset.l) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(j => { tr.cells[j].dataset.l = $('tq').tHead.rows[0].cells[j].innerHTML.replace('<br>', ', '); }); tr.cells[4].style.color = cor(S.per[i].ic);
+    if (!tr.cells[0].dataset.l) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(j => { tr.cells[j].dataset.l = $('tq').tHead.rows[0].cells[j].innerHTML.replace('<br>', ', '); }); [10, 11].forEach(j => { tr.cells[j].dataset.l = $('tq').tHead.rows[0].cells[j].innerHTML.replace('<br>', ', '); }); tr.cells[4].style.color = cor(S.per[i].ic);
     const q = per[i]; const im = tr.cells[2].querySelector('input'); por(im, S.per[i].m); im.classList.toggle('dado', !daSala(S.per[i])); tr.querySelector('.ms').textContent = !(q.mar > 0) ? '' : S.per[i].u === 'kgs' ? tn('= {0} m³/h à chegada', fmt(q.mar * 3600 * q.b.e.V, 0)) : tn('= {0} kg/s de ar seco', fmt(q.mar, 3)); });
   $('alerta').innerHTML = azuis().map(x => '<span>' + esc(x) + '</span>').concat(curvos().concat(falaReta() || []).map(x => '<p>' + esc(x) + '</p>')).join(''); $('balanco').innerHTML = balancos().map(x => '<span>' + esc(x) + '</span>').join(''); $('cond').checked = !!S.cond; pintaOp(); pintaCaudal();
   for (const k of ['tmin','tmax','wmin','wmax']) por($(k), S.g[k]);
@@ -1053,11 +1069,12 @@ document.addEventListener('change', e => {
     const f = d.k === 'a' && +t.value && q.b && S.pts[q.b - 1].f; if (f) { const g = f.g && S.pts[f.g - 1].f, k = f.a === era ? 'a' : f.b === era ? 'b' : ''; if (k) { f[k] = +t.value; if (g) g[k] = +t.value; } }
   });
   else if (/^v(TBH|H|V|TR|CX|EX|HR|c(EX|HR|TBH|H|V))$/.test(t.id)) muda(null, () => { S.g[t.id.slice(1)] = t.checked; });
+  else if (t.id === 'agu') muda(null, () => { S.ag = t.value; });
   else if (t.id === 'cond') muda(null, () => { S.cond = t.checked; });
   else if (t.id === 'opt') { O = { t: t.value, v: {} }; montarOp(); pintaOp(); }
   else if (d.o) { O.v[d.o] = t.value; pintaOp(); }
   else if (t.id === 'cdu' || t.id === 'cdp') { cd[t.id === 'cdu' ? 'u' : 'p'] = t.value; pintaCaudal(); }
-  else if (t.id === 'exemplo' && t.value) { const k = t.value; t.value = ''; muda(null, () => { if (lig) lig.de = 0; const g = S.g; S = converter(EX[k]()); sel = 0; for (const c of ['TR', 'CX', 'EX', 'HR', 'cEX', 'cHR', 'cTBH', 'cH', 'cV'].concat(LARGO ? ['TBH', 'H', 'V'] : [])) S.g[c] = g[c]; }, true); }
+  else if (t.id === 'exemplo' && t.value) { const k = t.value; t.value = ''; muda(null, () => { if (lig) lig.de = 0; const g = S.g, ag = S.ag; S = converter(EX[k]()); sel = 0; S.ag = ag; for (const c of ['TR', 'CX', 'EX', 'HR', 'cEX', 'cHR', 'cTBH', 'cH', 'cV'].concat(LARGO ? ['TBH', 'H', 'V'] : [])) S.g[c] = g[c]; }, true); }
 });
 /* Desfaz (hist → fut) ou refaz (fut → hist), e devolve o cursor ao campo onde estava. */
 function volta(de, para) {
@@ -1112,7 +1129,7 @@ document.addEventListener('click', e => {
 const seguro = x => { x = String(x).replace(/[\u0000-\u001f\u2028\u2029]+/g, ' ').trim(); return /^[=+@-]/.test(x) && !/^[+-]?[\d.,]+$/.test(x) ? "'" + x : x; };
 function tabela(t) {
   return t === 'p' ? [[tr('N.º'), tr('Nome')].concat(CAMPOS.map(c => tr(c[1]) + ' (' + c[2] + ')'))].concat(pts.map((p, i) => [String(p.n), seguro(S.pts[i].nome)].concat(CAMPOS.map(c => val(p, c[0], c[3])))))
-    : [['De', 'Para', 'Caudal', 'Unidade', 'Ar seco (kg/s)', 'Q total (kW)', 'Q sensível (kW)', 'Q latente (kW)', 'Qs/Q', 'Δh (kJ/kg)', 'Água (kg/h)', 'Processo'].map(x => /^[QΔ][sh]/.test(x) ? x : tr(x))].concat(per.map((r, i) => { const q = S.per[i]; return [String(q.a), String(q.b), seguro(q.m), tr(UNID.find(u => u[0] === q.u)[1]), r.mar > 0 ? fmt(r.mar, 4) : ''].concat(vq(r)); }));
+    : [['De', 'Para', 'Caudal', 'Unidade', 'Ar seco (kg/s)', 'Q total (kW)', 'Q sensível (kW)', 'Q latente (kW)', 'Qs/Q', 'Δh (kJ/kg)', 'Água (kg/h)', tr('Água') + ' (' + agN('L') + ')', tr('Água') + ' (' + agN('m³') + ')', 'Processo'].map(x => /^[QΔ][sh]/.test(x) || x.includes(agN('L')) || x.includes(agN('m³')) ? x : tr(x))].concat(per.map((r, i) => { const q = S.per[i]; return [String(q.a), String(q.b), seguro(q.m), tr(UNID.find(u => u[0] === q.u)[1]), r.mar > 0 ? fmt(r.mar, 4) : ''].concat(vq(r, true)); }));
 }
 const diz = (b, x) => { if (b.dataset.on) return; const y = b.textContent; b.dataset.on = 1; b.textContent = x; setTimeout(() => { delete b.dataset.on; if (b.textContent === x) b.textContent = y; }, 1800); };
 async function copiar(b, x) { try { await navigator.clipboard.writeText(x); diz(b, tr('Copiado')); } catch (e) { diz(b, tr('Não foi possível')); } }
@@ -1284,7 +1301,7 @@ function opCalc() {
   const E = n => n < 0 ? r.pts[-n - 1].e : pts[n - 1].e, q = r.per[0], x = lerNumero(q[2]), m = q[3] === 'kgs' ? x : x / 3600 / E(q[0]).V;
   if (r.nota && r.nota.length) r.txt.push(r.nota.map(tr).join(' '));
   if (r.partes) { const q = r.partes; r.txt.push(tn('{0} % do ponto {1} ({2} kg/s) e {3} % do ponto {4} ({5} kg/s)', curto(q[1] * 100, 2), q[0], fmt(q[2], 3), curto(q[4] * 100, 2), q[3], fmt(q[5], 3))); }
-  else if (O.t !== 'mis') { const c = calorPercurso(E(q[0]), E(q[1]), m); r.txt.push('Q ' + fmt(c.q, 2) + ' kW, ' + tr('Sensível') + ' ' + fmt(c.qs, 2) + ' kW, ' + tr('Latente') + ' ' + fmt(c.ql, 2) + ' kW, ' + tr('Água') + ' ' + fmt(c.agua, 2) + ' kg/h'); }
+  else if (O.t !== 'mis') { const c = calorPercurso(E(q[0]), E(q[1]), m); r.txt.push('Q ' + fmt(c.q, 2) + ' kW, ' + tr('Sensível') + ' ' + fmt(c.qs, 2) + ' kW, ' + tr('Latente') + ' ' + fmt(c.ql, 2) + ' kW, ' + tr('Água') + ' ' + fmt(c.agua, 2) + ' kg/h (' + litros(c.agua)[0] + ' ' + agN('L') + ')'); }
   if (r.m) r.txt.unshift(tn('Caudal: {0} kg/s de ar seco, {1} m³/h na insuflação', fmt(r.m, 3), fmt(r.m * 3600 * r.pts[0].e.V, 0)));
   return r;
 }
@@ -1336,7 +1353,7 @@ function fechaPaleta(volta) { const p = $('paleta'); p.hidden = true; if (volta)
 /* ---------- Ligação para partilhar ----------
    Vai tudo depois do #, que o navegador não envia ao servidor. Ao abrir, cada valor é conferido. */
 function ligacao() {
-  const d = [1, S.z, S.cond ? 1 : 0, LIM.map(k => S.g[k]), ['TBH', 'H', 'V'].map(k => S.g[k] ? 1 : 0).concat(ve('TR') ? 1 : 0, fcsOn(), ve('EX') ? 1 : 0, ve('HR') ? 1 : 0), S.pts.map(p => { const l = [p.nome].concat(...p.o.map(k => [k, p.v[k]])), f = p.f; if (f) l.push([f.t, f.a, f.b, f.k, f.g, f.v, f.u || {}]); return l; }), S.per.map(q => [q.a, q.b, q.m, q.ic, q.u, q.r ? 1 : 0])];
+  const d = [1, S.z, S.cond ? 1 : 0, LIM.map(k => S.g[k]), ['TBH', 'H', 'V'].map(k => S.g[k] ? 1 : 0).concat(ve('TR') ? 1 : 0, fcsOn(), ve('EX') ? 1 : 0, ve('HR') ? 1 : 0), S.pts.map(p => { const l = [p.nome].concat(...p.o.map(k => [k, p.v[k]])), f = p.f; if (f) l.push([f.t, f.a, f.b, f.k, f.g, f.v, f.u || {}]); return l; }), S.per.map(q => [q.a, q.b, q.m, q.ic, q.u, q.r ? 1 : 0])]; if (agU() !== 's') d.push(agU());
   const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   return (/github\.io$/.test(location.hostname) ? location.origin + location.pathname : 'https://guiks-zero.github.io/') + '#s=' + b;
 }
@@ -1353,7 +1370,7 @@ function lerLigacao(h) {
       ['ma', 'mb'].forEach(k => { const x = q[6] && q[6][k]; if (typeof x === 'number' && x > 0 && x < 1e6) f.u[k] = x; }); p.f = f; });
     const Q = d[6].map(q => { const k = pc(np(q[0]), np(q[1]), tx(q[2]), Number.isInteger(q[3]) && q[3] >= 0 && q[3] < CORES.length ? q[3] : 0, UNID.some(u => u[0] === q[4]) ? q[4] : 'kgs'); if (q[5] === 1) k.r = 1; return k; });
     const g = {}; LIM.forEach((k, i) => { g[k] = tx(d[3][i]); }); ['TBH', 'H', 'V'].forEach((k, i) => { g[k] = d[4][i] === 1; }); g.TR = d[4][3] !== 0; g.EX = d[4][5] !== 0; g.HR = d[4][6] !== 0; g.FCS = !(Math.abs(lerNumero(tx(d[4][4], 6))) <= 50) ? '' : tx(d[4][4], 6);
-    return { z: tx(d[1]), cond: d[2] === 1, pts: P, per: Q, g, nota: '' };
+    return { z: tx(d[1]), ag: ['min', 'h', 'd'].includes(d[7]) ? d[7] : 's', cond: d[2] === 1, pts: P, per: Q, g, nota: '' };
   } catch (e) { return null; }
 }
 function limpaHash() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
@@ -1401,7 +1418,7 @@ function pintaPercurso(i, x, y) {
   if (Math.abs(x1 - x2) > 8 && Math.abs(y1 - y2) > 8) o.innerHTML = '<path clip-path="url(#corte)" d="M' + n(x1) + ' ' + n(y1) + 'V' + n(y2) + 'H' + n(x2) + '" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>' + tx((x1 + x2) / 2, y2 + 17, 'Qs', 'middle') + tx(x1 + (x1 > x2 ? 7 : -7), (y1 + y2) / 2 + 5, 'Ql', x1 > x2 ? 'start' : 'end');
   const p1 = sv.querySelector('.pt'); if (p1) sv.insertBefore(o, p1); else sv.append(o);
   const u = ok ? 'kW' : 'kJ/kg', l = (a, b, d) => '<i>' + a + '</i><b>' + b + '</b><small>' + d + '</small>';
-  $('caixa').innerHTML = '<strong>' + q.a.n + ' → ' + q.b.n + ' · ' + esc(q.mt) + '</strong>' + l(tr('Sensível') + ' Qs', fmt(c.qs, 2), u) + l(tr('Latente') + ' Ql', fmt(c.ql, 2), u) + l(tr('Q total'), fmt(c.q, 2), u) + l(tr('Qs/Q'), c.fcs === null ? tr('n.d.') : fmt(c.fcs, 2), '') + (ok ? l(tr('Água'), fmt(c.agua, 2), 'kg/h') : l('Δ' + tr('w'), fmt(c.dw, 2), 'g/kg')); $('caixa').hidden = false;
+  $('caixa').innerHTML = '<strong>' + q.a.n + ' → ' + q.b.n + ' · ' + esc(q.mt) + '</strong>' + l(tr('Sensível') + ' Qs', fmt(c.qs, 2), u) + l(tr('Latente') + ' Ql', fmt(c.ql, 2), u) + l(tr('Q total'), fmt(c.q, 2), u) + l(tr('Qs/Q'), c.fcs === null ? tr('n.d.') : fmt(c.fcs, 2), '') + (ok ? l(tr('Água'), litros(c.agua)[0], agN('L')) + l('', litros(c.agua)[1], agN('m³')) : l('Δ' + tr('w'), fmt(c.dw, 2), 'g/kg')); $('caixa').hidden = false;
   colocaCaixa(x, y, false, [[(x1 + x2) / 2, y2 + 10], [x1 + (x1 > x2 ? 14 : -14), (y1 + y2) / 2]]);
 }
 function repintaMira() {
