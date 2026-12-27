@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- segurança: só corre o programa desta página e nada pode sair para outros sites. O código sha256 é o do programa: quem mudar o programa à mão tem de o recalcular. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5otkqVuH9nf2DTMie5JwlGlIkZHzfstg3x2HIse8zHs='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3UzhDUZ5d05WK5xGqnPB7yBi7i4mBSQGBOh0f7otOP8='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Psychrometric calculator and chart online (SI units)</title>
 <meta name="description" content="Free online psychrometric calculator and chart in SI units. Enter any two of ten moist air properties and the altitude, plot HVAC processes and get sensible and latent heat in kW.">
@@ -36,7 +36,7 @@ header output{font-weight:600}#lingua{gap:4px}#lingua button{padding:0 6px;backg
 #campos label{display:grid;grid-template-columns:minmax(0,1fr) 96px 46px;gap:8px;align-items:center;padding:2px 0;line-height:1.2}
 #aviso .forte{display:block;margin:4px 0 10px;padding:8px 10px;border-radius:4px;background:#ff9800;color:#111;font-size:15px;font-weight:600}#campos label>span{hyphens:manual}#campos i{font-style:normal;font-weight:600;color:var(--sub);white-space:nowrap}#campos input{text-align:right;font-variant-numeric:tabular-nums}#campos small{font-size:14px;color:var(--sub)}
 #aviso{min-height:42px;margin:8px 0 0;font-size:15px;line-height:1.35}
-#carta{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}#carta{cursor:crosshair}#carta.desloca,#carta.desloca .pt{cursor:grabbing}#ligar.on{background:var(--azul);color:#fff;border-color:var(--azul)}#modo{margin:8px 0;padding:8px 10px;border-radius:4px;background:var(--faixa);font-weight:500;line-height:1.35}#carta .pt{cursor:grab;touch-action:none}
+#quadro{position:relative}#caixa{position:absolute;left:0;top:0;z-index:2;pointer-events:none;display:grid;grid-template-columns:auto auto auto;gap:2px 8px;padding:8px 10px;background:var(--bg);border:1px solid var(--sub);border-radius:4px;box-shadow:0 3px 12px #0003;font-size:14px;line-height:1.35;white-space:nowrap}#caixa[hidden]{display:none}#caixa b{text-align:right;font-variant-numeric:tabular-nums}#caixa small{font-size:13px;color:var(--sub)}#caixa strong{grid-column:1/-1;max-width:210px;overflow:hidden;text-overflow:ellipsis}#caixa i{font-style:normal}#carta .transf{cursor:grab;touch-action:none}label.apagado{opacity:.5}#fcs{width:72px;text-align:right}.junto{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}#carta{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}#carta{cursor:crosshair}#carta.desloca,#carta.desloca .pt{cursor:grabbing}#ligar.on{background:var(--azul);color:#fff;border-color:var(--azul)}#modo{margin:8px 0;padding:8px 10px;border-radius:4px;background:var(--faixa);font-weight:500;line-height:1.35}#carta .pt{cursor:grab;touch-action:none}
 #cursor.recado{margin:4px 0;padding:8px 10px;border-radius:4px;background:#ff9800;color:#111;font-weight:600;font-size:15px;line-height:1.35}#cursor{min-height:24px;font-variant-numeric:tabular-nums}
 #vista,#vista2{gap:4px 14px}#vista,#vista2{margin-top:8px}#vista label,#vista2 label{display:flex;align-items:center;gap:6px;min-height:44px}#vista2 input{width:62px;padding:4px 8px}#vista [type=checkbox]{width:20px;min-height:20px;accent-color:var(--azul)}
 #ligado{margin:8px 0;padding:10px;border-radius:4px;background:var(--faixa);line-height:1.35;font-size:15px}#ligado[hidden]{display:none}#ligado label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}#ligado label span{display:flex;align-items:center;gap:6px;flex:none}#ligado input{width:84px;text-align:right}#ligado small{min-width:34px;color:var(--sub)}#desliga{margin-top:10px}.prontos{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.prontos button{padding:4px 8px;font-size:14px;min-height:40px}.prontos p{flex-basis:100%}#opc .prontos{flex-basis:100%;margin:0}#ligado .obs:empty,.prontos p:empty{display:none}#ligado .obs{margin-top:6px;color:var(--ink);font-weight:500}
@@ -59,10 +59,10 @@ header output{font-weight:600}#lingua{gap:4px}#lingua button{padding:0 6px;backg
 </div><div class="cc">
 <div class="fila"><button id="ligar">Draw processes</button><label for="exemplo">Example</label><select id="exemplo"><option value="">Choose…</option><option value="v">Summer cycle</option><option value="i">Winter cycle</option><option value="vi">Summer and winter</option><option value="u">Single point</option><option value="n">Start empty</option></select><span class="sub" id="nota"></span></div>
 <p id="modo" role="status" hidden></p>
-<svg id="carta" role="img" aria-label="Psychrometric chart with the points and processes"></svg>
+<div id="quadro"><svg id="carta" role="img" aria-label="Psychrometric chart with the points and processes"></svg><div id="caixa" aria-hidden="true" hidden></div></div>
 <p id="cursor" class="sub"></p>
 <div id="alerta" role="status"></div>
-<div class="fila" id="vista"><button id="ajusta">Fit to points</button><label><input type="checkbox" id="vTBH"> Wet bulb</label><label><input type="checkbox" id="vH"> Enthalpy</label><label><input type="checkbox" id="vV"> Volume</label></div>
+<div class="fila" id="vista"><button id="ajusta">Fit to points</button><label><input type="checkbox" id="vTBH"> Wet bulb</label><label><input type="checkbox" id="vH"> Enthalpy</label><label><input type="checkbox" id="vV"> Volume</label><label><input type="checkbox" id="vCX"> Values at cursor</label><label><input type="checkbox" id="vTR"> Protractor</label><span class="junto"><label for="fcs">SHR line</label><input id="fcs" inputmode="decimal" autocomplete="off" maxlength="6"></span><a class="liga" id="comousa" href="#uso">How to use it?</a></div>
 <div class="fila" id="vista2"><label>T from <input id="tmin" inputmode="decimal"></label><label>to <input id="tmax" inputmode="decimal"> °C</label><label>W from <input id="wmin" inputmode="decimal"></label><label>to <input id="wmax" inputmode="decimal"> g/kg</label><button id="png" hidden>Save chart (PNG)</button><button id="partilha">Copy link</button></div>
 <p id="avisoCarta" class="erro" role="status"></p>
 </div></section>
@@ -97,7 +97,7 @@ td input,td select{min-height:40px;padding:2px 8px}td input{text-align:right}
 <p class="sub" style="margin-top:10px">Positive: the air gains heat. Negative: the air gives up heat. A negative water value is moisture lost by the air.</p><div id="balanco" role="status"></div><label class="cond"><input type="checkbox" id="cond"> Deduct the heat carried away from the coil by the condensate</label></details></section>
 <section class="band tab" id="spts"><details open class="dob"><summary><h2>Points</h2></summary><div class="fila acoes"><button id="maisp">Add point</button><button class="copia" data-t="p">Copy table</button></div>
 <div class="scroll"><table id="tp"><thead></thead><tbody></tbody></table></div></details></section>
-<style>summary{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"";flex:none;width:9px;height:9px;border:solid var(--sat);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin:0 3px}details[open]>summary::before{transform:rotate(45deg)}#lim h2,#sig h2{margin:0}#sig dl{padding-left:27px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;margin:14px 0 0}#sig dt{font-weight:600}#sig dt b{color:var(--sub);margin-left:6px}#sig dd{margin:2px 0 0;font-size:15px;line-height:1.45}#sig{scroll-margin-top:8px}.liga{color:var(--sat);display:inline-block;padding:6px 0}</style>
+<style>summary{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;list-style:none}summary::-webkit-details-marker{display:none}summary::before{content:"";flex:none;width:9px;height:9px;border:solid var(--sat);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin:0 3px}details[open]>summary::before{transform:rotate(45deg)}#lim h2,#sig h2{margin:0}#sig dl{padding-left:27px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;margin:14px 0 0}#sig dt{font-weight:600}#sig dt b{color:var(--sub);margin-left:6px}#sig dd{margin:2px 0 0;font-size:15px;line-height:1.45}#sig{scroll-margin-top:8px}#uso{border-top:1px solid var(--linha);margin-top:14px;padding-top:6px;scroll-margin-top:8px}.uso{padding-left:27px;line-height:1.5}.uso p{margin:8px 0}.uso ol{margin:8px 0;padding-left:22px}.uso li{margin:4px 0}.liga{color:var(--sat);display:inline-block;padding:6px 0}</style>
 <section class="band tab" id="sig"><details><summary><h2>What each field means</h2></summary><dl><div><dt><span>Dry bulb</span><b>Tdb</b></dt><dd>Air temperature, read on an ordinary dry thermometer shielded from radiation.</dd></div>
 <div><dt><span>Wet bulb</span><b>Twb</b></dt><dd>Temperature the air reaches if water evaporates into it until it is saturated, with no heat exchanged with the surroundings. A ventilated thermometer with a wet wick reads close to it.</dd></div>
 <div><dt><span>Dew point</span><b>Tdp</b></dt><dd>Temperature at which vapour starts to condense as the air cools. A surface colder than this gets wet.</dd></div>
@@ -108,7 +108,18 @@ td input,td select{min-height:40px;padding:2px 8px}td input{text-align:right}
 <div><dt><span>Density</span><b>ρ</b></dt><dd>Total mass, dry air plus vapour, per cubic metre. Because it counts the vapour, it is not exactly 1/v.</dd></div>
 <div><dt><span>Vapour partial pressure</span><b>pw</b></dt><dd>The share of atmospheric pressure that is due to water vapour.</dd></div>
 <div><dt><span>Saturation vapour pressure</span><b>pws</b></dt><dd>Pressure the vapour has when the air is saturated. It depends only on the dry bulb temperature.</dd></div>
-</dl></details></section>
+</dl></details><details id="uso"><summary><h2>How to use the protractor</h2></summary><div class="uso">
+<p>The protractor shows the slope of a process on the chart. The inner ring reads SHR, the sensible share of the total heat. The outer ring reads Δh/ΔW, the heat exchanged per gram of water.</p>
+<p>At 1 the heat is all sensible and the line is horizontal. At 0 it is all latent and the line is vertical.</p>
+<ol><li>Select the room point.</li>
+<li>Divide the room’s sensible load by its total load. For example, 15 kW sensible out of 20 kW gives 0.75.</li>
+<li>Drag the dot on the protractor to that value, or type it in “SHR line”.</li>
+<li>The chart carries that slope to the selected point. The supply air must lie on the line.</li></ol>
+<p>Where the line meets the 100% curve is the apparatus dew point: the surface temperature of a coil that treats only room air. If they never meet, cooling alone is not enough and reheat is needed.</p>
+<p>The coloured strokes on the protractor are the processes of the selected point. Use them to read the SHR of a process already drawn.</p>
+<p>On the right-hand side, sensible and latent heat have opposite signs, as in an evaporative humidifier. That is why some values are negative or above 1.</p>
+<p>The angles depend on the scale. They change with the zoom and do not fit any other chart.</p>
+<p>On a phone, or when zoomed in, the protractor may not fit on the chart. In that case type the value in “SHR line”.</p></div></details></section>
 <style>#sig{padding-bottom:0}#lim{padding-top:0}#lim details{border-top:1px solid var(--linha);padding:10px 0}#sig details{padding-bottom:10px}#lim details>:not(summary){margin-left:27px}#lim details[open]{padding-bottom:20px}#lim ul{margin:0;padding-left:20px}#lim li{margin:6px 0}#lim p{margin-bottom:8px}#lim a{color:var(--sat)}#lim .bib{font-size:14px;line-height:1.45;margin-top:12px}</style>
 <section class="band tab" id="lim"><div><details><summary><h2>Limitations</h2></summary><ul><li>Moist air is treated as an ideal gas. The page has not been validated against measurements or a real gas model.</li><li>Pressure comes from altitude through the standard atmosphere, not from a local measurement.</li><li>Each process is only an initial and a final state. It does not describe what happens inside a coil, nor does it select equipment.</li><li>Near 0 °C the wet bulb can have two solutions. The page shows one and warns you.</li><li>The core calculation was compared with PsychroLib 2.5.0, which uses the same equations. That confirms the programming, not the physical accuracy.</li></ul></details>
 <details><summary><h2>References and credits</h2></summary><p>The method is not original: the equations and coefficients are those published by ASHRAE and by Hyland and Wexler.</p><p>This page grew out of using Jacob Knight’s calculator and FlyCarpet’s interactive chart, which helped a great deal, and was checked against PsychroLib. Thanks to their authors.</p><p>Concept, requirements and user testing: guiks-zero. Code written with the AI assistant Claude. Not affiliated with ASHRAE or the authors cited, who have not reviewed this page.</p><ul class="bib" translate="no"><li>ASHRAE (2021). <i>ASHRAE Handbook: Fundamentals</i>, SI ed., ch. 1. Atlanta: ASHRAE.</li><li>European Commission (2014). Commission Regulation (EU) No 1253/2014 with regard to ecodesign requirements for ventilation units. <i>Official Journal of the European Union</i>, L 337, 8. <a href="https://eur-lex.europa.eu/eli/reg/2014/1253/oj">eur-lex.europa.eu</a></li><li>FlyCarpet Inc. (2026). <i>Online Interactive Psychrometric Chart</i>. <a href="http://www.flycarpet.net/en/psyonline">flycarpet.net</a></li><li>Hyland, R. W., Wexler, A. (1983). Formulations for the thermodynamic properties of the saturated phases of H₂O from 173.15 K to 473.15 K. <i>ASHRAE Transactions</i>, 89(2A), 500–519.</li><li>Knight, J. (2020). <i>Psychrometric Calculator</i>. <a href="https://www.kwangu.com/work/psychrometric.htm">kwangu.com</a></li><li>Meyer, D., Thevenard, D. (2019). PsychroLib: a library of psychrometric functions to calculate thermodynamic properties of air. <i>Journal of Open Source Software</i>, 4(33), 1137. <a href="https://doi.org/10.21105/joss.01137">doi.org/10.21105/joss.01137</a></li><li>Romps, D. M. (2026). Wet-bulb temperature from pressure, relative humidity, and air temperature. <i>Journal of Applied Meteorology and Climatology</i>, 65(2), 285–298. <a href="https://doi.org/10.1175/JAMC-D-25-0130.1">doi.org/10.1175/JAMC-D-25-0130.1</a></li></ul></details>
@@ -556,6 +567,27 @@ const TEXTO = {
 "Há risco de gelo.": ["There is a risk of frost.", "Hay riesgo de escarcha.", "Il y a un risque de givre.", "Es besteht Vereisungsgefahr.", "Há risco de congelamento."],
 "Percurso {0} → {1}: uma bateria fria não junta água ao ar, e aqui ele ganha {2} g/kg. Baixa o ponto {1}, ou muda a cor se não for uma bateria.": ["Process {0} → {1}: a cooling coil cannot add water to the air, and here it gains {2} g/kg. Lower point {1}, or change the colour if it is not a coil.", "Proceso {0} → {1}: una batería de frío no añade agua al aire, y aquí gana {2} g/kg. Baja el punto {1}, o cambia el color si no es una batería.", "Évolution {0} → {1} : une batterie froide n’ajoute pas d’eau à l’air, et ici il gagne {2} g/kg. Abaissez le point {1}, ou changez la couleur si ce n’est pas une batterie.", "Zustandsänderung {0} → {1}: Ein Kühlregister kann der Luft kein Wasser zuführen, hier steigt die Feuchte um {2} g/kg. Punkt {1} absenken oder die Farbe ändern, wenn es kein Register ist.", "Processo {0} → {1}: uma serpentina de resfriamento não adiciona água ao ar, e aqui ele ganha {2} g/kg. Baixe o ponto {1}, ou mude a cor se não for uma serpentina."],
 "Percurso {0} → {1}: a reta passaria acima dos 100 %, onde o ar não pode estar. O traço segue a curva de saturação. O Δh é o mesmo.": ["Process {0} → {1}: a straight line would go above 100%, where the air cannot be. The line follows the saturation curve. Δh is the same.", "Proceso {0} → {1}: la recta pasaría por encima del 100 %, donde el aire no puede estar. El trazo sigue la curva de saturación. El Δh es el mismo.", "Évolution {0} → {1} : la droite passerait au-dessus de 100 %, où l’air ne peut pas se trouver. Le tracé suit la courbe de saturation. Le Δh reste le même.", "Zustandsänderung {0} → {1}: Die Gerade läge über 100 %, wo die Luft nicht sein kann. Die Linie folgt der Sättigungskurve. Δh bleibt gleich.", "Processo {0} → {1}: a reta passaria acima de 100%, onde o ar não pode estar. O traço segue a curva de saturação. O Δh é o mesmo."],
+"Valores no cursor": ["Values at cursor", "Valores en el cursor", "Valeurs au curseur", "Werte am Cursor", "Valores no cursor"],
+"Transferidor": ["Protractor", "Transportador", "Rapporteur", "Winkelmesser", "Transferidor"],
+"Reta Qs/Q": ["SHR line", "Recta FCS", "Droite Qs/Q", "Qs/Q-Linie", "Reta FCS"],
+"Como usar?": ["How to use it?", "¿Cómo se usa?", "Mode d’emploi", "Anleitung", "Como usar?"],
+"Como usar o transferidor": ["How to use the protractor", "Cómo usar el transportador", "Comment utiliser le rapporteur", "So wird der Winkelmesser benutzt", "Como usar o transferidor"],
+"Arrasta para traçar a reta de Qs/Q pelo ponto escolhido. Carrega no centro para a tirar.": ["Drag to draw the SHR line through the selected point. Click the centre to remove it.", "Arrastra para trazar la recta de FCS por el punto elegido. Pulsa en el centro para quitarla.", "Faites glisser pour tracer la droite de Qs/Q par le point choisi. Cliquez au centre pour l’enlever.", "Ziehen, um die Qs/Q-Linie durch den gewählten Punkt zu zeichnen. Klick in die Mitte entfernt sie.", "Arraste para traçar a reta de FCS pelo ponto selecionado. Clique no centro para removê-la."],
+"Reta de Qs/Q = {0} pelo ponto {1}. Corta a curva de 100 % a {2} °C, o ponto de orvalho do aparelho.": ["SHR line {0} through point {1}. It meets the 100% curve at {2} °C, the apparatus dew point.", "Recta de FCS = {0} por el punto {1}. Corta la curva del 100 % a {2} °C, el punto de rocío del aparato.", "Droite de Qs/Q = {0} par le point {1}. Elle coupe la courbe de 100 % à {2} °C, la température de surface équivalente de la batterie.", "Qs/Q-Linie {0} durch Punkt {1}. Sie schneidet die 100-%-Kurve bei {2} °C, der effektiven Oberflächentemperatur des Kühlregisters.", "Reta de FCS = {0} pelo ponto {1}. Corta a curva de 100% a {2} °C, o ponto de orvalho do aparelho."],
+"Reta de Qs/Q = {0} pelo ponto {1}. Não chega à curva de 100 %: arrefecer não basta, é preciso reaquecer.": ["SHR line {0} through point {1}. It never meets the 100% curve: cooling alone is not enough, reheat is needed.", "Recta de FCS = {0} por el punto {1}. No llega a la curva del 100 %: enfriar no basta, hay que recalentar.", "Droite de Qs/Q = {0} par le point {1}. Elle n’atteint pas la courbe de 100 % : refroidir ne suffit pas, il faut réchauffer.", "Qs/Q-Linie {0} durch Punkt {1}. Sie erreicht die 100-%-Kurve nicht: Kühlen allein genügt nicht, es muss nachgewärmt werden.", "Reta de FCS = {0} pelo ponto {1}. Não chega à curva de 100%: resfriar não basta, é preciso reaquecer."],
+"Reta de Qs/Q = {0} pelo ponto {1}.": ["SHR line {0} through point {1}.", "Recta de FCS = {0} por el punto {1}.", "Droite de Qs/Q = {0} par le point {1}.", "Qs/Q-Linie {0} durch Punkt {1}.", "Reta de FCS = {0} pelo ponto {1}."],
+"O transferidor mostra a inclinação de um processo na carta. No anel de dentro lês Qs/Q, a parte sensível do calor total. No de fora lês Δh/Δw, o calor trocado por cada grama de água.": ["The protractor shows the slope of a process on the chart. The inner ring reads SHR, the sensible share of the total heat. The outer ring reads Δh/ΔW, the heat exchanged per gram of water.", "El transportador muestra la inclinación de un proceso en la carta. En el anillo interior se lee el FCS, la parte sensible del calor total. En el exterior se lee Δh/Δw, el calor intercambiado por gramo de agua.", "Le rapporteur montre la pente d’une évolution sur le diagramme. L’anneau intérieur donne Qs/Q, la part sensible de la chaleur totale. L’anneau extérieur donne Δh/Δw, la chaleur échangée par gramme d’eau.", "Der Winkelmesser zeigt die Neigung einer Zustandsänderung im Diagramm. Am inneren Ring steht Qs/Q, der sensible Anteil der Gesamtwärme. Am äußeren Ring steht Δh/Δx, die ausgetauschte Wärme je Gramm Wasser.", "O transferidor mostra a inclinação de um processo na carta. No anel interno você lê o FCS, a parte sensível do calor total. No externo você lê Δh/Δw, o calor trocado por grama de água."],
+"Em 1 o calor é todo sensível e a linha é horizontal. Em 0 é todo latente e a linha é vertical.": ["At 1 the heat is all sensible and the line is horizontal. At 0 it is all latent and the line is vertical.", "En 1 todo el calor es sensible y la línea es horizontal. En 0 todo es latente y la línea es vertical.", "À 1, toute la chaleur est sensible et la ligne est horizontale. À 0, tout est latent et la ligne est verticale.", "Bei 1 ist die Wärme rein sensibel und die Linie waagerecht. Bei 0 ist sie rein latent und die Linie senkrecht.", "Em 1 o calor é todo sensível e a linha é horizontal. Em 0 é todo latente e a linha é vertical."],
+"Escolhe o ponto da sala.": ["Select the room point.", "Elige el punto del local.", "Choisissez le point du local.", "Punkt des Raums auswählen.", "Selecione o ponto do ambiente."],
+"Divide a carga sensível da sala pela carga total. Por exemplo, 15 kW sensíveis em 20 kW dão 0,75.": ["Divide the room’s sensible load by its total load. For example, 15 kW sensible out of 20 kW gives 0.75.", "Divide la carga sensible del local entre la carga total. Por ejemplo, 15 kW sensibles de 20 kW dan 0,75.", "Divisez la charge sensible du local par la charge totale. Par exemple, 15 kW sensibles sur 20 kW donnent 0,75.", "Sensible Raumlast durch die Gesamtlast teilen. Zum Beispiel ergeben 15 kW sensibel von 20 kW den Wert 0,75.", "Divida a carga sensível do ambiente pela carga total. Por exemplo, 15 kW sensíveis em 20 kW dão 0,75."],
+"Arrasta a bola do transferidor até esse valor, ou escreve-o em «Reta Qs/Q».": ["Drag the dot on the protractor to that value, or type it in “SHR line”.", "Arrastra la bola del transportador hasta ese valor, o escríbelo en «Recta FCS».", "Faites glisser le point du rapporteur jusqu’à cette valeur, ou écrivez-la dans « Droite Qs/Q ».", "Den Punkt am Winkelmesser auf diesen Wert ziehen oder ihn bei „Qs/Q-Linie“ eingeben.", "Arraste a bola do transferidor até esse valor, ou digite-o em “Reta FCS”."],
+"A carta passa essa inclinação para o ponto escolhido. O ar de insuflação tem de ficar sobre a reta.": ["The chart carries that slope to the selected point. The supply air must lie on the line.", "La carta lleva esa inclinación al punto elegido. El aire de impulsión tiene que quedar sobre la recta.", "Le diagramme reporte cette pente au point choisi. L’air soufflé doit se trouver sur la droite.", "Das Diagramm überträgt diese Neigung auf den gewählten Punkt. Die Zuluft muss auf der Linie liegen.", "A carta leva essa inclinação ao ponto selecionado. O ar de insuflamento tem de ficar sobre a reta."],
+"Onde a reta corta a curva de 100 % está o ponto de orvalho do aparelho: a temperatura de superfície de uma bateria que só trate o ar da sala. Se não a cortar, arrefecer não basta e é preciso reaquecer.": ["Where the line meets the 100% curve is the apparatus dew point: the surface temperature of a coil that treats only room air. If they never meet, cooling alone is not enough and reheat is needed.", "Donde la recta corta la curva del 100 % está el punto de rocío del aparato: la temperatura de superficie de una batería que solo trate el aire del local. Si no la corta, enfriar no basta y hay que recalentar.", "Le point où la droite coupe la courbe de 100 % donne la température de surface équivalente d’une batterie qui ne traite que l’air du local. Si elle ne la coupe pas, refroidir ne suffit pas et il faut réchauffer.", "Der Schnittpunkt mit der 100-%-Kurve ist die effektive Oberflächentemperatur eines Kühlregisters, das nur Raumluft behandelt. Gibt es keinen Schnittpunkt, genügt Kühlen allein nicht und es muss nachgewärmt werden.", "Onde a reta corta a curva de 100% está o ponto de orvalho do aparelho: a temperatura de superfície de uma serpentina que só trate o ar do ambiente. Se não a cortar, resfriar não basta e é preciso reaquecer."],
+"Os traços de cor no transferidor são os percursos do ponto escolhido. Servem para ler o Qs/Q de um processo já desenhado.": ["The coloured strokes on the protractor are the processes of the selected point. Use them to read the SHR of a process already drawn.", "Los trazos de color del transportador son los procesos del punto elegido. Sirven para leer el FCS de un proceso ya dibujado.", "Les traits de couleur du rapporteur sont les évolutions du point choisi. Ils servent à lire le Qs/Q d’une évolution déjà tracée.", "Die farbigen Striche am Winkelmesser sind die Zustandsänderungen des gewählten Punkts. An ihnen lässt sich das Qs/Q einer gezeichneten Änderung ablesen.", "Os traços coloridos no transferidor são os processos do ponto selecionado. Servem para ler o FCS de um processo já desenhado."],
+"Do lado direito, o calor sensível e o latente têm sinais contrários, como num humidificador. Por isso há valores negativos e acima de 1.": ["On the right-hand side, sensible and latent heat have opposite signs, as in an evaporative humidifier. That is why some values are negative or above 1.", "En el lado derecho, el calor sensible y el latente tienen signos contrarios, como en un humidificador. Por eso hay valores negativos y mayores que 1.", "Du côté droit, la chaleur sensible et la chaleur latente sont de signes contraires, comme dans un humidificateur. D’où des valeurs négatives ou supérieures à 1.", "Auf der rechten Seite haben sensible und latente Wärme entgegengesetzte Vorzeichen, wie in einem Befeuchter. Daher gibt es negative Werte und Werte über 1.", "Do lado direito, o calor sensível e o latente têm sinais contrários, como em um umidificador. Por isso há valores negativos e acima de 1."],
+"Os ângulos dependem da escala. Mudam com o zoom e não servem para outra carta.": ["The angles depend on the scale. They change with the zoom and do not fit any other chart.", "Los ángulos dependen de la escala. Cambian con el zoom y no sirven para otra carta.", "Les angles dépendent de l’échelle. Ils changent avec le zoom et ne valent pas pour un autre diagramme.", "Die Winkel hängen vom Maßstab ab. Sie ändern sich mit dem Zoom und gelten nicht für andere Diagramme.", "Os ângulos dependem da escala. Mudam com o zoom e não servem para outra carta."],
+"Num telemóvel, ou com muito zoom, o transferidor pode não caber na carta. Nesse caso escreve o valor em «Reta Qs/Q».": ["On a phone, or when zoomed in, the protractor may not fit on the chart. In that case type the value in “SHR line”.", "En un móvil, o con mucho zoom, el transportador puede no caber en la carta. En ese caso escribe el valor en «Recta FCS».", "Sur un téléphone, ou avec un fort zoom, le rapporteur peut ne pas tenir sur le diagramme. Écrivez alors la valeur dans « Droite Qs/Q ».", "Auf dem Handy oder bei starkem Zoom passt der Winkelmesser eventuell nicht ins Diagramm. Dann den Wert bei „Qs/Q-Linie“ eingeben.", "Em um celular, ou com muito zoom, o transferidor pode não caber na carta. Nesse caso digite o valor em “Reta FCS”."],
+"Reta Qs/Q: escreve um número, por exemplo {0}.": ["SHR line: enter a number, for example {0}.", "Recta FCS: escribe un número, por ejemplo {0}.", "Droite Qs/Q : écrivez un nombre, par exemple {0}.", "Qs/Q-Linie: eine Zahl eingeben, zum Beispiel {0}.", "Reta FCS: digite um número, por exemplo {0}."],
 "Bolbo seco": ["Dry bulb", "Bulbo seco", "Température sèche", "Lufttemperatur", "Bulbo seco"],
 "Ponto de orvalho": ["Dew point", "Punto de rocío", "Point de rosée", "Taupunkttemperatur", "Ponto de orvalho"],
 "Humidade relativa": ["Relative humidity", "Humedad relativa", "Humidité relative", "Relative Feuchte", "Umidade relativa"],
@@ -678,7 +710,7 @@ function traduzNome(n) {
 }
 function converter(S) {
   const v = x => String(x).replace(/[.,]/, sep());
-  S.z = v(S.z); S.pts.forEach(p => { p.nome = traduzNome(p.nome); for (const k in p.v) p.v[k] = v(p.v[k]); if (p.f) for (const k in p.f.v) p.f.v[k] = v(p.f.v[k]); }); S.per.forEach(q => { q.m = v(q.m); }); for (const k of ['tmin','tmax','wmin','wmax']) S.g[k] = v(S.g[k]);
+  S.z = v(S.z); S.pts.forEach(p => { p.nome = traduzNome(p.nome); for (const k in p.v) p.v[k] = v(p.v[k]); if (p.f) for (const k in p.f.v) p.f.v[k] = v(p.f.v[k]); }); S.per.forEach(q => { q.m = v(q.m); }); for (const k of ['tmin','tmax','wmin','wmax']) S.g[k] = v(S.g[k]); S.g.FCS = v(S.g.FCS || '');
   return S;
 }
 const fixos = [];
@@ -707,7 +739,8 @@ const VP = () => [pt('Exterior',{TBS:'31',TBH:'22'}),lg0(pt('Depois do recuperad
 const VQ = () => [pc(1,2,'0,834',2),pc(2,4,'0,834',6),pc(3,4,'0,834',6),pc(4,5,'1,668',0),pc(5,3,'1,668',3),pc(3,6,'0,834',2)];
 const IP = () => [pt('Exterior',{TBS:'0,3',HR:'80'}),lg0(pt('Depois do recuperador',{TBS:'15,4',W:'3,11'}),'rec',1,3,{...RC},0,6),pt('Sala e retorno',{TBS:'21',HR:'33'}),lg0(pt('Mistura 50/50',{TBS:'18,2',W:'4,12'}),'mis',2,3),lg0(pt('Saída da bateria quente',{TBS:'28',W:'4,12'}),'sen',4,0,{t:'28'}),lg0(pt('Rejeição',{TBS:'5,9',W:'5,12'}),'rec',1,3,{...RC},1,2)];
 const IQ = () => [pc(1,2,'0,802',2),pc(2,4,'0,802',6),pc(3,4,'0,802',6),pc(4,5,'1,604',1),pc(5,3,'1,604',3),pc(3,6,'0,802',2)];
-const vis = (a, b, c, d) => ({ tmin: a, tmax: b, wmin: c, wmax: d, TBH: false, H: true, V: false });
+const LARGO = innerWidth >= 760; /* num ecrã pequeno começa só com a entalpia, para se ler */
+const vis = (a, b, c, d) => ({ tmin: a, tmax: b, wmin: c, wmax: d, TBH: LARGO, H: true, V: LARGO });
 const ciclo = 'Valores de exemplo: insuflação de 5000 m³/h, metade do ar recirculado e recuperador de calor.';
 const EX = {
   v: () => ({ z: '70', pts: VP(), per: VQ(), g: vis('10','35','6','16'), nota: ciclo }),
@@ -820,9 +853,9 @@ function atualizar() {
   if (S.per.length) [...$('tq').tBodies[0].rows].forEach((tr, i) => { vq(per[i]).forEach((x, j) => { tr.cells[4 + j].textContent = x; });
     if (!tr.cells[0].dataset.l) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(j => { tr.cells[j].dataset.l = $('tq').tHead.rows[0].cells[j].innerHTML.replace('<br>', ', '); }); tr.cells[4].style.color = cor(S.per[i].ic);
     const q = per[i]; const im = tr.cells[2].querySelector('input'); por(im, S.per[i].m); im.classList.toggle('dado', !daSala(S.per[i])); tr.querySelector('.ms').textContent = !(q.mar > 0) ? '' : S.per[i].u === 'kgs' ? tn('= {0} m³/h à chegada', fmt(q.mar * 3600 * q.b.e.V, 0)) : tn('= {0} kg/s de ar seco', fmt(q.mar, 3)); });
-  $('alerta').innerHTML = azuis().map(x => '<span>' + esc(x) + '</span>').concat(curvos().map(x => '<p>' + esc(x) + '</p>')).join(''); $('balanco').innerHTML = balancos().map(x => '<span>' + esc(x) + '</span>').join(''); $('cond').checked = !!S.cond; pintaOp(); pintaCaudal();
+  $('alerta').innerHTML = azuis().map(x => '<span>' + esc(x) + '</span>').concat(curvos().concat(falaReta() || []).map(x => '<p>' + esc(x) + '</p>')).join(''); $('balanco').innerHTML = balancos().map(x => '<span>' + esc(x) + '</span>').join(''); $('cond').checked = !!S.cond; pintaOp(); pintaCaudal();
   for (const k of ['tmin','tmax','wmin','wmax']) por($(k), S.g[k]);
-  for (const k of ['TBH','H','V']) $('v' + k).checked = S.g[k];
+  for (const k of ['TBH','H','V']) $('v' + k).checked = S.g[k]; for (const k of ['TR','CX']) $('v' + k).checked = S.g[k] !== false; por($('fcs'), S.g.FCS || ''); $('fcs').classList.toggle('dado', !!S.g.FCS);
   $('undo').disabled = !hist.length; $('redo').disabled = !fut.length;
   desenhar(); realce();
   const a = $('aviso'), fora = r.e && vista && !dentroDaCarta(vista.g, r.e);
@@ -832,6 +865,50 @@ function atualizar() {
   guardar();
 }
 
+/* ---------- Transferidor ----------
+   Um processo com a parte sensível s = Qs/Q tem ΔT/Δw = (r/c)·s/(1 − s), com c = calor específico do ar húmido e r = calor do vapor por grama.
+   Os dois são os do ponto escolhido, para a reta bater certo aí; sem ponto, os de 24 °C e 50 %. */
+const refT = () => { const p = pts[sel], e = p && p.e || { TBS: 24, W: 9.3 }; return { c: 1.006 + 1.86 * e.W / 1000, r: (2501 + 1.86 * e.TBS) / 1000 }; };
+/* Reta pedida: extremos dentro do ar possível e, a arrefecer, onde corta os 100 %. */
+function retaFCS() {
+  const x = lerNumero(S.g.FCS || ''); if (isNaN(x) || Math.abs(x) > 50 || isNaN(P0)) return null;
+  const p = pts[sel], e = p && p.e; if (!e) return { s: x };
+  const z = refT(), dT = z.r * x, dw = z.c * (1 - x), k1 = 1 / Math.max(Math.abs(dT) / .1, Math.abs(dw) / .05), em = k => [e.TBS - k * dT, e.W - k * dw], alem = k => { const [T, w] = em(k); return w - wSat(T, P0) * 1000; };
+  const anda = d => { let k = 0; for (let i = 1; i < 6000; i++) { const q = i * k1 * d, [T, w] = em(q); if (T < -40 || T > 90 || w < 0) return [k, false]; if (alem(q) > 0) return [alem(k) < 0 ? bissecao(alem, k, q) : k, true]; k = q; } return [k, false]; };
+  const [a, sa] = anda(1), [b] = anda(-1);
+  return { s: x, e, n: p.n, l: [em(a), em(b)], adp: sa && x > 0 && x <= 1 ? em(a) : null, dentro: x > 0 && x <= 1 };
+}
+function falaReta() {
+  const r = retaFCS(); if (!r) return S.g.FCS ? tn('Reta Qs/Q: escreve um número, por exemplo {0}.', fmt(.75, 2)) : ''; if (!r.e) return tr('Escolhe um ponto já calculado.');
+  return r.adp ? tn('Reta de Qs/Q = {0} pelo ponto {1}. Corta a curva de 100 % a {2} °C, o ponto de orvalho do aparelho.', fmt(r.s, 2), r.n, fmt(r.adp[0], 1)) : r.dentro ? tn('Reta de Qs/Q = {0} pelo ponto {1}. Não chega à curva de 100 %: arrefecer não basta, é preciso reaquecer.', fmt(r.s, 2), r.n) : tn('Reta de Qs/Q = {0} pelo ponto {1}.', fmt(r.s, 2), r.n);
+}
+/* Desenha o transferidor na zona vazia por cima da curva de 100 %. Se não couber, não aparece. */
+function transferidor(L, A, g, C, s, n, inv, m) {
+  const kx = (L - m.me - m.md) / (g.tmax - g.tmin), ky = (A - m.mt - m.mb) / (g.wmax - g.wmin), z = refT();
+  const cabe = (R, fora) => { const b = fora ? 38 : 16, cx = m.me + R + b, cy = m.mt + 12, livre = (x, y) => { const [t, w] = inv(x, y); return w > wSat(t, P0) * 1000; };
+    for (let a = 0; a <= 180; a += 10) if (!livre(cx + (R + b) * Math.cos(a * Math.PI / 180) + 50, cy + (R + (fora ? 24 : 8)) * Math.sin(a * Math.PI / 180) + 14)) return null;
+    return livre(cx + 90, cy + R + (fora ? 44 : 12)) ? { cx, cy, R, fora } : null; };
+  let f = null; for (let R = Math.min(140, L * .16); R >= 78 && !f; R -= 4) f = cabe(R, true); for (let R = Math.min(96, L * .16); R >= 50 && !f; R -= 4) f = cabe(R, false);
+  if (!f) return null; const { cx, cy, R } = f;
+  const un = (x, y) => { const h = Math.hypot(x, y); return [x / h, y / h]; };
+  const dS = (x, dir) => Math.abs(x - 1) < 1e-9 ? [dir ? 1 : -1, 0] : un(-z.r / z.c * x / (1 - x) * kx, ky), dQ = q => un(-(q - z.r) / z.c * kx, ky);
+  const T = (x, y, c, o) => s.push('<text x="' + n(x) + '" y="' + n(y) + '" font-size="' + (o.s || 11) + '" fill="' + (o.c || C('sub')) + '" text-anchor="' + (o.a || 'middle') + '" stroke="' + C('bg') + '" stroke-width="3" stroke-linejoin="round" paint-order="stroke"' + (o.b ? ' font-weight="700"' : '') + '>' + c + '</text>');
+  const risco = (d, a, b, w) => s.push('<path d="M' + n(cx + a * d[0]) + ' ' + n(cy + a * d[1]) + 'L' + n(cx + b * d[0]) + ' ' + n(cy + b * d[1]) + '" stroke="' + C('ink') + '" stroke-width="' + w + '"/>');
+  s.push('<g class="transf"><title>' + esc(tr('Arrasta para traçar a reta de Qs/Q pelo ponto escolhido. Carrega no centro para a tirar.')) + '</title><path d="M' + n(cx - R - 14) + ' ' + n(cy - 12) + 'H' + n(cx + R + 14) + 'V' + n(cy) + 'A' + n(R + 14) + ' ' + n(R + 14) + ' 0 0 1 ' + n(cx - R - 14) + ' ' + n(cy) + 'Z" fill="' + C('bg') + '"/><path d="M' + n(cx - R) + ' ' + n(cy) + 'A' + n(R) + ' ' + n(R) + ' 0 0 0 ' + n(cx + R) + ' ' + n(cy) + 'Z" fill="none" stroke="' + C('ink') + '" stroke-width="1.4"/>');
+  /* Percursos do ponto escolhido; as misturas não têm Qs/Q que interesse. */
+  per.forEach((q, i) => { if (!q.c || (q.a.n !== sel + 1 && q.b.n !== sel + 1) || S.per.filter(k => k.b === S.per[i].b).length > 1) return; let x = q.c.dT * kx, y = -q.c.dw * ky; if (Math.hypot(x, y) < 4) return; if (y < 0) { x = -x; y = -y; }
+    const d = un(x, y); s.push('<path d="M' + n(cx + 10 * d[0]) + ' ' + n(cy + 10 * d[1]) + 'L' + n(cx + R * d[0]) + ' ' + n(cy + R * d[1]) + '" stroke="' + C('c' + q.ic) + '" stroke-width="2.4"/>'); });
+  const v = lerNumero(S.g.FCS || ''), on = !isNaN(v) && Math.abs(v) <= 50, d = dS(on ? v : .75); if (on) s.push('<path d="M' + n(cx) + ' ' + n(cy) + 'L' + n(cx + R * d[0]) + ' ' + n(cy + R * d[1]) + '" stroke="' + C('ink') + '" stroke-width="2" stroke-dasharray="9 5"/>');
+  /* Etiquetas por ordem de importância: só entra a que não toca nas que já lá estão. */
+  const casas = x => String(+x.toFixed(2)).replace('.', sep()).replace('-', '−'), poe = (l, dir, r, lado) => { const ja = []; l.forEach(x => {
+    const d = dir(x); if (d[1] < -1e-9) return; risco(d, lado > 0 ? R : R - 6, lado > 0 ? R + 6 : R, 1); const c = casas(x), w = c.length * 6.4 + 5, a = d[0] > .35 ? 1 : d[0] < -.35 ? -1 : 0, px = cx + r * d[0], x0 = lado * a > 0 ? px : lado * a < 0 ? px - w : px - w / 2, y0 = cy + r * d[1];
+    if (y0 < cy + 7 || ja.some(j => x0 < j[0] + j[2] && j[0] < x0 + w && Math.abs(y0 - j[1]) < 13)) return; ja.push([x0, y0, w]); T(lado * a > 0 ? px + 1 : lado * a < 0 ? px - 1 : px, y0 + 4, c, { a: lado * a > 0 ? 'start' : lado * a < 0 ? 'end' : 'middle', c: lado > 0 ? C('h') : C('ink') }); }); };
+  poe([0, .5, .8, .7, .6, .9, .3, -.5, 2, .4, -1, .2, -.2, .1, -2, 5, 1.5, -5], x => dS(x), R - 9, -1);
+  if (f.fora) { poe([5, 3, 1, 0, 2, 4, 10, -2, 7, 1.5, -5, 3.5, 20, -10], dQ, R + 9, 1); T(cx, cy + R + 34, 'Δh/Δ' + tr('w') + ', kJ/g', { c: C('h') }); }
+  T(cx, cy + R * .4, tr('Qs/Q'), { s: 13, b: 1, c: C('ink') });
+  s.push('<circle cx="' + n(cx + R * d[0]) + '" cy="' + n(cy + R * d[1]) + '" r="8" fill="' + (on ? C('ink') : C('bg')) + '" stroke="' + C('ink') + '" stroke-width="2"/><circle cx="' + n(cx) + '" cy="' + n(cy) + '" r="4" fill="' + C('ink') + '"/></g>');
+  return { cx, cy, R, kx, ky };
+}
 /* A carta. C dá as cores: variáveis da página no ecrã, valores fixos no PNG. */
 function carta(L, A, g, C) {
   const me = 30, md = 54, mt = 24, mb = 44, X = t => me + (t - g.tmin) / (g.tmax - g.tmin) * (L - me - md), Y = w => A - mb - (w - g.wmin) / (g.wmax - g.wmin) * (A - mt - mb);
@@ -840,6 +917,9 @@ function carta(L, A, g, C) {
     (o.halo ? ' stroke="' + C('bg') + '" stroke-width="4" paint-order="stroke"' : '') + (o.r ? ' transform="rotate(' + n(o.r) + ' ' + n(x) + ' ' + n(y) + ')"' : '') + '>' + c + '</text>');
   s.push('<rect width="' + L + '" height="' + A + '" fill="' + C('bg') + '"/>');
   const topo = t => Math.min(g.wmax, wSat(t, P0) * 1000);
+  /* Grelha fina, por baixo da normal. */
+  if (!peq) { multiplos(g.tmin, g.tmax, Math.floor((L - me - md) / 13), [.2, .5, 1, 2, 5, 10]).forEach(t => { if (topo(t) > g.wmin) s.push('<path d="M' + n(X(t)) + ' ' + n(Y(g.wmin)) + 'V' + n(Y(topo(t))) + '" stroke="' + C('grelha') + '" stroke-width=".6"/>'); });
+    multiplos(g.wmin, g.wmax, Math.floor((A - mt - mb) / 11), [.1, .2, .5, 1, 2, 5, 10]).forEach(w => { let t0 = g.tmin; if (wSat(t0, P0) * 1000 < w) { if (wSat(g.tmax, P0) * 1000 < w) return; t0 = bissecao(t => wSat(t, P0) * 1000 - w, g.tmin, g.tmax); } s.push('<path d="M' + n(X(t0)) + ' ' + n(Y(w)) + 'H' + n(X(g.tmax)) + '" stroke="' + C('grelha') + '" stroke-width=".6"/>'); }); }
   multiplos(g.tmin, g.tmax, Math.max(4, Math.floor(L / 34)), [1, 2, 5, 10, 20]).forEach(t => { if (topo(t) > g.wmin) s.push('<path d="M' + n(X(t)) + ' ' + n(Y(g.wmin)) + 'V' + n(Y(topo(t))) + '" stroke="' + C('grelha') + '"/>'); txt(X(t), Y(g.wmin) + 17, t); });
   multiplos(g.wmin, g.wmax, Math.max(4, Math.floor(A / 32)), [0.2, 0.5, 1, 2, 5, 10, 20]).forEach(w => {
     let t0 = g.tmin;
@@ -856,20 +936,35 @@ function carta(L, A, g, C) {
     s.push('<path d="M' + p.map(q => n(q[0]) + ' ' + n(q[1])).join('L') + '" fill="none" stroke="' + c + '" stroke-width="' + (sat ? 2.6 : 1) + '"' + (l.cod === 'TBH' ? ' stroke-dasharray="6 3"' : l.cod === 'V' ? ' stroke-dasharray="2 3"' : '') + '/>');
     /* Etiquetas nas pontas: a entalpia do lado da saturação, as outras perto do fim da linha, longe dos pontos. */
     if (l.cod === 'H') {
-      const [x, y] = p[0], q = x < me + 4 ? [x - 3, y - 2, 'end'] : y < mt + 4 ? [x, mt - 7, 'middle'] : [x - 7, y - 2, 'end'];
+      const [x, y] = p[0], q = x < me + 4 ? [x - 3, y - 2, 'end'] : y < mt + 4 ? [x, mt - 7, 'middle'] : [Math.max(x - (peq ? 7 : 13), 31), y - (peq ? 2 : 5), 'end'];
       if (p.length < 12 || q[1] > A - mb - 8 || usadosH.some(u => Math.abs(u[0] - q[0]) < 30 && Math.abs(u[1] - q[1]) < 13)) return; usadosH.push(q);
       leg.push([q[0], q[1], 'h ' + l.x, { s: 12, c, halo: 1, a: q[2] }]); return;
     }
     if (p.length < 30 || (peq && l.cod === 'HR' && l.x % 20)) return;
-    let i = p.length - 1; const fim = p[i], longe = l.cod === 'HR' ? 34 : 26; while (i > 4 && Math.hypot(p[i][0] - fim[0], p[i][1] - fim[1]) < longe) i--;
+    let i = p.length - 1; const fim = p[i], longe = l.cod === 'HR' ? 34 : l.cod === 'V' ? 72 : 26; while (i > 4 && Math.hypot(p[i][0] - fim[0], p[i][1] - fim[1]) < longe) i--;
     const a = p[Math.max(0, i - 4)], b = p[Math.min(p.length - 1, i + 4)];
     if (usados.some(u => Math.hypot(u[0] - p[i][0], u[1] - p[i][1]) < 24)) return; usados.push(p[i]);
     const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), dx = sat ? -13 * Math.sin(ang) : 0, dy = sat ? 13 * Math.cos(ang) : 0;
     leg.push([p[i][0] + dx, p[i][1] + dy + 4, l.cod === 'HR' ? l.x + pct() : l.cod === 'TBH' ? tr('Tbh') + ' ' + l.x : 'v ' + fmt(l.x, 2), { s: 12, c, halo: 1, r: ang * 180 / Math.PI || .01 }]);
   });
+  /* Régua da entalpia: riscos curtos para fora da curva de 100 %, na direção das linhas de entalpia. */
+  if (g.H && !peq) {
+    const hx = familias(g, P0).filter(l => l && l.cod === 'H').map(l => l.x), p = hx.length > 1 ? (hx[1] - hx[0]) / 5 : 0, hs = t => entalpia(t, wSat(t, P0));
+    if (p > 0) for (let k = Math.ceil(hs(g.tmin) / p); k * p < hs(g.tmax); k++) {
+      const h = k * p, t = bissecao(x => hs(x) - h, g.tmin, g.tmax), w = wSat(t, P0) * 1000; if (w > g.wmax || w < g.wmin) continue;
+      const w2 = (h - 1.006 * (t - 1)) / (2501 + 1.86 * (t - 1)) * 1000, dx = X(t - 1) - X(t), dy = Y(w2) - Y(w), c = Math.hypot(dx, dy), m = k % 5 ? 4 : 9;
+      s.push('<path d="M' + n(X(t)) + ' ' + n(Y(w)) + 'l' + n(dx / c * m) + ' ' + n(dy / c * m) + '" stroke="' + C('h') + '"/>');
+    }
+  }
   leg.forEach(q => txt(...q));
   const sl = pts[sel];
   if (sl && sl.e && dentroDaCarta(g, sl.e)) s.push('<path d="M' + n(X(sl.e.TBS)) + ' ' + n(Y(g.wmin)) + 'V' + n(Y(sl.e.W)) + 'H' + n(X(g.tmax)) + '" fill="none" stroke="' + C('c1') + '" stroke-dasharray="4 3"/>');
+  const inv = (x, y) => [g.tmin + (x - me) / (L - me - md) * (g.tmax - g.tmin), g.wmin + (A - mb - y) / (A - mt - mb) * (g.wmax - g.wmin)];
+  const tf = S.g.TR === false ? null : transferidor(L, A, g, C, s, n, inv, { me, md, mt, mb }), rt = retaFCS();
+  if (rt && rt.e) {
+    const [a, b] = rt.l; s.push('<clipPath id="corte2"><rect x="' + n(me) + '" y="' + n(mt) + '" width="' + n(L - me - md) + '" height="' + n(A - mt - mb) + '"/></clipPath><path class="reta" clip-path="url(#corte2)" d="M' + n(X(a[0])) + ' ' + n(Y(a[1])) + 'L' + n(X(b[0])) + ' ' + n(Y(b[1])) + '" stroke="' + C('ink') + '" stroke-width="2" stroke-dasharray="9 5"/>');
+    if (rt.adp && rt.adp[0] >= g.tmin && rt.adp[1] >= g.wmin) s.push('<circle cx="' + n(X(rt.adp[0])) + '" cy="' + n(Y(rt.adp[1])) + '" r="5" fill="' + C('bg') + '" stroke="' + C('ink') + '" stroke-width="2"/>');
+  }
   const cp = {};
   s.push('<clipPath id="corte"><rect x="' + n(me) + '" y="' + n(mt) + '" width="' + n(L - me - md) + '" height="' + n(A - mt - mb) + '"/></clipPath><g clip-path="url(#corte)">');
   per.forEach((q, i) => {
@@ -902,13 +997,13 @@ function carta(L, A, g, C) {
     s.push('<g class="pt" data-i="' + i + '"><circle cx="' + n(x) + '" cy="' + n(y) + '" r="20" fill="transparent"/><circle cx="' + n(x) + '" cy="' + n(y) + '" r="11" fill="' + (on ? c : C('bg')) + '" stroke="' + c + '" stroke-width="2.2"/>');
     txt(x, y + 4.5, p.n, { c: on ? C('bg') : c, b: 1 }); s.push('</g>');
   });
-  return { svg: s.join(''), g, xy: e => [X(e.TBS), Y(e.W)], inv: (x, y) => [g.tmin + (x - me) / (L - me - md) * (g.tmax - g.tmin), g.wmin + (A - mb - y) / (A - mt - mb) * (g.wmax - g.wmin)] };
+  return { svg: s.join(''), g, xy: e => [X(e.TBS), Y(e.W)], inv, tf, m: { me, md, mt, mb, L, A } };
 }
 function limites() { const g = { TBH: S.g.TBH, H: S.g.H, V: S.g.V }; for (const k of ['tmin','tmax','wmin','wmax']) g[k] = lerNumero(S.g[k]); validarCarta(g); return g; }
 function desenhar() {
   const L = Math.max(280, $('carta').clientWidth), A = Math.round(Math.max(330, Math.min(620, L * .66)));
   try { const g = limites(); $('avisoCarta').textContent = ''; if (isNaN(P0)) return;
-    vista = carta(L, A, g, k => 'var(--' + k + ')'); $('carta').setAttribute('viewBox', '0 0 ' + L + ' ' + A); $('carta').style.height = A + 'px'; $('carta').innerHTML = vista.svg;
+    vista = carta(L, A, g, k => 'var(--' + k + ')'); $('carta').setAttribute('viewBox', '0 0 ' + L + ' ' + A); $('carta').style.height = A + 'px'; $('carta').innerHTML = vista.svg; const cabe = S.g.TR === false || !!vista.tf; $('vTR').disabled = !cabe; $('vTR').parentNode.classList.toggle('apagado', !cabe); repintaMira();
   } catch (x) { $('avisoCarta').textContent = tr(x.message); }
 }
 
@@ -926,6 +1021,7 @@ document.addEventListener('input', e => {
   else if (d.c) { const i = d.p === undefined ? sel : +d.p; if (i !== sel) { sel = i; marca(); } muda('c' + i + d.c, () => campo(i, d.c, t.value)); }
   else if (d.fv) muda('fv' + sel + d.fv, () => { const f = S.pts[sel].f; f.v[d.fv] = t.value; const g = f.g && S.pts[f.g - 1].f; if (g) g.v[d.fv] = t.value; });
   else if (d.o) { O.v[d.o] = t.value; const par = OPS[O.t].c.find(c => c[4] === d.o || (c[0] === d.o && c[4])); if (par) delete O.v[par[0] === d.o ? par[4] : par[0]]; pintaOp(); }
+  else if (t.id === 'fcs') muda('fcs', () => { S.g.FCS = t.value.trim(); });
   else if (t.id === 'cdv') { cd.v = t.value; pintaCaudal(); }
   else if (d.k === 'm') muda('m' + d.q, () => { const q = S.per[d.q]; if (daSala(q)) delete S.pts[q.a - 1].f; q.m = t.value; });
   else if (['tmin','tmax','wmin','wmax'].includes(t.id)) muda(t.id, () => { S.g[t.id] = t.value; });
@@ -939,12 +1035,12 @@ document.addEventListener('change', e => {
     /* mudar a partida de um percurso que chega a um ponto ligado muda também de onde ele vem */
     const f = d.k === 'a' && +t.value && q.b && S.pts[q.b - 1].f; if (f) { const g = f.g && S.pts[f.g - 1].f, k = f.a === era ? 'a' : f.b === era ? 'b' : ''; if (k) { f[k] = +t.value; if (g) g[k] = +t.value; } }
   });
-  else if (/^v(TBH|H|V)$/.test(t.id)) muda(null, () => { S.g[t.id.slice(1)] = t.checked; });
+  else if (/^v(TBH|H|V|TR|CX)$/.test(t.id)) muda(null, () => { S.g[t.id.slice(1)] = t.checked; });
   else if (t.id === 'cond') muda(null, () => { S.cond = t.checked; });
   else if (t.id === 'opt') { O = { t: t.value, v: {} }; montarOp(); pintaOp(); }
   else if (d.o) { O.v[d.o] = t.value; pintaOp(); }
   else if (t.id === 'cdu' || t.id === 'cdp') { cd[t.id === 'cdu' ? 'u' : 'p'] = t.value; pintaCaudal(); }
-  else if (t.id === 'exemplo' && t.value) { const k = t.value; t.value = ''; muda(null, () => { if (lig) lig.de = 0; S = converter(EX[k]()); sel = 0; }, true); }
+  else if (t.id === 'exemplo' && t.value) { const k = t.value; t.value = ''; muda(null, () => { if (lig) lig.de = 0; const { TR, CX } = S.g; S = converter(EX[k]()); sel = 0; S.g.TR = TR; S.g.CX = CX; }, true); }
 });
 /* Desfaz (hist → fut) ou refaz (fut → hist), e devolve o cursor ao campo onde estava. */
 function volta(de, para) {
@@ -1218,7 +1314,7 @@ function fechaPaleta(volta) { const p = $('paleta'); p.hidden = true; if (volta)
 /* ---------- Ligação para partilhar ----------
    Vai tudo depois do #, que o navegador não envia ao servidor. Ao abrir, cada valor é conferido. */
 function ligacao() {
-  const d = [1, S.z, S.cond ? 1 : 0, LIM.map(k => S.g[k]), ['TBH', 'H', 'V'].map(k => S.g[k] ? 1 : 0), S.pts.map(p => { const l = [p.nome].concat(...p.o.map(k => [k, p.v[k]])), f = p.f; if (f) l.push([f.t, f.a, f.b, f.k, f.g, f.v, f.u || {}]); return l; }), S.per.map(q => [q.a, q.b, q.m, q.ic, q.u, q.r ? 1 : 0])];
+  const d = [1, S.z, S.cond ? 1 : 0, LIM.map(k => S.g[k]), ['TBH', 'H', 'V'].map(k => S.g[k] ? 1 : 0).concat(S.g.TR === false ? 0 : 1, S.g.FCS || ''), S.pts.map(p => { const l = [p.nome].concat(...p.o.map(k => [k, p.v[k]])), f = p.f; if (f) l.push([f.t, f.a, f.b, f.k, f.g, f.v, f.u || {}]); return l; }), S.per.map(q => [q.a, q.b, q.m, q.ic, q.u, q.r ? 1 : 0])];
   const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   return (/github\.io$/.test(location.hostname) ? location.origin + location.pathname : 'https://guiks-zero.github.io/') + '#s=' + b;
 }
@@ -1234,7 +1330,7 @@ function lerLigacao(h) {
       if ((quer('a') && !f.a) || (quer('b') && !f.b) || (f.k && f.t !== 'rec')) return; c.forEach(x => { if (x[2] === 'n' && q[5] && q[5][x[0]] !== undefined) f.v[x[0]] = tx(q[5][x[0]]); });
       ['ma', 'mb'].forEach(k => { const x = q[6] && q[6][k]; if (typeof x === 'number' && x > 0 && x < 1e6) f.u[k] = x; }); p.f = f; });
     const Q = d[6].map(q => { const k = pc(np(q[0]), np(q[1]), tx(q[2]), Number.isInteger(q[3]) && q[3] >= 0 && q[3] < CORES.length ? q[3] : 0, UNID.some(u => u[0] === q[4]) ? q[4] : 'kgs'); if (q[5] === 1) k.r = 1; return k; });
-    const g = {}; LIM.forEach((k, i) => { g[k] = tx(d[3][i]); }); ['TBH', 'H', 'V'].forEach((k, i) => { g[k] = d[4][i] === 1; });
+    const g = {}; LIM.forEach((k, i) => { g[k] = tx(d[3][i]); }); ['TBH', 'H', 'V'].forEach((k, i) => { g[k] = d[4][i] === 1; }); g.TR = d[4][3] !== 0; g.FCS = !(Math.abs(lerNumero(tx(d[4][4], 6))) <= 50) ? '' : tx(d[4][4], 6);
     return { z: tx(d[1]), cond: d[2] === 1, pts: P, per: Q, g, nota: '' };
   } catch (e) { return null; }
 }
@@ -1243,15 +1339,48 @@ let recado = '', recadoT = 0;
 function daRecado(x) { recado = x; const c = $('cursor'); c.textContent = x; c.className = 'recado'; clearTimeout(recadoT); recadoT = setTimeout(() => { recado = ''; c.className = 'sub'; c.textContent = tr(dica); }, 5000); }
 /* Arrastar um ponto: fica definido por Tbs e w. */
 const sv = $('carta'); let ar = null, vazio = null;
+/* Transferidor: arrastar em volta do centro escolhe o Qs/Q; carregar no centro tira a reta. */
+let reg = null;
+function regua(e) {
+  const r = sv.getBoundingClientRect(), f = vista.tf; if (!f) return; const x = e.clientX - r.left - f.cx, y = Math.max(0, e.clientY - r.top - f.cy);
+  if (Math.hypot(x, y) < 16) { muda(reg, () => { S.g.FCS = ''; }); return; }
+  const z = refT(), a = z.c * x / f.kx, b = -z.r * y / f.ky, q = Math.abs(a + b) < 1e-9 ? 20 : a / (a + b); muda(reg, () => { S.g.FCS = fmt(Math.round(Math.max(-20, Math.min(20, q)) * 100) / 100 + 0, 2); });
+}
+sv.addEventListener('pointerdown', e => { if (!e.target.closest('.transf') || !vista || !vista.tf || e.button) return; e.stopImmediatePropagation(); e.preventDefault(); if (document.activeElement) document.activeElement.blur(); reg = 'r' + Date.now(); sv.setPointerCapture(e.pointerId); tiraMira(); regua(e); });
+sv.addEventListener('pointermove', e => { if (!reg) return; e.stopImmediatePropagation(); regua(e); });
+/* ---------- Janela de valores no cursor ----------
+   Segue o rato, ou o ponto que se arrasta, e realça as linhas que passam ali. Esc esconde-a até o rato sair da carta. */
+let mira = null, semMira = false;
+function tiraMira() { mira = null; $('caixa').hidden = true; const m = $('mira'); if (m) m.remove(); }
+function pintaMira(q, dedo, nome) { mira = { q, dedo, nome, k: mira ? mira.k : -1 }; repintaMira(); }
+function repintaMira() {
+  const old = $('mira'); if (old) old.remove(); if (!mira || !vista) return;
+  const { q, dedo, nome } = mira, g = vista.g, [x, y] = vista.xy(q), m = vista.m, X = t => vista.xy({ TBS: t, W: 0 })[0], Y = w => vista.xy({ TBS: 0, W: w })[1], n = v => v.toFixed(1);
+  const linhaEm = (cod, v, c) => { let d = ''; for (let i = 0; i <= 160; i++) { const t = g.tmin + (g.tmax - g.tmin) * i / 160, w = wLinha({ cod, x: v }, t, g, P0); if (w !== null) d += (d ? 'L' : 'M') + n(X(t)) + ' ' + n(Y(w)); } return d ? '<path d="' + d + '" stroke="var(--' + c + ')" stroke-width="2"/>' : ''; };
+  const o = document.createElementNS('http://www.w3.org/2000/svg', 'g'); o.id = 'mira'; o.setAttribute('fill', 'none'); o.setAttribute('pointer-events', 'none');
+  o.innerHTML = linhaEm('HR', q.HR, 'hr') + (g.H ? linhaEm('H', q.H, 'h') : '') + (g.TBH && q.TBH !== null ? linhaEm('TBH', q.TBH, 'tbh') : '') + (g.V ? linhaEm('V', q.V, 'v') : '') +
+    '<path d="M' + n(x) + ' ' + n(m.A - m.mb) + 'V' + n(Y(Math.min(g.wmax, wSat(q.TBS, P0) * 1000))) + 'M' + n(Math.max(m.me, q.TPO === null ? m.me : X(q.TPO))) + ' ' + n(y) + 'H' + n(m.L - m.md) + '" stroke="var(--ink)" stroke-dasharray="4 3"/>';
+  const p1 = sv.querySelector('.pt'); if (p1) sv.insertBefore(o, p1); else sv.append(o);
+  const c = $('caixa'), cur = m.L < 760; c.innerHTML = (nome ? '<strong>' + esc(nome) + '</strong>' : '') + ['TBS', 'HR', 'W', 'H', 'TBH', 'TPO', 'V'].map(k => { const f = CAMPOS.find(z => z[0] === k); return '<i>' + (cur ? (/^[hvρ]$/.test(f[4]) ? f[4] : tr(f[4])) : tr(f[1])) + '</i><b>' + (q[k] === null ? '–' : fmt(q[k], k === 'HR' || k === 'TBS' || k === 'TBH' || k === 'TPO' || k === 'H' ? 1 : f[3])) + '</b><small>' + f[2] + '</small>'; }).join(''); c.hidden = false;
+  /* Lado que não sai da carta e tapa menos pontos; os números dos eixos ficam sempre à vista. */
+  const w = c.offsetWidth, h = c.offsetHeight, f = dedo ? 34 : 18, z = vista.tf, es = pts.filter(p => p.e).map(p => vista.xy(p.e)); let mel = null, k = 0;
+  for (const dy of [f, f + 35, f + 70, -f - h, -f - h - 35, -f - h - 70]) for (const dx of [f, -f - w, -w / 2]) {
+    const a = Math.max(m.me + 2, Math.min(m.L - m.md - 2 - w, x + dx)), b = Math.max(2, Math.min(m.A - m.mb - 2 - h, y + dy)), dentro = (px, py, g) => px > a - g && px < a + w + g && py > b - g && py < b + h + g;
+    let v = Math.hypot(a + w / 2 - x, b + h / 2 - y) * .05 + (dedo && dy > 0 ? 6 : 0) + (k === mira.k ? -4 : 0); if (dentro(x, y, 8)) v += 500; es.forEach(e => { if (dentro(e[0], e[1], 12)) v += 12; });
+    if (z && a < z.cx + z.R + 30 && a + w > z.cx - z.R - 30 && b < z.cy + z.R + 36) v += 12; if (!mel || v < mel[0]) mel = [v, a, b, k]; k++; }
+  mira.k = mel[3];
+  c.style.transform = 'translate(' + Math.round(mel[1]) + 'px,' + Math.round(mel[2]) + 'px)';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && mira) { semMira = true; tiraMira(); } });
 /* No telemóvel, arrastar um ponto não pode fazer rolar a página. */
-sv.addEventListener('touchstart', e => { if (e.target.closest('.pt')) e.preventDefault(); }, { passive: false });
+sv.addEventListener('touchstart', e => { if (e.target.closest('.pt,.transf')) e.preventDefault(); }, { passive: false });
 const pos = e => { const r = sv.getBoundingClientRect(); return vista.inv(e.clientX - r.left, e.clientY - r.top); };
 sv.addEventListener('pointerdown', e => { const g = e.target.closest('.pt'); vazio = !g && e.isPrimary && e.button === 0 ? { x: e.clientX, y: e.clientY, g: vista && limitesFinos(), k: 'd' + Date.now() } : null; if (!g) { if (vazio && e.pointerType === 'mouse') sv.setPointerCapture(e.pointerId); return; } e.preventDefault(); if (document.activeElement) document.activeElement.blur(); sel = +g.dataset.i; ar = { x: e.clientX, y: e.clientY, on: false, k: 'a' + Date.now() }; sv.setPointerCapture(e.pointerId); marca(); /* só depois do touchstart, senão o alvo do toque desaparece */ requestAnimationFrame(atualizar); });
 sv.addEventListener('pointermove', e => {
   if (!vista || isNaN(P0)) return; let [t, w] = pos(e); const g = vista.g;
   /* Arrastar o fundo com o rato desloca a carta. */
   if (vazio && e.pointerType === 'mouse' && (vazio.on || Math.hypot(e.clientX - vazio.x, e.clientY - vazio.y) > 5)) {
-    vazio.on = true; sv.classList.add('desloca'); const r = sv.getBoundingClientRect(), a = vista.inv(vazio.x - r.left, vazio.y - r.top), z = vazio.g;
+    vazio.on = true; tiraMira(); sv.classList.add('desloca'); const r = sv.getBoundingClientRect(), a = vista.inv(vazio.x - r.left, vazio.y - r.top), z = vazio.g;
     const dt = Math.min(90 - z.tmax, Math.max(-40 - z.tmin, a[0] - t)), dw = Math.min(200 - z.wmax, Math.max(-z.wmin, a[1] - w));
     limitesNovos(vazio.k, { tmin: z.tmin + dt, tmax: z.tmax + dt, wmin: z.wmin + dw, wmax: z.wmax + dw }); return;
   }
@@ -1261,8 +1390,13 @@ sv.addEventListener('pointermove', e => {
     t = Math.round(Math.max(g.tmin, Math.min(g.tmax, t)) * 10) / 10; w = Math.max(g.wmin, Math.min(g.wmax, w, Math.floor(wSat(t, P0) * 1e5) / 100)); if (w < 0) return;
     muda(ar.k, () => { S.pts[sel].o = ['TBS', 'W']; S.pts[sel].v = { TBS: fmt(t, 1), W: fmt(Math.floor(w * 100) / 100, 2) }; });
   }
-  let x = ''; if (t >= g.tmin && t <= g.tmax && w >= g.wmin && w <= g.wmax) try { const q = calcular(lerNumero(S.z), 'TBS', t, 'W', w); x = 'Cursor: ' + fmt(t, 1) + ' °C, ' + tr('HR') + ' ' + fmt(q.HR, 0) + pct() + ', ' + tr('w') + ' ' + fmt(w, 1) + ' g/kg, h ' + fmt(q.H, 1) + ' kJ/kg'; } catch (z) {}
-  $('cursor').textContent = recado || x || tr(dica);
+  let x = '', ver = null, nome = ''; const caixa = S.g.CX !== false && !semMira && (e.pointerType === 'mouse' || (ar && ar.on));
+  if (caixa) { /* em cima de um ponto, ou a arrastá-lo, mostra os valores desse ponto */
+    const r = sv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, i = ar && ar.on ? sel : pts.findIndex(p => p.e && Math.hypot(vista.xy(p.e)[0] - px, vista.xy(p.e)[1] - py) < 13);
+    if (i >= 0 && pts[i] && pts[i].e) { ver = pts[i].e; nome = tn('Ponto {0}', i + 1) + (S.pts[i].nome ? ' · ' + S.pts[i].nome : ''); } }
+  if (t >= g.tmin && t <= g.tmax && w >= g.wmin && w <= g.wmax) try { const q = calcular(lerNumero(S.z), 'TBS', t, 'W', w); if (caixa && !ver) ver = q; x = 'Cursor: ' + fmt(t, 1) + ' °C, ' + tr('HR') + ' ' + fmt(q.HR, 0) + pct() + ', ' + tr('w') + ' ' + fmt(w, 1) + ' g/kg, h ' + fmt(q.H, 1) + ' kJ/kg'; } catch (z) {}
+  if (ver && dentroDaCarta(g, ver)) pintaMira(ver, e.pointerType !== 'mouse', nome); else if (mira) tiraMira();
+  $('cursor').textContent = recado || (caixa ? '' : x) || tr(dica);
 });
 const dica = matchMedia('(pointer:fine)').matches ? 'Clica para juntar um ponto. Arrasta um ponto para o mudar. Roda do rato: zoom. Arrasta o fundo: deslocar.' : 'Clica na carta para juntar um ponto. Arrasta um ponto para o mudar.';
 /* Clique (ou toque) numa zona vazia: junta um ponto ali, ou preenche o escolhido se ainda estiver vazio. */
@@ -1279,8 +1413,8 @@ sv.addEventListener('pointerup', e => {
     if (lig) { if (lig.de && S.per.length < MAX) { calcularTudo(); S.per.push(percursoNovo(lig.de, sel + 1)); } lig.de = sel + 1; } }, true);
 });
 sv.addEventListener('pointercancel', () => { vazio = null; sv.classList.remove('desloca'); });
-for (const k of ['pointerup', 'pointercancel']) sv.addEventListener(k, () => { ar = null; chave = null; });
-sv.addEventListener('pointerleave', () => { if (!recado) $('cursor').textContent = tr(dica); });
+for (const k of ['pointerup', 'pointercancel']) sv.addEventListener(k, e => { if (e.pointerType !== 'mouse') tiraMira(); reg = null; ar = null; chave = null; });
+sv.addEventListener('pointerleave', () => { semMira = false; if (!ar) tiraMira(); if (!recado) $('cursor').textContent = tr(dica); });
 /* Roda do rato. Quem já vinha a rolar a página continua a rolar; com a carta toda à vista, a roda volta a ser da página. */
 let foraEm = -1e9, zoomEm = -1e9, roda = null;
 document.addEventListener('wheel', e => { if (!sv.contains(e.target)) foraEm = performance.now(); }, { passive: true });
@@ -1289,9 +1423,10 @@ sv.addEventListener('wheel', e => {
   if (!e.ctrlKey && (a - foraEm < 300 || (d > 0 && vista.g.tmin <= -40 && vista.g.tmax >= 90 && a - zoomEm > 300))) { foraEm = a; return; }
   e.preventDefault(); zoomEm = a; const k = Math.max(-300, Math.min(300, d)) * (e.ctrlKey && Math.abs(d) < 50 ? .01 : .0015);
   if (roda) { roda.k += k; roda.e = e; return; } roda = { k, e };
-  requestAnimationFrame(() => { const r = roda; roda = null; if (!vista || isNaN(P0) || vazio || ar) return; const [t, w] = pos(r.e); if (r.k < 0 || vista.g.tmin > -40 || vista.g.tmax < 90) zoom(Math.exp(r.k), t, w); });
+  requestAnimationFrame(() => { const r = roda; roda = null; tiraMira(); if (!vista || isNaN(P0) || vazio || ar) return; const [t, w] = pos(r.e); if (r.k < 0 || vista.g.tmin > -40 || vista.g.tmax < 90) zoom(Math.exp(r.k), t, w); });
 }, { passive: false });
 document.querySelector('.liga').addEventListener('click', () => { document.querySelector('#sig details').open = true; });
+$('comousa').addEventListener('click', () => { $('uso').open = true; });
 if (location.hash === '#sig') document.querySelector('#sig details').open = true;
 
 function start(d) {
