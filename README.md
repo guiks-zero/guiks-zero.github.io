@@ -7,8 +7,8 @@ Online psychrometric calculator and chart in SI units, for HVAC work.
 ## What it does
 
 - **Any two inputs.** Fill in any two of ten properties plus the altitude, and the page works out the rest. There are no drop-downs and no fixed input pair: 39 of the 45 possible pairs are accepted. The other six are refused because the two properties say the same thing, or are too sensitive to rounding.
-- **Live chart.** The chart is redrawn for the altitude you enter. Click it to add a point, or drag a point to change it. Zoom with the mouse wheel and drag the background to pan.
-- **Values at the cursor.** A small window follows the mouse with the seven main properties and highlights the lines that cross at that point. Hover over a point to read its values.
+- **Live chart.** The chart is redrawn for the altitude you enter. Click it to add a point, or drag a point to change it. The Delete key removes the selected point. Zoom with the mouse wheel and drag the background to pan.
+- **Values at the cursor.** A small window follows the mouse with the seven main properties and highlights the lines that cross at that point. Hover over a point to read its values. Hover over a process to see its sensible, latent and total heat, with the two parts drawn on the chart. Chart lines and cursor lines are switched on and off separately.
 - **Protractor.** Drag the dot, or type a sensible heat ratio, and the page draws that line through the selected point and gives the apparatus dew point. The page explains how to use it.
 - **Processes.** Press *Draw processes* and click the points in order, or pick them in the table. You get total, sensible and latent heat in kW, the sensible heat ratio and the water added or condensed.
 - **End point calculator.** Works out the state after mixing, sensible heating or cooling, a cooling coil, heat recovery, or water or steam humidification. It also gives the supply air flow for a room from its sensible and latent loads. Calculated points stay linked to the points they come from: change the outdoor air or the room and the rest of the cycle follows.

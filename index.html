@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- segurança: só corre o programa desta página e nada pode sair para outros sites. O código sha256 é o do programa: quem mudar o programa à mão tem de o recalcular. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3UzhDUZ5d05WK5xGqnPB7yBi7i4mBSQGBOh0f7otOP8='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F/Ko1H5rmqTWS/TAqOqaCpQUj/DvBzgBsmtMB1rngc0='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Psychrometric calculator and chart online (SI units)</title>
 <meta name="description" content="Free online psychrometric calculator and chart in SI units. Enter any two of ten moist air properties and the altitude, plot HVAC processes and get sensible and latent heat in kW.">
@@ -36,7 +36,7 @@ header output{font-weight:600}#lingua{gap:4px}#lingua button{padding:0 6px;backg
 #campos label{display:grid;grid-template-columns:minmax(0,1fr) 96px 46px;gap:8px;align-items:center;padding:2px 0;line-height:1.2}
 #aviso .forte{display:block;margin:4px 0 10px;padding:8px 10px;border-radius:4px;background:#ff9800;color:#111;font-size:15px;font-weight:600}#campos label>span{hyphens:manual}#campos i{font-style:normal;font-weight:600;color:var(--sub);white-space:nowrap}#campos input{text-align:right;font-variant-numeric:tabular-nums}#campos small{font-size:14px;color:var(--sub)}
 #aviso{min-height:42px;margin:8px 0 0;font-size:15px;line-height:1.35}
-#quadro{position:relative}#caixa{position:absolute;left:0;top:0;z-index:2;pointer-events:none;display:grid;grid-template-columns:auto auto auto;gap:2px 8px;padding:8px 10px;background:var(--bg);border:1px solid var(--sub);border-radius:4px;box-shadow:0 3px 12px #0003;font-size:14px;line-height:1.35;white-space:nowrap}#caixa[hidden]{display:none}#caixa b{text-align:right;font-variant-numeric:tabular-nums}#caixa small{font-size:13px;color:var(--sub)}#caixa strong{grid-column:1/-1;max-width:210px;overflow:hidden;text-overflow:ellipsis}#caixa i{font-style:normal}#carta .transf{cursor:grab;touch-action:none}label.apagado{opacity:.5}#fcs{width:72px;text-align:right}.junto{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}#carta{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}#carta{cursor:crosshair}#carta.desloca,#carta.desloca .pt{cursor:grabbing}#ligar.on{background:var(--azul);color:#fff;border-color:var(--azul)}#modo{margin:8px 0;padding:8px 10px;border-radius:4px;background:var(--faixa);font-weight:500;line-height:1.35}#carta .pt{cursor:grab;touch-action:none}
+#quadro{position:relative}#caixa{position:absolute;left:0;top:0;z-index:2;pointer-events:none;display:grid;grid-template-columns:auto auto auto;gap:2px 8px;padding:8px 10px;background:var(--bg);border:1px solid var(--sub);border-radius:4px;box-shadow:0 3px 12px #0003;font-size:14px;line-height:1.35;white-space:nowrap}#caixa[hidden]{display:none}#caixa b{text-align:right;font-variant-numeric:tabular-nums}#caixa small{font-size:13px;color:var(--sub)}#caixa strong{grid-column:1/-1;max-width:240px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;margin-bottom:2px}#caixa i{font-style:normal}#carta .transf{cursor:grab;touch-action:none}label.apagado{opacity:.5}#linhas{display:grid;grid-template-columns:auto repeat(5,auto);justify-content:start;align-items:center;gap:0 18px;margin-top:4px}#linhas label{display:flex;align-items:center;gap:6px;min-height:40px}#linhas [type=checkbox]{width:20px;min-height:20px;accent-color:var(--azul)}#linhas .ct{display:none}@media(max-width:1300px){#linhas .lg{display:none}#linhas .ct{display:inline}}@media(max-width:600px){#linhas{grid-template-columns:minmax(0,1fr) repeat(5,42px);gap:6px 2px}#linhas label{flex-direction:column;justify-content:center;gap:3px;min-height:46px;font-size:14px;white-space:nowrap}#linhas>span{font-size:14px;line-height:1.25}}#fcs{width:72px;text-align:right}.junto{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}#carta{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}#carta{cursor:crosshair}#carta.desloca,#carta.desloca .pt{cursor:grabbing}#ligar.on{background:var(--azul);color:#fff;border-color:var(--azul)}#modo{margin:8px 0;padding:8px 10px;border-radius:4px;background:var(--faixa);font-weight:500;line-height:1.35}#carta .pt{cursor:grab;touch-action:none}
 #cursor.recado{margin:4px 0;padding:8px 10px;border-radius:4px;background:#ff9800;color:#111;font-weight:600;font-size:15px;line-height:1.35}#cursor{min-height:24px;font-variant-numeric:tabular-nums}
 #vista,#vista2{gap:4px 14px}#vista,#vista2{margin-top:8px}#vista label,#vista2 label{display:flex;align-items:center;gap:6px;min-height:44px}#vista2 input{width:62px;padding:4px 8px}#vista [type=checkbox]{width:20px;min-height:20px;accent-color:var(--azul)}
 #ligado{margin:8px 0;padding:10px;border-radius:4px;background:var(--faixa);line-height:1.35;font-size:15px}#ligado[hidden]{display:none}#ligado label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}#ligado label span{display:flex;align-items:center;gap:6px;flex:none}#ligado input{width:84px;text-align:right}#ligado small{min-width:34px;color:var(--sub)}#desliga{margin-top:10px}.prontos{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.prontos button{padding:4px 8px;font-size:14px;min-height:40px}.prontos p{flex-basis:100%}#opc .prontos{flex-basis:100%;margin:0}#ligado .obs:empty,.prontos p:empty{display:none}#ligado .obs{margin-top:6px;color:var(--ink);font-weight:500}
@@ -62,7 +62,8 @@ header output{font-weight:600}#lingua{gap:4px}#lingua button{padding:0 6px;backg
 <div id="quadro"><svg id="carta" role="img" aria-label="Psychrometric chart with the points and processes"></svg><div id="caixa" aria-hidden="true" hidden></div></div>
 <p id="cursor" class="sub"></p>
 <div id="alerta" role="status"></div>
-<div class="fila" id="vista"><button id="ajusta">Fit to points</button><label><input type="checkbox" id="vTBH"> Wet bulb</label><label><input type="checkbox" id="vH"> Enthalpy</label><label><input type="checkbox" id="vV"> Volume</label><label><input type="checkbox" id="vCX"> Values at cursor</label><label><input type="checkbox" id="vTR"> Protractor</label><span class="junto"><label for="fcs">SHR line</label><input id="fcs" inputmode="decimal" autocomplete="off" maxlength="6"></span><a class="liga" id="comousa" href="#uso">How to use it?</a></div>
+<div class="fila" id="vista"><button id="ajusta">Fit to points</button><label><input type="checkbox" id="vCX"> Values at cursor</label><label><input type="checkbox" id="vTR"> Protractor</label><span class="junto"><label><input type="checkbox" id="vRE"> SHR line</label><input id="fcs" aria-label="Reta Qs/Q" inputmode="decimal" autocomplete="off" maxlength="6"></span><a class="liga" id="comousa" href="#uso">How to use it?</a></div>
+<div id="linhas"></div>
 <div class="fila" id="vista2"><label>T from <input id="tmin" inputmode="decimal"></label><label>to <input id="tmax" inputmode="decimal"> °C</label><label>W from <input id="wmin" inputmode="decimal"></label><label>to <input id="wmax" inputmode="decimal"> g/kg</label><button id="png" hidden>Save chart (PNG)</button><button id="partilha">Copy link</button></div>
 <p id="avisoCarta" class="erro" role="status"></p>
 </div></section>
@@ -471,7 +472,7 @@ const TEXTO = {
 "Terminar": ["Finish", "Terminar", "Terminer", "Fertig", "Concluir"],
 "Clica no ponto de partida, ou numa zona vazia para criar um.": ["Click the start point, or an empty spot to create one.", "Haz clic en el punto inicial, o en una zona vacía para crear uno.", "Cliquez sur le point de départ, ou sur une zone vide pour en créer un.", "Startpunkt anklicken oder auf eine freie Stelle klicken, um einen zu erstellen.", "Clique no ponto inicial, ou em uma área vazia para criar um."],
 "Partida: ponto {0}. Clica no ponto de chegada, ou numa zona vazia para criar um.": ["Start: point {0}. Click the end point, or an empty spot to create one.", "Inicio: punto {0}. Haz clic en el punto final, o en una zona vacía para crear uno.", "Départ : point {0}. Cliquez sur le point d’arrivée, ou sur une zone vide pour en créer un.", "Start: Punkt {0}. Endpunkt anklicken oder auf eine freie Stelle klicken, um einen zu erstellen.", "Início: ponto {0}. Clique no ponto final, ou em uma área vazia para criar um."],
-"Clica para juntar um ponto. Arrasta um ponto para o mudar. Roda do rato: zoom. Arrasta o fundo: deslocar.": ["Click to add a point. Drag a point to change it. Mouse wheel: zoom. Drag the background: pan.", "Haz clic para añadir un punto. Arrastra un punto para cambiarlo. Rueda del ratón: zoom. Arrastra el fondo: desplazar.", "Cliquez pour ajouter un point. Faites glisser un point pour le modifier. Molette : zoom. Faites glisser le fond : déplacer.", "Klicken, um einen Punkt hinzuzufügen. Punkt ziehen, um ihn zu ändern. Mausrad: Zoom. Hintergrund ziehen: verschieben.", "Clique para adicionar um ponto. Arraste um ponto para alterá-lo. Roda do mouse: zoom. Arraste o fundo: mover."],
+"Clica para juntar um ponto. Arrasta um ponto para o mudar. Roda do rato: zoom. Arrasta o fundo: deslocar. Delete: apagar o ponto escolhido.": ["Click to add a point. Drag a point to change it. Mouse wheel: zoom. Drag the background: pan. Delete: remove the selected point.", "Haz clic para añadir un punto. Arrastra un punto para cambiarlo. Rueda del ratón: zoom. Arrastra el fondo: desplazar. Supr: borrar el punto elegido.", "Cliquez pour ajouter un point. Faites glisser un point pour le modifier. Molette : zoom. Faites glisser le fond : déplacer. Suppr : supprimer le point choisi.", "Klicken, um einen Punkt hinzuzufügen. Punkt ziehen, um ihn zu ändern. Mausrad: Zoom. Hintergrund ziehen: verschieben. Entf: gewählten Punkt löschen.", "Clique para adicionar um ponto. Arraste um ponto para alterá-lo. Roda do mouse: zoom. Arraste o fundo: mover. Delete: excluir o ponto selecionado."],
 "Positivo: o ar recebe calor. Negativo: o ar cede calor. Água negativa é a humidade que o ar perde.": ["Positive: the air gains heat. Negative: the air gives up heat. A negative water value is moisture lost by the air.", "Positivo: el aire recibe calor. Negativo: el aire cede calor. Un valor de agua negativo es la humedad que pierde el aire.", "Positif : l’air reçoit de la chaleur. Négatif : l’air cède de la chaleur. Une valeur d’eau négative est l’humidité perdue par l’air.", "Positiv: Die Luft nimmt Wärme auf. Negativ: Die Luft gibt Wärme ab. Ein negativer Wasserwert ist die der Luft entzogene Feuchte.", "Positivo: o ar recebe calor. Negativo: o ar cede calor. Água negativa é a umidade retirada do ar."],
 "Q = caudal de ar seco × Δh. A entalpia dos condensados só conta se ligares essa opção, e a da água injetada nunca se soma.": ["Q = dry air flow rate × Δh. The enthalpy of the condensate counts only if you turn that option on, and that of the injected water is never added.", "Q = caudal de aire seco × Δh. La entalpía del condensado solo cuenta si activas esa opción, y la del agua inyectada nunca se suma.", "Q = débit d’air sec × Δh. L’enthalpie des condensats ne compte que si vous activez cette option, et celle de l’eau injectée n’est jamais ajoutée.", "Q = Massenstrom der trockenen Luft × Δh. Die Enthalpie des Kondensats wird nur mit der entsprechenden Option berücksichtigt, die des zugeführten Wassers nie.", "Q = vazão de ar seco × Δh. A entalpia do condensado só entra se você ativar essa opção, e a da água injetada nunca é somada."],
 "A página parte do uso da calculadora de Jacob Knight e da carta interativa da FlyCarpet, que ajudaram muito, e foi conferida com a PsychroLib. Obrigado aos autores.": ["This page grew out of using Jacob Knight’s calculator and FlyCarpet’s interactive chart, which helped a great deal, and was checked against PsychroLib. Thanks to their authors.", "La página nace del uso de la calculadora de Jacob Knight y del diagrama interactivo de FlyCarpet, que ayudaron mucho, y se comprobó con PsychroLib. Gracias a sus autores.", "Cette page est née de l’utilisation du calculateur de Jacob Knight et du diagramme interactif de FlyCarpet, qui ont beaucoup aidé, et a été vérifiée avec PsychroLib. Merci à leurs auteurs.", "Diese Seite entstand aus der Arbeit mit dem Rechner von Jacob Knight und dem interaktiven Diagramm von FlyCarpet, die sehr geholfen haben, und wurde mit PsychroLib geprüft. Dank an die Autoren.", "A página nasceu do uso da calculadora de Jacob Knight e da carta interativa da FlyCarpet, que ajudaram muito, e foi conferida com a PsychroLib. Obrigado aos autores."],
@@ -588,6 +589,10 @@ const TEXTO = {
 "Os ângulos dependem da escala. Mudam com o zoom e não servem para outra carta.": ["The angles depend on the scale. They change with the zoom and do not fit any other chart.", "Los ángulos dependen de la escala. Cambian con el zoom y no sirven para otra carta.", "Les angles dépendent de l’échelle. Ils changent avec le zoom et ne valent pas pour un autre diagramme.", "Die Winkel hängen vom Maßstab ab. Sie ändern sich mit dem Zoom und gelten nicht für andere Diagramme.", "Os ângulos dependem da escala. Mudam com o zoom e não servem para outra carta."],
 "Num telemóvel, ou com muito zoom, o transferidor pode não caber na carta. Nesse caso escreve o valor em «Reta Qs/Q».": ["On a phone, or when zoomed in, the protractor may not fit on the chart. In that case type the value in “SHR line”.", "En un móvil, o con mucho zoom, el transportador puede no caber en la carta. En ese caso escribe el valor en «Recta FCS».", "Sur un téléphone, ou avec un fort zoom, le rapporteur peut ne pas tenir sur le diagramme. Écrivez alors la valeur dans « Droite Qs/Q ».", "Auf dem Handy oder bei starkem Zoom passt der Winkelmesser eventuell nicht ins Diagramm. Dann den Wert bei „Qs/Q-Linie“ eingeben.", "Em um celular, ou com muito zoom, o transferidor pode não caber na carta. Nesse caso digite o valor em “Reta FCS”."],
 "Reta Qs/Q: escreve um número, por exemplo {0}.": ["SHR line: enter a number, for example {0}.", "Recta FCS: escribe un número, por ejemplo {0}.", "Droite Qs/Q : écrivez un nombre, par exemple {0}.", "Qs/Q-Linie: eine Zahl eingeben, zum Beispiel {0}.", "Reta FCS: digite um número, por exemplo {0}."],
+"Linhas na carta": ["Chart lines", "Líneas en la carta", "Lignes du diagramme", "Linien im Diagramm", "Linhas na carta"],
+"Linhas no cursor": ["Cursor lines", "Líneas en el cursor", "Lignes au curseur", "Linien am Cursor", "Linhas no cursor"],
+"T e w": ["T and W", "T y w", "T et w", "t und x", "T e w"],
+"Ponto {0} apagado. Ctrl+Z anula.": ["Point {0} deleted. Ctrl+Z to undo.", "Punto {0} borrado. Ctrl+Z para deshacer.", "Point {0} supprimé. Ctrl+Z pour annuler.", "Punkt {0} gelöscht. Strg+Z macht es rückgängig.", "Ponto {0} excluído. Ctrl+Z desfaz."],
 "Bolbo seco": ["Dry bulb", "Bulbo seco", "Température sèche", "Lufttemperatur", "Bulbo seco"],
 "Ponto de orvalho": ["Dew point", "Punto de rocío", "Point de rosée", "Taupunkttemperatur", "Ponto de orvalho"],
 "Humidade relativa": ["Relative humidity", "Humedad relativa", "Humidité relative", "Relative Feuchte", "Umidade relativa"],
@@ -821,9 +826,18 @@ const vq = r => { const c = r.c, k = r.ok; return [k ? fmt(c.q, 2) : '', k ? fmt
 const val = (p, c, d) => !p.e ? '' : p.e[c] === null ? tr('n.d.') : fmt(p.e[c], c.startsWith('P') && Math.abs(p.e[c]) < 100 ? 2 : d);
 
 let aMontar = 0; /* refazer uma lista com o cursor lá dentro dispara «change»: esses avisos são ignorados */
+/* Linhas da carta e linhas do cursor, cada uma com a sua escolha. A curva de 100 % fica sempre. */
+const LINHAS = [['EX', 'T e w', 'T e w'], ['HR', 'Humidade relativa', 'HR'], ['TBH', 'Bolbo húmido', 'Tbh'], ['H', 'Entalpia', 'h'], ['V', 'Volume', 'v']], ve = k => S.g[k] !== false;
+/* Valor da reta Qs/Q quando está ligada; desligada, o valor fica guardado no campo. */
+const fcsOn = () => ve('RE') ? S.g.FCS || '' : '';
+function quadroLinhas() {
+  const cu = x => /^[hv]$/.test(x) ? x : tr(x).replace(/ \S+ /, ', '), h = [['', 'Linhas na carta'], ['c', 'Linhas no cursor']].map(([c, f]) => '<span>' + tr(f) + '</span>' + LINHAS.map(l => '<label><input type="checkbox" id="v' + c + l[0] + '" aria-label="' + tr(f) + ': ' + tr(l[1]) + '"><span class="lg">' + tr(l[1]) + '</span><span class="ct">' + cu(l[2]) + '</span></label>').join('')).join('');
+  if ($('linhas').dataset.l !== h) { $('linhas').innerHTML = h; $('linhas').dataset.l = h; }
+}
 const pn = i => tn('Ponto {0}', i + 1);
 function montar() {
   cabecas();
+  quadroLinhas(); if (mira) tiraMira();
   aMontar++; sel = Math.max(0, Math.min(sel, S.pts.length - 1));
   $('pontos').innerHTML = S.pts.map((p, i) => '<button data-sel="' + i + '" aria-pressed="' + (i === sel) + '">' + (i + 1) + '</button>').join('') + (S.pts.length < MAX ? '<button id="mais1" aria-label="' + tr('Juntar ponto') + '">+</button>' : '') + '<button id="menos1" aria-label="' + tr('Apagar o ponto escolhido') + '">−</button>';
   $('tp').tBodies[0].innerHTML = S.pts.map((p, i) => '<tr aria-current="' + (i === sel) + '"><td>' + (i + 1) + '</td><td class="e nm"></td>' +
@@ -855,7 +869,7 @@ function atualizar() {
     const q = per[i]; const im = tr.cells[2].querySelector('input'); por(im, S.per[i].m); im.classList.toggle('dado', !daSala(S.per[i])); tr.querySelector('.ms').textContent = !(q.mar > 0) ? '' : S.per[i].u === 'kgs' ? tn('= {0} m³/h à chegada', fmt(q.mar * 3600 * q.b.e.V, 0)) : tn('= {0} kg/s de ar seco', fmt(q.mar, 3)); });
   $('alerta').innerHTML = azuis().map(x => '<span>' + esc(x) + '</span>').concat(curvos().concat(falaReta() || []).map(x => '<p>' + esc(x) + '</p>')).join(''); $('balanco').innerHTML = balancos().map(x => '<span>' + esc(x) + '</span>').join(''); $('cond').checked = !!S.cond; pintaOp(); pintaCaudal();
   for (const k of ['tmin','tmax','wmin','wmax']) por($(k), S.g[k]);
-  for (const k of ['TBH','H','V']) $('v' + k).checked = S.g[k]; for (const k of ['TR','CX']) $('v' + k).checked = S.g[k] !== false; por($('fcs'), S.g.FCS || ''); $('fcs').classList.toggle('dado', !!S.g.FCS);
+  for (const k of ['TBH','H','V']) $('v' + k).checked = S.g[k]; for (const k of ['TR','CX','EX','HR','cEX','cHR','cTBH','cH','cV']) $('v' + k).checked = ve(k); por($('fcs'), S.g.FCS || ''); $('fcs').classList.toggle('dado', !!fcsOn()); $('vRE').checked = !!fcsOn();
   $('undo').disabled = !hist.length; $('redo').disabled = !fut.length;
   desenhar(); realce();
   const a = $('aviso'), fora = r.e && vista && !dentroDaCarta(vista.g, r.e);
@@ -871,7 +885,7 @@ function atualizar() {
 const refT = () => { const p = pts[sel], e = p && p.e || { TBS: 24, W: 9.3 }; return { c: 1.006 + 1.86 * e.W / 1000, r: (2501 + 1.86 * e.TBS) / 1000 }; };
 /* Reta pedida: extremos dentro do ar possível e, a arrefecer, onde corta os 100 %. */
 function retaFCS() {
-  const x = lerNumero(S.g.FCS || ''); if (isNaN(x) || Math.abs(x) > 50 || isNaN(P0)) return null;
+  const x = lerNumero(fcsOn()); if (isNaN(x) || Math.abs(x) > 50 || isNaN(P0)) return null;
   const p = pts[sel], e = p && p.e; if (!e) return { s: x };
   const z = refT(), dT = z.r * x, dw = z.c * (1 - x), k1 = 1 / Math.max(Math.abs(dT) / .1, Math.abs(dw) / .05), em = k => [e.TBS - k * dT, e.W - k * dw], alem = k => { const [T, w] = em(k); return w - wSat(T, P0) * 1000; };
   const anda = d => { let k = 0; for (let i = 1; i < 6000; i++) { const q = i * k1 * d, [T, w] = em(q); if (T < -40 || T > 90 || w < 0) return [k, false]; if (alem(q) > 0) return [alem(k) < 0 ? bissecao(alem, k, q) : k, true]; k = q; } return [k, false]; };
@@ -879,7 +893,7 @@ function retaFCS() {
   return { s: x, e, n: p.n, l: [em(a), em(b)], adp: sa && x > 0 && x <= 1 ? em(a) : null, dentro: x > 0 && x <= 1 };
 }
 function falaReta() {
-  const r = retaFCS(); if (!r) return S.g.FCS ? tn('Reta Qs/Q: escreve um número, por exemplo {0}.', fmt(.75, 2)) : ''; if (!r.e) return tr('Escolhe um ponto já calculado.');
+  const r = retaFCS(); if (!r) return fcsOn() ? tn('Reta Qs/Q: escreve um número, por exemplo {0}.', fmt(.75, 2)) : ''; if (!r.e) return tr('Escolhe um ponto já calculado.');
   return r.adp ? tn('Reta de Qs/Q = {0} pelo ponto {1}. Corta a curva de 100 % a {2} °C, o ponto de orvalho do aparelho.', fmt(r.s, 2), r.n, fmt(r.adp[0], 1)) : r.dentro ? tn('Reta de Qs/Q = {0} pelo ponto {1}. Não chega à curva de 100 %: arrefecer não basta, é preciso reaquecer.', fmt(r.s, 2), r.n) : tn('Reta de Qs/Q = {0} pelo ponto {1}.', fmt(r.s, 2), r.n);
 }
 /* Desenha o transferidor na zona vazia por cima da curva de 100 %. Se não couber, não aparece. */
@@ -898,7 +912,7 @@ function transferidor(L, A, g, C, s, n, inv, m) {
   /* Percursos do ponto escolhido; as misturas não têm Qs/Q que interesse. */
   per.forEach((q, i) => { if (!q.c || (q.a.n !== sel + 1 && q.b.n !== sel + 1) || S.per.filter(k => k.b === S.per[i].b).length > 1) return; let x = q.c.dT * kx, y = -q.c.dw * ky; if (Math.hypot(x, y) < 4) return; if (y < 0) { x = -x; y = -y; }
     const d = un(x, y); s.push('<path d="M' + n(cx + 10 * d[0]) + ' ' + n(cy + 10 * d[1]) + 'L' + n(cx + R * d[0]) + ' ' + n(cy + R * d[1]) + '" stroke="' + C('c' + q.ic) + '" stroke-width="2.4"/>'); });
-  const v = lerNumero(S.g.FCS || ''), on = !isNaN(v) && Math.abs(v) <= 50, d = dS(on ? v : .75); if (on) s.push('<path d="M' + n(cx) + ' ' + n(cy) + 'L' + n(cx + R * d[0]) + ' ' + n(cy + R * d[1]) + '" stroke="' + C('ink') + '" stroke-width="2" stroke-dasharray="9 5"/>');
+  const v = lerNumero(S.g.FCS || ''), bom = !isNaN(v) && Math.abs(v) <= 50, on = bom && !!fcsOn(), d = dS(bom ? v : .75); if (on) s.push('<path d="M' + n(cx) + ' ' + n(cy) + 'L' + n(cx + R * d[0]) + ' ' + n(cy + R * d[1]) + '" stroke="' + C('ink') + '" stroke-width="2" stroke-dasharray="9 5"/>');
   /* Etiquetas por ordem de importância: só entra a que não toca nas que já lá estão. */
   const casas = x => String(+x.toFixed(2)).replace('.', sep()).replace('-', '−'), poe = (l, dir, r, lado) => { const ja = []; l.forEach(x => {
     const d = dir(x); if (d[1] < -1e-9) return; risco(d, lado > 0 ? R : R - 6, lado > 0 ? R + 6 : R, 1); const c = casas(x), w = c.length * 6.4 + 5, a = d[0] > .35 ? 1 : d[0] < -.35 ? -1 : 0, px = cx + r * d[0], x0 = lado * a > 0 ? px : lado * a < 0 ? px - w : px - w / 2, y0 = cy + r * d[1];
@@ -918,17 +932,17 @@ function carta(L, A, g, C) {
   s.push('<rect width="' + L + '" height="' + A + '" fill="' + C('bg') + '"/>');
   const topo = t => Math.min(g.wmax, wSat(t, P0) * 1000);
   /* Grelha fina, por baixo da normal. */
-  if (!peq) { multiplos(g.tmin, g.tmax, Math.floor((L - me - md) / 13), [.2, .5, 1, 2, 5, 10]).forEach(t => { if (topo(t) > g.wmin) s.push('<path d="M' + n(X(t)) + ' ' + n(Y(g.wmin)) + 'V' + n(Y(topo(t))) + '" stroke="' + C('grelha') + '" stroke-width=".6"/>'); });
+  if (!peq && ve('EX')) { multiplos(g.tmin, g.tmax, Math.floor((L - me - md) / 13), [.2, .5, 1, 2, 5, 10]).forEach(t => { if (topo(t) > g.wmin) s.push('<path d="M' + n(X(t)) + ' ' + n(Y(g.wmin)) + 'V' + n(Y(topo(t))) + '" stroke="' + C('grelha') + '" stroke-width=".6"/>'); });
     multiplos(g.wmin, g.wmax, Math.floor((A - mt - mb) / 11), [.1, .2, .5, 1, 2, 5, 10]).forEach(w => { let t0 = g.tmin; if (wSat(t0, P0) * 1000 < w) { if (wSat(g.tmax, P0) * 1000 < w) return; t0 = bissecao(t => wSat(t, P0) * 1000 - w, g.tmin, g.tmax); } s.push('<path d="M' + n(X(t0)) + ' ' + n(Y(w)) + 'H' + n(X(g.tmax)) + '" stroke="' + C('grelha') + '" stroke-width=".6"/>'); }); }
-  multiplos(g.tmin, g.tmax, Math.max(4, Math.floor(L / 34)), [1, 2, 5, 10, 20]).forEach(t => { if (topo(t) > g.wmin) s.push('<path d="M' + n(X(t)) + ' ' + n(Y(g.wmin)) + 'V' + n(Y(topo(t))) + '" stroke="' + C('grelha') + '"/>'); txt(X(t), Y(g.wmin) + 17, t); });
+  multiplos(g.tmin, g.tmax, Math.max(4, Math.floor(L / 34)), [1, 2, 5, 10, 20]).forEach(t => { if (ve('EX') && topo(t) > g.wmin) s.push('<path d="M' + n(X(t)) + ' ' + n(Y(g.wmin)) + 'V' + n(Y(topo(t))) + '" stroke="' + C('grelha') + '"/>'); txt(X(t), Y(g.wmin) + 17, t); });
   multiplos(g.wmin, g.wmax, Math.max(4, Math.floor(A / 32)), [0.2, 0.5, 1, 2, 5, 10, 20]).forEach(w => {
     let t0 = g.tmin;
     if (wSat(g.tmin, P0) * 1000 < w) { if (wSat(g.tmax, P0) * 1000 < w) return; t0 = bissecao(t => wSat(t, P0) * 1000 - w, g.tmin, g.tmax); }
-    s.push('<path d="M' + n(X(t0)) + ' ' + n(Y(w)) + 'H' + n(X(g.tmax)) + '" stroke="' + C('grelha') + '"/>'); txt(X(g.tmax) + 6, Y(w) + 4, String(w).replace('.', sep()), { a: 'start' });
+    if (ve('EX')) s.push('<path d="M' + n(X(t0)) + ' ' + n(Y(w)) + 'H' + n(X(g.tmax)) + '" stroke="' + C('grelha') + '"/>'); txt(X(g.tmax) + 6, Y(w) + 4, String(w).replace('.', sep()), { a: 'start' });
   });
   txt((me + L - md) / 2, A - 6, tr('Bolbo seco (°C)')); txt(L - 6, (A + mt - mb) / 2, tr('Razão de humidade (g/kg de ar seco)'), { r: -90 });
   const leg = [], usados = [], usadosH = [];
-  familias(g, P0).filter(Boolean).forEach(l => {
+  familias(g, P0).filter(l => l && (l.cod !== 'HR' || l.x === 100 || ve('HR'))).forEach(l => {
     const p = [], N = 500;
     for (let i = 0; i <= N; i++) { const t = g.tmin + (g.tmax - g.tmin) * i / N, w = wLinha(l, t, g, P0); if (w !== null) p.push([X(t), Y(w)]); }
     if (p.length < 2) return;
@@ -1021,7 +1035,8 @@ document.addEventListener('input', e => {
   else if (d.c) { const i = d.p === undefined ? sel : +d.p; if (i !== sel) { sel = i; marca(); } muda('c' + i + d.c, () => campo(i, d.c, t.value)); }
   else if (d.fv) muda('fv' + sel + d.fv, () => { const f = S.pts[sel].f; f.v[d.fv] = t.value; const g = f.g && S.pts[f.g - 1].f; if (g) g.v[d.fv] = t.value; });
   else if (d.o) { O.v[d.o] = t.value; const par = OPS[O.t].c.find(c => c[4] === d.o || (c[0] === d.o && c[4])); if (par) delete O.v[par[0] === d.o ? par[4] : par[0]]; pintaOp(); }
-  else if (t.id === 'fcs') muda('fcs', () => { S.g.FCS = t.value.trim(); });
+  else if (t.id === 'fcs') muda('fcs', () => { S.g.FCS = t.value.trim(); S.g.RE = true; });
+  else if (t.id === 'vRE') muda(null, () => { S.g.RE = t.checked; if (t.checked && !S.g.FCS) S.g.FCS = fmt(.75, 2); });
   else if (t.id === 'cdv') { cd.v = t.value; pintaCaudal(); }
   else if (d.k === 'm') muda('m' + d.q, () => { const q = S.per[d.q]; if (daSala(q)) delete S.pts[q.a - 1].f; q.m = t.value; });
   else if (['tmin','tmax','wmin','wmax'].includes(t.id)) muda(t.id, () => { S.g[t.id] = t.value; });
@@ -1035,12 +1050,12 @@ document.addEventListener('change', e => {
     /* mudar a partida de um percurso que chega a um ponto ligado muda também de onde ele vem */
     const f = d.k === 'a' && +t.value && q.b && S.pts[q.b - 1].f; if (f) { const g = f.g && S.pts[f.g - 1].f, k = f.a === era ? 'a' : f.b === era ? 'b' : ''; if (k) { f[k] = +t.value; if (g) g[k] = +t.value; } }
   });
-  else if (/^v(TBH|H|V|TR|CX)$/.test(t.id)) muda(null, () => { S.g[t.id.slice(1)] = t.checked; });
+  else if (/^v(TBH|H|V|TR|CX|EX|HR|c(EX|HR|TBH|H|V))$/.test(t.id)) muda(null, () => { S.g[t.id.slice(1)] = t.checked; });
   else if (t.id === 'cond') muda(null, () => { S.cond = t.checked; });
   else if (t.id === 'opt') { O = { t: t.value, v: {} }; montarOp(); pintaOp(); }
   else if (d.o) { O.v[d.o] = t.value; pintaOp(); }
   else if (t.id === 'cdu' || t.id === 'cdp') { cd[t.id === 'cdu' ? 'u' : 'p'] = t.value; pintaCaudal(); }
-  else if (t.id === 'exemplo' && t.value) { const k = t.value; t.value = ''; muda(null, () => { if (lig) lig.de = 0; const { TR, CX } = S.g; S = converter(EX[k]()); sel = 0; S.g.TR = TR; S.g.CX = CX; }, true); }
+  else if (t.id === 'exemplo' && t.value) { const k = t.value; t.value = ''; muda(null, () => { if (lig) lig.de = 0; const g = S.g; S = converter(EX[k]()); sel = 0; for (const c of ['TR', 'CX', 'EX', 'HR', 'cEX', 'cHR', 'cTBH', 'cH', 'cV'].concat(LARGO ? ['TBH', 'H', 'V'] : [])) S.g[c] = g[c]; }, true); }
 });
 /* Desfaz (hist → fut) ou refaz (fut → hist), e devolve o cursor ao campo onde estava. */
 function volta(de, para) {
@@ -1049,7 +1064,13 @@ function volta(de, para) {
   para.push(foto()); const o = JSON.parse(de.pop()); S = o.S; sel = o.sel; if (lig) lig.de = o.de || 0; chave = null; montar(); atualizar();
   if (id && $(id)) $(id).focus();
 }
+const apagaPonto = i => muda(null, () => { if (lig) lig.de = 0; S.pts.splice(i, 1); if (!S.pts.length) S.pts.push(pt('')); const f = k => k === i + 1 ? 0 : k > i + 1 ? k - 1 : k; S.per = S.per.filter(q => q.a !== i + 1 && q.b !== i + 1); S.per.forEach(q => { q.a = f(q.a); q.b = f(q.b); });
+    S.pts.forEach(p => { const l = p.f; if (!l) return; if (l.a === i + 1 || l.b === i + 1) { delete p.f; return; } l.a = f(l.a); l.b = f(l.b); l.g = f(l.g); }); if (sel > i) sel--; }, true);
 document.addEventListener('keydown', e => {
+  /* Delete apaga o ponto escolhido, menos quando se está a escrever num campo. */
+  if ((e.key === 'Delete' || e.key === 'Backspace') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input:not([type=checkbox]),select,textarea') && $('paleta').hidden && !ar && !reg) {
+    e.preventDefault(); const p = S.pts[sel]; if (e.repeat || (S.pts.length === 1 && !p.o.length && !p.f && !p.nome)) return; const n = sel + 1; apagaPonto(sel); daRecado(tn('Ponto {0} apagado. Ctrl+Z anula.', n)); return;
+  }
   if (e.key === 'Escape' && !$('paleta').hidden) { fechaPaleta(true); return; }
   if (e.key === 'Escape' && lig) { modo(false); return; }
   if (!(e.ctrlKey || e.metaKey) || e.altKey) return; const k = e.key.toLowerCase();
@@ -1066,8 +1087,7 @@ document.addEventListener('click', e => {
   else if (d.sel) { sel = +d.sel; marca(); atualizar(); }
   else if (b.id === 'mais1' || b.id === 'maisp') juntaP();
   else if (b.id === 'ligar') modo(!lig);
-  else if (d.fp || b.id === 'menos1') muda(null, () => { if (lig) lig.de = 0; const i = d.fp ? +d.fp : sel; S.pts.splice(i, 1); if (!S.pts.length) S.pts.push(pt('')); const f = k => k === i + 1 ? 0 : k > i + 1 ? k - 1 : k; S.per = S.per.filter(q => q.a !== i + 1 && q.b !== i + 1); S.per.forEach(q => { q.a = f(q.a); q.b = f(q.b); });
-    S.pts.forEach(p => { const l = p.f; if (!l) return; if (l.a === i + 1 || l.b === i + 1) { delete p.f; return; } l.a = f(l.a); l.b = f(l.b); l.g = f(l.g); }); if (sel > i) sel--; }, true);
+  else if (d.fp || b.id === 'menos1') apagaPonto(d.fp ? +d.fp : sel);
   else if (d.fq) muda(null, () => S.per.splice(+d.fq, 1), true);
   else if (b.id === 'maisq') { if (S.per.length < MAX) muda(null, () => { const u = S.per[S.per.length - 1], n = S.pts.length; S.per.push(u ? pc(u.b, u.b < n ? u.b + 1 : 0, u.m, u.ic, u.u) : pc(1, n > 1 ? 2 : 0, '1000', 0, 'out')); }, true); }
   else if (b.id === 'limpa') muda(null, () => { S.pts[sel].o = []; S.pts[sel].v = {}; delete S.pts[sel].f; });
@@ -1314,7 +1334,7 @@ function fechaPaleta(volta) { const p = $('paleta'); p.hidden = true; if (volta)
 /* ---------- Ligação para partilhar ----------
    Vai tudo depois do #, que o navegador não envia ao servidor. Ao abrir, cada valor é conferido. */
 function ligacao() {
-  const d = [1, S.z, S.cond ? 1 : 0, LIM.map(k => S.g[k]), ['TBH', 'H', 'V'].map(k => S.g[k] ? 1 : 0).concat(S.g.TR === false ? 0 : 1, S.g.FCS || ''), S.pts.map(p => { const l = [p.nome].concat(...p.o.map(k => [k, p.v[k]])), f = p.f; if (f) l.push([f.t, f.a, f.b, f.k, f.g, f.v, f.u || {}]); return l; }), S.per.map(q => [q.a, q.b, q.m, q.ic, q.u, q.r ? 1 : 0])];
+  const d = [1, S.z, S.cond ? 1 : 0, LIM.map(k => S.g[k]), ['TBH', 'H', 'V'].map(k => S.g[k] ? 1 : 0).concat(ve('TR') ? 1 : 0, fcsOn(), ve('EX') ? 1 : 0, ve('HR') ? 1 : 0), S.pts.map(p => { const l = [p.nome].concat(...p.o.map(k => [k, p.v[k]])), f = p.f; if (f) l.push([f.t, f.a, f.b, f.k, f.g, f.v, f.u || {}]); return l; }), S.per.map(q => [q.a, q.b, q.m, q.ic, q.u, q.r ? 1 : 0])];
   const b = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   return (/github\.io$/.test(location.hostname) ? location.origin + location.pathname : 'https://guiks-zero.github.io/') + '#s=' + b;
 }
@@ -1330,7 +1350,7 @@ function lerLigacao(h) {
       if ((quer('a') && !f.a) || (quer('b') && !f.b) || (f.k && f.t !== 'rec')) return; c.forEach(x => { if (x[2] === 'n' && q[5] && q[5][x[0]] !== undefined) f.v[x[0]] = tx(q[5][x[0]]); });
       ['ma', 'mb'].forEach(k => { const x = q[6] && q[6][k]; if (typeof x === 'number' && x > 0 && x < 1e6) f.u[k] = x; }); p.f = f; });
     const Q = d[6].map(q => { const k = pc(np(q[0]), np(q[1]), tx(q[2]), Number.isInteger(q[3]) && q[3] >= 0 && q[3] < CORES.length ? q[3] : 0, UNID.some(u => u[0] === q[4]) ? q[4] : 'kgs'); if (q[5] === 1) k.r = 1; return k; });
-    const g = {}; LIM.forEach((k, i) => { g[k] = tx(d[3][i]); }); ['TBH', 'H', 'V'].forEach((k, i) => { g[k] = d[4][i] === 1; }); g.TR = d[4][3] !== 0; g.FCS = !(Math.abs(lerNumero(tx(d[4][4], 6))) <= 50) ? '' : tx(d[4][4], 6);
+    const g = {}; LIM.forEach((k, i) => { g[k] = tx(d[3][i]); }); ['TBH', 'H', 'V'].forEach((k, i) => { g[k] = d[4][i] === 1; }); g.TR = d[4][3] !== 0; g.EX = d[4][5] !== 0; g.HR = d[4][6] !== 0; g.FCS = !(Math.abs(lerNumero(tx(d[4][4], 6))) <= 50) ? '' : tx(d[4][4], 6);
     return { z: tx(d[1]), cond: d[2] === 1, pts: P, per: Q, g, nota: '' };
   } catch (e) { return null; }
 }
@@ -1343,8 +1363,8 @@ const sv = $('carta'); let ar = null, vazio = null;
 let reg = null;
 function regua(e) {
   const r = sv.getBoundingClientRect(), f = vista.tf; if (!f) return; const x = e.clientX - r.left - f.cx, y = Math.max(0, e.clientY - r.top - f.cy);
-  if (Math.hypot(x, y) < 16) { muda(reg, () => { S.g.FCS = ''; }); return; }
-  const z = refT(), a = z.c * x / f.kx, b = -z.r * y / f.ky, q = Math.abs(a + b) < 1e-9 ? 20 : a / (a + b); muda(reg, () => { S.g.FCS = fmt(Math.round(Math.max(-20, Math.min(20, q)) * 100) / 100 + 0, 2); });
+  if (Math.hypot(x, y) < 16) { muda(reg, () => { S.g.RE = false; }); return; }
+  const z = refT(), a = z.c * x / f.kx, b = -z.r * y / f.ky, q = Math.abs(a + b) < 1e-9 ? 20 : a / (a + b); muda(reg, () => { S.g.RE = true; S.g.FCS = fmt(Math.round(Math.max(-20, Math.min(20, q)) * 100) / 100 + 0, 2); });
 }
 sv.addEventListener('pointerdown', e => { if (!e.target.closest('.transf') || !vista || !vista.tf || e.button) return; e.stopImmediatePropagation(); e.preventDefault(); if (document.activeElement) document.activeElement.blur(); reg = 'r' + Date.now(); sv.setPointerCapture(e.pointerId); tiraMira(); regua(e); });
 sv.addEventListener('pointermove', e => { if (!reg) return; e.stopImmediatePropagation(); regua(e); });
@@ -1353,23 +1373,45 @@ sv.addEventListener('pointermove', e => { if (!reg) return; e.stopImmediatePropa
 let mira = null, semMira = false;
 function tiraMira() { mira = null; $('caixa').hidden = true; const m = $('mira'); if (m) m.remove(); }
 function pintaMira(q, dedo, nome) { mira = { q, dedo, nome, k: mira ? mira.k : -1 }; repintaMira(); }
-function repintaMira() {
-  const old = $('mira'); if (old) old.remove(); if (!mira || !vista) return;
-  const { q, dedo, nome } = mira, g = vista.g, [x, y] = vista.xy(q), m = vista.m, X = t => vista.xy({ TBS: t, W: 0 })[0], Y = w => vista.xy({ TBS: 0, W: w })[1], n = v => v.toFixed(1);
-  const linhaEm = (cod, v, c) => { let d = ''; for (let i = 0; i <= 160; i++) { const t = g.tmin + (g.tmax - g.tmin) * i / 160, w = wLinha({ cod, x: v }, t, g, P0); if (w !== null) d += (d ? 'L' : 'M') + n(X(t)) + ' ' + n(Y(w)); } return d ? '<path d="' + d + '" stroke="var(--' + c + ')" stroke-width="2"/>' : ''; };
-  const o = document.createElementNS('http://www.w3.org/2000/svg', 'g'); o.id = 'mira'; o.setAttribute('fill', 'none'); o.setAttribute('pointer-events', 'none');
-  o.innerHTML = linhaEm('HR', q.HR, 'hr') + (g.H ? linhaEm('H', q.H, 'h') : '') + (g.TBH && q.TBH !== null ? linhaEm('TBH', q.TBH, 'tbh') : '') + (g.V ? linhaEm('V', q.V, 'v') : '') +
-    '<path d="M' + n(x) + ' ' + n(m.A - m.mb) + 'V' + n(Y(Math.min(g.wmax, wSat(q.TBS, P0) * 1000))) + 'M' + n(Math.max(m.me, q.TPO === null ? m.me : X(q.TPO))) + ' ' + n(y) + 'H' + n(m.L - m.md) + '" stroke="var(--ink)" stroke-dasharray="4 3"/>';
-  const p1 = sv.querySelector('.pt'); if (p1) sv.insertBefore(o, p1); else sv.append(o);
-  const c = $('caixa'), cur = m.L < 760; c.innerHTML = (nome ? '<strong>' + esc(nome) + '</strong>' : '') + ['TBS', 'HR', 'W', 'H', 'TBH', 'TPO', 'V'].map(k => { const f = CAMPOS.find(z => z[0] === k); return '<i>' + (cur ? (/^[hvρ]$/.test(f[4]) ? f[4] : tr(f[4])) : tr(f[1])) + '</i><b>' + (q[k] === null ? '–' : fmt(q[k], k === 'HR' || k === 'TBS' || k === 'TBH' || k === 'TPO' || k === 'H' ? 1 : f[3])) + '</b><small>' + f[2] + '</small>'; }).join(''); c.hidden = false;
+function colocaCaixa(x, y, dedo, foge) {
   /* Lado que não sai da carta e tapa menos pontos; os números dos eixos ficam sempre à vista. */
-  const w = c.offsetWidth, h = c.offsetHeight, f = dedo ? 34 : 18, z = vista.tf, es = pts.filter(p => p.e).map(p => vista.xy(p.e)); let mel = null, k = 0;
+  const c = $('caixa'), m = vista.m, w = c.offsetWidth, h = c.offsetHeight, f = dedo ? 34 : 18, z = vista.tf, es = pts.filter(p => p.e).map(p => vista.xy(p.e)).concat(foge); let mel = null, k = 0;
   for (const dy of [f, f + 35, f + 70, -f - h, -f - h - 35, -f - h - 70]) for (const dx of [f, -f - w, -w / 2]) {
     const a = Math.max(m.me + 2, Math.min(m.L - m.md - 2 - w, x + dx)), b = Math.max(2, Math.min(m.A - m.mb - 2 - h, y + dy)), dentro = (px, py, g) => px > a - g && px < a + w + g && py > b - g && py < b + h + g;
     let v = Math.hypot(a + w / 2 - x, b + h / 2 - y) * .05 + (dedo && dy > 0 ? 6 : 0) + (k === mira.k ? -4 : 0); if (dentro(x, y, 8)) v += 500; es.forEach(e => { if (dentro(e[0], e[1], 12)) v += 12; });
     if (z && a < z.cx + z.R + 30 && a + w > z.cx - z.R - 30 && b < z.cy + z.R + 36) v += 12; if (!mel || v < mel[0]) mel = [v, a, b, k]; k++; }
   mira.k = mel[3];
   c.style.transform = 'translate(' + Math.round(mel[1]) + 'px,' + Math.round(mel[2]) + 'px)';
+}
+/* Percurso debaixo do rato, a menos de 7 px do traço; -1 se não houver. */
+function percursoEm(px, py) {
+  let m = 7, r = -1; per.forEach((q, i) => { if (!q.c) return; const l = (trajeto(q, i) || [[q.a.e.TBS, q.a.e.W], [q.b.e.TBS, q.b.e.W]]).map(e => vista.xy({ TBS: e[0], W: e[1] }));
+    for (let k = 1; k < l.length; k++) { const [a, b] = l[k - 1], c = l[k][0] - a, d = l[k][1] - b, f = c * c + d * d, z = f ? Math.max(0, Math.min(1, ((px - a) * c + (py - b) * d) / f)) : 0, h = Math.hypot(a + z * c - px, b + z * d - py); if (h < m) { m = h; r = i; } } });
+  return r;
+}
+/* Calor de um percurso separado em sensível (só muda a temperatura) e latente (só muda a água). Sem caudal, por kg de ar seco.
+   O canto do triângulo tem a temperatura do ponto mais húmido e a água do mais seco: assim fica sempre abaixo dos 100 %. */
+function pintaPercurso(i, x, y) {
+  const q = per[i]; if (!q || !q.c) return; const ok = q.ok; let c = q.c;
+  if (!ok) { const r = { a: q.a, b: q.b, c: calorPercurso(q.a.e, q.b.e, 1) }; if (S.cond) condensados(r, 1, S.per.filter(k => k.b === S.per[i].b).length); c = r.c; }
+  const [hu, se] = q.a.e.W > q.b.e.W ? [q.a.e, q.b.e] : [q.b.e, q.a.e], [x1, y1] = vista.xy(hu), [x2, y2] = vista.xy(se), n = v => v.toFixed(1), tx = (a, b, s, k) => '<text x="' + n(a) + '" y="' + n(b) + '" fill="var(--ink)" stroke="var(--bg)" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-size="14" font-weight="700" text-anchor="' + k + '">' + s + '</text>';
+  const o = document.createElementNS('http://www.w3.org/2000/svg', 'g'); o.id = 'mira'; o.setAttribute('fill', 'none'); o.setAttribute('pointer-events', 'none');
+  if (Math.abs(x1 - x2) > 8 && Math.abs(y1 - y2) > 8) o.innerHTML = '<path clip-path="url(#corte)" d="M' + n(x1) + ' ' + n(y1) + 'V' + n(y2) + 'H' + n(x2) + '" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>' + tx((x1 + x2) / 2, y2 + 17, 'Qs', 'middle') + tx(x1 + (x1 > x2 ? 7 : -7), (y1 + y2) / 2 + 5, 'Ql', x1 > x2 ? 'start' : 'end');
+  const p1 = sv.querySelector('.pt'); if (p1) sv.insertBefore(o, p1); else sv.append(o);
+  const u = ok ? 'kW' : 'kJ/kg', l = (a, b, d) => '<i>' + a + '</i><b>' + b + '</b><small>' + d + '</small>';
+  $('caixa').innerHTML = '<strong>' + q.a.n + ' → ' + q.b.n + ' · ' + esc(q.mt) + '</strong>' + l(tr('Sensível') + ' Qs', fmt(c.qs, 2), u) + l(tr('Latente') + ' Ql', fmt(c.ql, 2), u) + l(tr('Q total'), fmt(c.q, 2), u) + l(tr('Qs/Q'), c.fcs === null ? tr('n.d.') : fmt(c.fcs, 2), '') + (ok ? l(tr('Água'), fmt(c.agua, 2), 'kg/h') : l('Δ' + tr('w'), fmt(c.dw, 2), 'g/kg')); $('caixa').hidden = false;
+  colocaCaixa(x, y, false, [[(x1 + x2) / 2, y2 + 10], [x1 + (x1 > x2 ? 14 : -14), (y1 + y2) / 2]]);
+}
+function repintaMira() {
+  const old = $('mira'); if (old) old.remove(); if (!mira || !vista) return; if (mira.p >= 0) { pintaPercurso(mira.p, mira.x, mira.y); return; }
+  const { q, dedo, nome } = mira, g = vista.g, [x, y] = vista.xy(q), m = vista.m, X = t => vista.xy({ TBS: t, W: 0 })[0], Y = w => vista.xy({ TBS: 0, W: w })[1], n = v => v.toFixed(1);
+  const linhaEm = (cod, v, c) => { let d = ''; for (let i = 0; i <= 160; i++) { const t = g.tmin + (g.tmax - g.tmin) * i / 160, w = wLinha({ cod, x: v }, t, g, P0); if (w !== null) d += (d ? 'L' : 'M') + n(X(t)) + ' ' + n(Y(w)); } return d ? '<path d="' + d + '" stroke="var(--' + c + ')" stroke-width="2"/>' : ''; };
+  const o = document.createElementNS('http://www.w3.org/2000/svg', 'g'); o.id = 'mira'; o.setAttribute('fill', 'none'); o.setAttribute('pointer-events', 'none');
+  o.innerHTML = (ve('cHR') ? linhaEm('HR', q.HR, 'hr') : '') + (ve('cH') ? linhaEm('H', q.H, 'h') : '') + (ve('cTBH') && q.TBH !== null ? linhaEm('TBH', q.TBH, 'tbh') : '') + (ve('cV') ? linhaEm('V', q.V, 'v') : '') + (!ve('cEX') ? '' :
+    '<path d="M' + n(x) + ' ' + n(m.A - m.mb) + 'V' + n(Y(Math.min(g.wmax, wSat(q.TBS, P0) * 1000))) + 'M' + n(Math.max(m.me, q.TPO === null ? m.me : X(q.TPO))) + ' ' + n(y) + 'H' + n(m.L - m.md) + '" stroke="var(--ink)" stroke-dasharray="4 3"/>');
+  const p1 = sv.querySelector('.pt'); if (p1) sv.insertBefore(o, p1); else sv.append(o);
+  const c = $('caixa'), cur = m.L < 760; if (!ve('CX')) { c.hidden = true; return; } c.innerHTML = (nome ? '<strong>' + esc(nome) + '</strong>' : '') + ['TBS', 'HR', 'W', 'H', 'TBH', 'TPO', 'V'].map(k => { const f = CAMPOS.find(z => z[0] === k); return '<i>' + (cur ? (/^[hvρ]$/.test(f[4]) ? f[4] : tr(f[4])) : tr(f[1])) + '</i><b>' + (q[k] === null ? '–' : fmt(q[k], k === 'HR' || k === 'TBS' || k === 'TBH' || k === 'TPO' || k === 'H' ? 1 : f[3])) + '</b><small>' + f[2] + '</small>'; }).join(''); c.hidden = false;
+  colocaCaixa(x, y, dedo, []);
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && mira) { semMira = true; tiraMira(); } });
 /* No telemóvel, arrastar um ponto não pode fazer rolar a página. */
@@ -1390,15 +1432,16 @@ sv.addEventListener('pointermove', e => {
     t = Math.round(Math.max(g.tmin, Math.min(g.tmax, t)) * 10) / 10; w = Math.max(g.wmin, Math.min(g.wmax, w, Math.floor(wSat(t, P0) * 1e5) / 100)); if (w < 0) return;
     muda(ar.k, () => { S.pts[sel].o = ['TBS', 'W']; S.pts[sel].v = { TBS: fmt(t, 1), W: fmt(Math.floor(w * 100) / 100, 2) }; });
   }
-  let x = '', ver = null, nome = ''; const caixa = S.g.CX !== false && !semMira && (e.pointerType === 'mouse' || (ar && ar.on));
-  if (caixa) { /* em cima de um ponto, ou a arrastá-lo, mostra os valores desse ponto */
+  let x = '', ver = null, nome = ''; const caixa = ve('CX'), segue = !semMira && (e.pointerType === 'mouse' || (ar && ar.on)) && (caixa || LINHAS.some(l => ve('c' + l[0])));
+  let pq = -1;
+  if (segue) { /* em cima de um ponto, ou a arrastá-lo, mostra os valores desse ponto */
     const r = sv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, i = ar && ar.on ? sel : pts.findIndex(p => p.e && Math.hypot(vista.xy(p.e)[0] - px, vista.xy(p.e)[1] - py) < 13);
-    if (i >= 0 && pts[i] && pts[i].e) { ver = pts[i].e; nome = tn('Ponto {0}', i + 1) + (S.pts[i].nome ? ' · ' + S.pts[i].nome : ''); } }
-  if (t >= g.tmin && t <= g.tmax && w >= g.wmin && w <= g.wmax) try { const q = calcular(lerNumero(S.z), 'TBS', t, 'W', w); if (caixa && !ver) ver = q; x = 'Cursor: ' + fmt(t, 1) + ' °C, ' + tr('HR') + ' ' + fmt(q.HR, 0) + pct() + ', ' + tr('w') + ' ' + fmt(w, 1) + ' g/kg, h ' + fmt(q.H, 1) + ' kJ/kg'; } catch (z) {}
-  if (ver && dentroDaCarta(g, ver)) pintaMira(ver, e.pointerType !== 'mouse', nome); else if (mira) tiraMira();
-  $('cursor').textContent = recado || (caixa ? '' : x) || tr(dica);
+    if (i >= 0 && pts[i] && pts[i].e) { ver = pts[i].e; nome = tn('Ponto {0}', i + 1) + (S.pts[i].nome ? ' · ' + S.pts[i].nome : ''); } else if (caixa && !ar && !lig && (pq = percursoEm(px, py)) >= 0) { mira = { p: pq, x: px, y: py, k: mira ? mira.k : -1 }; repintaMira(); } }
+  if (t >= g.tmin && t <= g.tmax && w >= g.wmin && w <= g.wmax) try { const q = calcular(lerNumero(S.z), 'TBS', t, 'W', w); if (segue && !ver) ver = q; x = 'Cursor: ' + fmt(t, 1) + ' °C, ' + tr('HR') + ' ' + fmt(q.HR, 0) + pct() + ', ' + tr('w') + ' ' + fmt(w, 1) + ' g/kg, h ' + fmt(q.H, 1) + ' kJ/kg'; } catch (z) {}
+  if (pq >= 0) { /* já está pintado */ } else if (ver && dentroDaCarta(g, ver)) pintaMira(ver, e.pointerType !== 'mouse', nome); else if (mira) tiraMira();
+  $('cursor').textContent = recado || (segue && caixa ? '' : x) || tr(dica);
 });
-const dica = matchMedia('(pointer:fine)').matches ? 'Clica para juntar um ponto. Arrasta um ponto para o mudar. Roda do rato: zoom. Arrasta o fundo: deslocar.' : 'Clica na carta para juntar um ponto. Arrasta um ponto para o mudar.';
+const dica = matchMedia('(pointer:fine)').matches ? 'Clica para juntar um ponto. Arrasta um ponto para o mudar. Roda do rato: zoom. Arrasta o fundo: deslocar. Delete: apagar o ponto escolhido.' : 'Clica na carta para juntar um ponto. Arrasta um ponto para o mudar.';
 /* Clique (ou toque) numa zona vazia: junta um ponto ali, ou preenche o escolhido se ainda estiver vazio. */
 sv.addEventListener('pointerup', e => {
   const c = vazio; vazio = null; sv.classList.remove('desloca');
